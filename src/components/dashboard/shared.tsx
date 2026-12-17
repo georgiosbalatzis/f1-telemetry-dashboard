@@ -224,5 +224,5 @@ export function PanelSelection({ children, embedMode }: { children: ReactNode; e
   const panels = Children.toArray(children).filter((child) =>
     isValidElement<{ panelId?: string }>(child) && (child.props.panelId === requested || child.key === `.$${requested}`),
   );
-  return panels.length ? panels : <NoData msg="This panel is unavailable for the selected analysis." />;
+  return panels.length ? panels : <NoData msg="Αυτή η καρτέλα δεν είναι διαθέσιμη για την επιλεγμένη ανάλυση." />;
 }

@@ -168,7 +168,7 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="t" ticks={sessionTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} label={{ value: 'Session progress →', position: 'insideBottomRight', offset: -4, fill: chartAxis, fontSize: 10 }} />
                 <YAxis tick={AXIS_TICK} stroke={chartGrid} tickFormatter={(v: number) => `+${v.toFixed(0)}s`} />
-                <Tooltip content={<ChartTip unit="s" labelPrefix="Session sample · " />} />
+                <Tooltip content={<ChartTip unit="s" labelPrefix="Δείγμα συνεδρίας · " />} />
                 <ReferenceLine y={DRS_DETECTION_WINDOW_S} stroke="var(--color-drs)" strokeDasharray="5 4" label={{ value: 'DRS 1s', fill: 'var(--color-drs)', fontSize: 11, position: 'insideTopRight' }} />
                 {driverNums.map((n) => (
                   <Line
@@ -186,7 +186,7 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="Not enough interval data for the selected drivers." />}
+        ) : <NoData msg="Δεν υπάρχουν αρκετά δεδομένα intervals για τους επιλεγμένους οδηγούς." />}
       </ChartPanel>
 
       {/* DRS battle summary */}
@@ -226,7 +226,7 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="t" ticks={sessionTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} />
                 <YAxis tick={AXIS_TICK} stroke={chartGrid} domain={[0, 5]} tickFormatter={(v: number) => `${v.toFixed(1)}s`} />
-                <Tooltip content={<ChartTip unit="s" labelPrefix="Session sample · " />} />
+                <Tooltip content={<ChartTip unit="s" labelPrefix="Δείγμα συνεδρίας · " />} />
                 <ReferenceLine y={DRS_DETECTION_WINDOW_S} stroke="var(--color-drs)" strokeDasharray="5 4" label={{ value: 'DRS', fill: 'var(--color-drs)', fontSize: 11, position: 'insideTopRight' }} />
                 {driverNums.map((n) => (
                   <Line
@@ -244,7 +244,7 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="No interval data available." />}
+        ) : <NoData msg="Δεν υπάρχουν διαθέσιμα δεδομένα intervals." />}
       </ChartPanel>
 
       <div className="data-note">

@@ -108,7 +108,7 @@ export const PositionsTab = memo(function PositionsTab({ positions, positionsLoa
                   stroke={chartGrid}
                   label={{ value: 'Position', angle: -90, position: 'insideLeft', fill: chartAxis, fontSize: 10 }}
                 />
-                <Tooltip content={<ChartTip discrete labelPrefix="Session sample · " />} />
+                <Tooltip content={<ChartTip discrete labelPrefix="Δείγμα συνεδρίας · " />} />
                 {driverNums.map((n) => (
                   <Line
                     key={n}
@@ -125,7 +125,7 @@ export const PositionsTab = memo(function PositionsTab({ positions, positionsLoa
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="Not enough position data to draw a chart." />}
+        ) : <NoData msg="Δεν υπάρχουν αρκετά δεδομένα θέσεων για να σχεδιαστεί το γράφημα." />}
       </ChartPanel>
 
       {/* Current standings */}

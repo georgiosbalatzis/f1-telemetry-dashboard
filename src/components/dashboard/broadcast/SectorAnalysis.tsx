@@ -56,9 +56,9 @@ export function SectorAnalysis({
     >
       {!hasSectors ? (
         lapsLoading ? (
-          <TableSkeleton rows={6} label="Loading sector data…" />
+          <TableSkeleton rows={6} label="Φόρτωση δεδομένων sector…" />
         ) : (
-          <NoData msg="No sector data available for this lap." />
+          <NoData msg="Δεν υπάρχουν δεδομένα sector για αυτόν τον γύρο." />
         )
       ) : (
         <div className="-mx-3 overflow-x-auto px-3 sm:mx-0 sm:px-0">

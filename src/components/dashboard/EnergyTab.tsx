@@ -83,7 +83,7 @@ export const EnergyTab = memo(function EnergyTab({
             </table>
           </div>
         )}
-        {telemetryLoading ? <ChartSkeleton label="Loading DRS data..." className="h-[120px] sm:h-[160px]" /> : comparisonMode ? (
+        {telemetryLoading ? <ChartSkeleton label="Φόρτωση δεδομένων DRS…" className="h-[120px] sm:h-[160px]" /> : comparisonMode ? (
           <div className="h-[120px] sm:h-[160px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
@@ -91,7 +91,7 @@ export const EnergyTab = memo(function EnergyTab({
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis domain={[0, 1.1]} ticks={[0, 1]} tickFormatter={formatDrsState} tick={AXIS_TICK} stroke={chartGrid} />
                 {cornerGuides}
-                <Tooltip content={<ChartTip format={formatDrsState} labelPrefix="Lap progress · " labelSuffix="%" />} />
+                <Tooltip content={<ChartTip format={formatDrsState} labelPrefix="Πρόοδος γύρου · " labelSuffix="%" />} />
                 {comparisonDriverNums.map((driverNumber) => (
                   <Line key={driverNumber} type="stepAfter" dataKey={`drs_${driverNumber}`} stroke={driverColor(driverNumber)} strokeDasharray={driverDash(driverNumber)} strokeWidth={2} dot={false} connectNulls isAnimationActive={false} name={driverMap[driverNumber]?.name_acronym || `#${driverNumber}`} />
                 ))}
@@ -105,12 +105,12 @@ export const EnergyTab = memo(function EnergyTab({
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="idx" ticks={sampleTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} />
                 <YAxis domain={[0, 1.2]} ticks={[0, 1]} tickFormatter={formatDrsState} tick={AXIS_TICK} stroke={chartGrid} />
-                <Tooltip content={<ChartTip format={formatDrsState} labelPrefix="Sample · " />} />
+                <Tooltip content={<ChartTip format={formatDrsState} labelPrefix="Δείγμα · " />} />
                 <Area type="stepAfter" dataKey="drs" stroke="var(--color-drs)" fill="var(--color-drs)" fillOpacity={0.14} strokeWidth={2} isAnimationActive={false} name="DRS" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="No car data for this lap. Try a race session lap." />}
+        ) : <NoData msg="Δεν υπάρχουν δεδομένα μονοθεσίου για αυτόν τον γύρο." />}
       </ChartPanel>
 
       <ChartPanel
@@ -125,7 +125,7 @@ export const EnergyTab = memo(function EnergyTab({
         embedMode={embedMode}
         onEmbedPanel={onEmbedPanel}
       >
-        {telemetryLoading ? <ChartSkeleton label="Loading gear trace..." className="h-[140px] sm:h-[180px]" /> : comparisonMode ? (
+        {telemetryLoading ? <ChartSkeleton label="Φόρτωση σχέσεων κιβωτίου…" className="h-[140px] sm:h-[180px]" /> : comparisonMode ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
@@ -133,7 +133,7 @@ export const EnergyTab = memo(function EnergyTab({
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis domain={[0, 9]} ticks={[1, 2, 3, 4, 5, 6, 7, 8]} tick={AXIS_TICK} stroke={chartGrid} />
                 {cornerGuides}
-                <Tooltip content={<ChartTip discrete labelPrefix="Lap progress · " labelSuffix="%" />} />
+                <Tooltip content={<ChartTip discrete labelPrefix="Πρόοδος γύρου · " labelSuffix="%" />} />
                 {comparisonDriverNums.map((driverNumber) => (
                   <Line key={driverNumber} type="stepAfter" dataKey={`gear_${driverNumber}`} stroke={driverColor(driverNumber)} strokeDasharray={driverDash(driverNumber)} strokeWidth={2} dot={false} connectNulls isAnimationActive={false} name={driverMap[driverNumber]?.name_acronym || `#${driverNumber}`} />
                 ))}
@@ -147,12 +147,12 @@ export const EnergyTab = memo(function EnergyTab({
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="idx" ticks={sampleTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} />
                 <YAxis domain={[0, 9]} ticks={[1, 2, 3, 4, 5, 6, 7, 8]} tick={AXIS_TICK} stroke={chartGrid} />
-                <Tooltip content={<ChartTip discrete labelPrefix="Sample · " />} />
-                <Line type="stepAfter" dataKey="gear" stroke="var(--chart-gear)" strokeWidth={2} dot={false} isAnimationActive={false} name="Gear" />
+                <Tooltip content={<ChartTip discrete labelPrefix="Δείγμα · " />} />
+                <Line type="stepAfter" dataKey="gear" stroke="var(--chart-gear)" strokeWidth={2} dot={false} isAnimationActive={false} name="Σχέση" />
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="No data." />}
+        ) : <NoData msg="Δεν υπάρχουν δεδομένα." />}
       </ChartPanel>
 
       <ChartPanel
@@ -167,7 +167,7 @@ export const EnergyTab = memo(function EnergyTab({
         embedMode={embedMode}
         onEmbedPanel={onEmbedPanel}
       >
-        {telemetryLoading ? <ChartSkeleton label="Loading RPM trace..." className="h-[140px] sm:h-[180px]" /> : comparisonMode ? (
+        {telemetryLoading ? <ChartSkeleton label="Φόρτωση στροφών RPM…" className="h-[140px] sm:h-[180px]" /> : comparisonMode ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
@@ -175,7 +175,7 @@ export const EnergyTab = memo(function EnergyTab({
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis domain={[0, 15000]} ticks={[0, 5000, 10000, 15000]} tick={AXIS_TICK} stroke={chartGrid} tickFormatter={(value: number) => `${value / 1000}k`} />
                 {cornerGuides}
-                <Tooltip content={<ChartTip unit="rpm" discrete labelPrefix="Lap progress · " labelSuffix="%" />} />
+                <Tooltip content={<ChartTip unit="rpm" discrete labelPrefix="Πρόοδος γύρου · " labelSuffix="%" />} />
                 {comparisonDriverNums.map((driverNumber) => (
                   <Line key={driverNumber} type="monotone" dataKey={`rpm_${driverNumber}`} stroke={driverColor(driverNumber)} strokeDasharray={driverDash(driverNumber)} strokeWidth={1.8} dot={false} connectNulls isAnimationActive={false} name={driverMap[driverNumber]?.name_acronym || `#${driverNumber}`} />
                 ))}
@@ -189,12 +189,12 @@ export const EnergyTab = memo(function EnergyTab({
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="idx" ticks={sampleTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} />
                 <YAxis domain={[0, 15000]} ticks={[0, 5000, 10000, 15000]} tick={AXIS_TICK} stroke={chartGrid} tickFormatter={(value: number) => `${value / 1000}k`} />
-                <Tooltip content={<ChartTip unit="rpm" discrete labelPrefix="Sample · " />} />
+                <Tooltip content={<ChartTip unit="rpm" discrete labelPrefix="Δείγμα · " />} />
                 <Line type="monotone" dataKey="rpm" stroke={chartRpm} strokeWidth={1.2} dot={false} isAnimationActive={false} name="RPM" />
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="No data." />}
+        ) : <NoData msg="Δεν υπάρχουν δεδομένα." />}
       </ChartPanel>
     </PanelSelection>
   );
