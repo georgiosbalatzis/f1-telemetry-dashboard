@@ -1,11 +1,11 @@
 @import "tailwindcss";
 @import "./fonts.css";
 
-/* Canonical UI primitives: f1StoriesPage/styles/editorial.css, documented in docs/DESIGN_TOKENS.md.
-   Light is the default; Priority 2 owns theme resolution. Data inks below remain independent of UI aliases. */
+/* Local copy of the F1 Stories core tokens (docs/DESIGN_TOKENS.md).
+   Data-series colours below stay independent of the interface tokens. */
 :root {
   color-scheme: light;
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-brand: 'Barlow Condensed', var(--font-body);
   --bg-base: #f2eee4;
   --bg-surface: #e9e3d6;
@@ -37,7 +37,7 @@
   --chart-grid: var(--border);
   --chart-axis: var(--text-secondary);
   --chart-axis-soft: var(--text-secondary);
-  /* Frozen measurement/status inks, even where they formerly shared a UI value. */
+  /* Data-series and status colours, kept separate from the interface tokens. */
   --chart-gear: #20251f;
   --color-drs: #a82e1c;
   --color-position-leader: var(--color-drs);
@@ -173,7 +173,7 @@ code { font-family: ui-monospace, monospace; }
 .scope-drivers, .driver-roster { grid-column: 1 / -1; }
 .field-label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
 .dashboard-select, .dashboard-input { border: 1px solid var(--line-strong); border-radius: 2px; color: var(--text); background: var(--input-bg); }
-/* Underlined fields, like the contact form on f1stories.gr. */
+/* Underlined fields, matching the f1-stories.gr form style. */
 .dashboard-select { width: 100%; padding: 0 22px 0 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; font-size: 16px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
 .dashboard-select:focus, .dashboard-input:focus { border-color: var(--accent); }
 .dashboard-select:focus { border-bottom-color: var(--signal); }
@@ -205,8 +205,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 @media (hover: hover) { .tab-strip button:hover { color: var(--accent); } }
 .tab-strip button[aria-current="page"] { color: var(--text); border-bottom-color: var(--signal); }
 @media (min-width: 1024px) { .tab-strip { justify-content: space-between; } .tab-strip button { padding-inline: 12px; } }
-.text-action { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); background: transparent; border: 0; padding: 0; min-height: 44px; }
-@media (hover: hover) { .text-action:hover, .utility-button:hover, .dashboard-nav-button:hover:not(:disabled) { color: var(--accent); } }
+@media (hover: hover) { .utility-button:hover, .dashboard-nav-button:hover:not(:disabled) { color: var(--accent); } }
 .analysis-content { display: flex; flex-direction: column; gap: 32px; padding-bottom: 40px; }
 .analysis-content > *, .dashboard-chart-frame, .dashboard-chart-stage { min-width: 0; }
 /* Compact panel: 2px ink rule and an uppercase title, like the tables on the site. */
@@ -356,7 +355,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
   .analysis-content { display: flex; }
 }
 
-/* ── Broadcast Tab ─────────────────────────────────────────────────────────── */
+/* Broadcast tab */
 
 /* Timing Tower */
 .bc-tower {
@@ -913,7 +912,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text-muted); }
 .weather-metadata { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
 @media (min-width: 1024px) {
-  /* P2-02: compact bounded analysis row; the selected underline sits on the content boundary. */
+  /* Compact bounded analysis row; the selected underline sits on the content boundary. */
   .analysis-navigation ~ #analysis-content > .dashboard-panel:first-child,
   .analysis-navigation ~ #analysis-content > .dashboard-chart-frame:first-child > .dashboard-panel { border-top: 0; padding-top: 0; }
 }
@@ -922,7 +921,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
   .utility-menu > summary { gap: 4px; }
 }
 
-/* ── Site chrome: masthead, hero, signal band, colophon (mirrors f1stories.gr) ── */
+/* Site chrome: masthead, hero, signal band, colophon (mirrors f1-stories.gr) */
 .site-header { position: relative; z-index: 40; padding-top: 76px; }
 :root:has(.site-nav) { scroll-padding-top: 76px; }
 .site-nav { position: fixed; inset: 0 0 auto; z-index: 1; background: var(--surface); background-image: radial-gradient(ellipse at 5% 0%, #ffffff4d, transparent 65%); border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
@@ -978,7 +977,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .hero { padding: 24px 0 32px; background: linear-gradient(180deg, var(--surface), var(--bg)); }
 .kicker-row { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--ink); }
 .kicker, .display-descriptor { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-/* Race Desk product switcher, as on f1stories.gr/standings: hangs off the kicker rule with a signal bar *above* the
+/* Race Desk product switcher, as on f1-stories.gr/standings: hangs off the kicker rule with a signal bar *above* the
    current product (the dashboard tabs underline *below*). Below 768px it wraps onto its own sub-rule. */
 .race-desk-nav { display: flex; gap: 24px; margin-top: -12px; }
 .race-desk-nav a { position: relative; display: flex; align-items: center; min-height: 44px; font: 700 15px/1 var(--font-brand); letter-spacing: .06em; white-space: nowrap; color: var(--text-muted); }
@@ -1011,7 +1010,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .signal-slogan { display: none; margin-left: auto; font: 700 24px/1 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; }
 
 /* Homepage partners: muted logos that take color on interaction. Light mode continues the page paper, as on
-   f1stories.gr. Dark mode continues the dark page: the marks are drawn for paper, so at rest they are shown as inverted
+   f1-stories.gr. Dark mode continues the dark page: the marks are drawn for paper, so at rest they are shown as inverted
    monochrome, and on hover or focus a paper chip carries the true colors. */
 .sponsor-strip { margin-top: 40px; padding: 36px 0 56px; background: var(--bg); color: var(--text); color-scheme: light; }
 .sponsor-strip-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: center; }
@@ -1068,7 +1067,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
   .signal-slogan { display: block; }
 }
 
-/* ── Phase 4: shared table look, summary strip, gap card, pair row, chart details ── */
+/* Shared table layout, summary strip, gap card, pair row, chart details */
 .data-table { width: 100%; min-width: 480px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .data-table th { padding: 4px 0 12px; text-align: right; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
 .data-table tbody tr { height: 60px; border-bottom: 1px solid var(--line); }
@@ -1112,7 +1111,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 @media (min-width: 640px) { .summary-strip-title { flex: 1 1 220px; } .summary-stat { text-align: right; } }
 @media (min-width: 1024px) { .pair-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
-/* ── Phase 6: track map panel, standings tables ── */
+/* Track map panel and standings tables */
 .track-panel { --surface-track: #47494a; padding: 28px 24px 20px; border-bottom-right-radius: var(--cut); background: var(--surface); color: var(--text); }
 .data-table .pos { font-size: 24px; font-weight: 600; }
 .standings-tables table:first-child tbody tr:first-child .pos { color: var(--color-position-leader); }
@@ -1123,7 +1122,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .data-table .left, .data-table th.left { text-align: left; }
 .data-table th:last-child, .data-table td:last-child { padding-right: 8px; }
 
-/* ── Phase 6 (weather, broadcast tables, next views) ── */
+/* Weather, broadcast tables, and next views */
 .weather-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-bottom: 28px; }
 .weather-stat { padding-top: 12px; border-top: 2px solid var(--ink); }
 .weather-stat span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
@@ -1193,7 +1192,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .next-views small { display: block; margin-top: 6px; font-size: 14px; color: var(--text-muted); }
 @media (min-width: 1024px) { .weather-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .next-views { grid-template-columns: repeat(5, minmax(0, 1fr)); } .next-views button { border-bottom: 0; border-right: 1px solid var(--line); padding-left: 16px; } .next-views button:first-child { padding-left: 0; } .next-views button:last-child { border-right: 0; } }
 
-/* ── Phase 7: embed mode (one slim line, then the analysis) ── */
+/* Embed mode */
 .embed-bar { display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid var(--line); }
 .embed-bar .brand { font-size: 22px; }
 .embed-bar-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 400; color: var(--text-muted); }
@@ -1206,7 +1205,7 @@ option, optgroup { background: var(--surface); color: var(--text); }
 .embed-mode .summary-strip-title { display: none; }
 .embed-mode .summary-stat b { font-size: 16px; }
 
-/* ── Phase 8: skip link, touch targets, colophon focus ── */
+/* Skip link, touch targets, and colophon focus */
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; border-radius: 2px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .colophon-brand .brand-wordmark, .colophon-meta a { display: inline-flex; align-items: center; min-height: 44px; }
