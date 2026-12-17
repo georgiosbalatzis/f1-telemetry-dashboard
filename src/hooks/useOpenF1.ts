@@ -33,8 +33,6 @@ import {
   getLocationForLap,
 } from '../api/openf1';
 
-// Cache
-
 type CacheEntry = {
   data: unknown;
   ts: number;
@@ -108,8 +106,6 @@ function clearExpiredCacheEntries() {
   }
 }
 
-// Generic hook
-
 interface FetchState<T> {
   data: T | null;
   loading: boolean;
@@ -140,7 +136,6 @@ function useFetch<T>(
   const fetcherRef = useRef(fetcher);
   const seqRef = useRef(0);
 
-  // Always keep fetcherRef current
   fetcherRef.current = fetcher;
 
   const refetch = useCallback(() => {
@@ -222,8 +217,6 @@ function useFetch<T>(
 
   return useMemo(() => ({ ...state, refetch }), [state, refetch]);
 }
-
-// Typed hooks
 
 export function useMeetings(year: number) {
   return useFetch<OpenF1Meeting[]>(`meetings:${year}`, (signal) => getMeetings(year, { signal }));

@@ -11,11 +11,8 @@ import type { Tab } from '../../lib/types';
 import { buildDashboardLink } from '../../embeds/links';
 import { EmbedComposer, type FigureDraft } from '../../embeds/EmbedComposer';
 import { EmbedDialog } from '../../embeds/EmbedDialog';
-import { figurePlotData, omitUnavailableFigureDrivers } from '../../embeds/plotModel';
-import { cornerMarks } from '../../lib/cornerMarks';
+import { buildComposerDrafts } from '../../embeds/composerDrafts';
 import type { EmbedPanelId } from '../../embeds/contract';
-
-// Types
 
 type ThemeMode = 'dark' | 'light';
 
@@ -27,12 +24,8 @@ type SavedPreset = {
   savedAt: string;
 };
 
-// Storage keys
-
 const PRESET_STORAGE_KEY = 'f1-telemetry-dashboard:presets';
 const THEME_STORAGE_KEY = 'f1stories-theme'; // shared with f1-stories.gr (public/theme-init.js migrates the old app key)
-
-// One-time readers (called as useState initialisers)
 
 function readInitialSplitMode() {
   if (typeof window === 'undefined') return false;
@@ -73,8 +66,6 @@ function readSavedPresets(): Record<string, SavedPreset> {
   }
 }
 
-// URL builders
-
 function buildDashboardUrl(
   snapshot: DashboardFilterSnapshot,
   splitMode: boolean,
@@ -113,8 +104,6 @@ function buildIframeSnippet(
   ].join('\n');
 }
 
-// Clipboard helpers
-
 function getClipboardErrorMessage(error: unknown, label: string) {
   const isDomEx = typeof DOMException !== 'undefined' && error instanceof DOMException;
   if (isDomEx && (error.name === 'NotAllowedError' || error.name === 'SecurityError')) {
@@ -147,13 +136,10 @@ function isShareCancel(error: unknown) {
   );
 }
 
-// Component
-
 export function DashboardContainer() {
   const data = useDashboard();
   const { filters, selectionData } = data;
 
-  // Local UI state
   const [splitMode, setSplitMode] = useState(readInitialSplitMode);
   const [embedMode] = useState(readInitialEmbedMode);
   const [composer, setComposer] = useState<{
@@ -176,14 +162,6 @@ export function DashboardContainer() {
   const [presetName, setPresetName] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
   const [savedPresets, setSavedPresets] = useState<Record<string, SavedPreset>>(readSavedPresets);
-
-  // Derived layout classes
-  const contentLayoutClass = splitMode ? 'analysis-content analysis-split' : 'analysis-content';
-
-  const pageShellClass = embedMode ? 'page-shell page-shell-embed' : 'page-shell';
-
-  // Computed display values
-  const tabBoundaryResetKey = `${filters.tab}:${filters.sessionKey ?? 'none'}:${filters.lapNum}:${filters.driverNums.join(',')}`;
 
   const sessionLabel = useMemo(
     () =>
@@ -216,8 +194,6 @@ export function DashboardContainer() {
     [filters.snapshot, splitMode, themeMode, embedPanel],
   );
 
-  // Side effects
-
   // Sync URL on any filter/layout change. The address bar carries ?theme= only for embeds: elsewhere a
   // reload or bookmark must follow the stored 'f1stories-theme' choice, which ?theme= would override.
   useEffect(() => {
@@ -238,7 +214,6 @@ export function DashboardContainer() {
     }
   }, [embedMode, embedPanel, filters.snapshot, splitMode, themeMode]);
 
-  // Smooth-scroll to hash fragment on tab change
   useEffect(() => {
     if (typeof window === 'undefined' || embedMode) return;
     const targetId = window.location.hash.replace(/^#/, '');
@@ -262,7 +237,6 @@ export function DashboardContainer() {
     return () => window.clearInterval(timerId);
   }, [embedMode, filters.tab]);
 
-  // Persist presets to localStorage
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
@@ -272,14 +246,12 @@ export function DashboardContainer() {
     }
   }, [savedPresets]);
 
-  // Auto-dismiss feedback toast after 2.6 s
   useEffect(() => {
     if (!feedback || typeof window === 'undefined') return;
     const id = window.setTimeout(() => setFeedback(null), 2600);
     return () => window.clearTimeout(id);
   }, [feedback]);
 
-  // Apply theme attribute + meta theme-color
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const root = window.document.documentElement;
@@ -294,8 +266,6 @@ export function DashboardContainer() {
       themeMode === 'light' ? COLORS.fallback.iframeLight : COLORS.fallback.iframeDark;
     window.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
   }, [themeMode]);
-
-  // Handlers
 
   const handlePresetNameChange = useCallback(
     (value: string) => {
@@ -370,163 +340,12 @@ export function DashboardContainer() {
         tab,
         driverNums: [...filters.driverNums],
       });
-      const drafts: Partial<Record<EmbedPanelId, FigureDraft>> = {};
-      const scopeResolved = Boolean(
-        snapshot.circuit && snapshot.sessionKey != null && snapshot.driverNums.length > 0,
-      );
-      const lapWindowsMatch =
-        data.selectionData.telemetryWindows.length === snapshot.driverNums.length &&
-        data.selectionData.telemetryWindows.every(
-          (window) =>
-            data.selectionData.allLaps[window.driverNumber]?.find(
-              (lap) => lap.lap_number === snapshot.lapNum,
-            )?.date_start === window.lapStart,
-        );
-      const pending =
-        data.anyLoading ||
-        data.driversPending ||
-        data.lapsPending ||
-        data.telemetryLoading ||
-        data.lapsLoading ||
-        !lapWindowsMatch ||
-        !data.comparisonDrivers.every((driver) => !driver.loading && driver.known);
-      if (
-        tab === 'telemetry' &&
-        snapshot.circuit &&
-        snapshot.sessionKey != null &&
-        snapshot.driverNums.length > 0 &&
-        !pending
-      ) {
-        const map = data.selectionData.driverMap;
-        const byColour = new Map<string, number[]>();
-        for (const driver of Object.values(map))
-          byColour.set(driver.team_colour, [
-            ...(byColour.get(driver.team_colour) ?? []),
-            driver.driver_number,
-          ]);
-        byColour.forEach((numbers) => numbers.sort((a, b) => a - b));
-        const lineDashes = [undefined, '10 4', '2 4', '10 4 2 4'];
-        const brakeDashes = ['6 4', '10 3 2 3', '2 3', '10 3 2 3 2 3'];
-        const drivers = snapshot.driverNums.map((number) => {
-          const driver = map[number];
-          const index = (byColour.get(driver.team_colour)?.indexOf(number) ?? 0) % 4;
-          return {
-            number,
-            fullName: driver.full_name,
-            acronym: driver.name_acronym,
-            teamColour: `#${driver.team_colour}`,
-            lineDash: lineDashes[index],
-            brakeDash: brakeDashes[index],
-          };
-        });
-        const speed = figurePlotData(
-          'speed',
-          drivers,
-          data.viewModel.speedData,
-          data.viewModel.comparisonSpeedData,
-          cornerMarks(data.viewModel.comparisonSpeedData, snapshot.driverNums[0], (n) => `C${n}`),
-        );
-        const pedals = figurePlotData(
-          'pedals',
-          drivers,
-          data.viewModel.speedData,
-          data.viewModel.comparisonControlData,
-          cornerMarks(data.viewModel.comparisonSpeedData, snapshot.driverNums[0], (n) => `C${n}`),
-        );
-        const session =
-          data.selectionData.sessionOptions.find((option) => option.v === snapshot.sessionKey)?.l ??
-          `Session ${snapshot.sessionKey}`;
-        const makeDraft = (plot: typeof speed): FigureDraft | undefined => {
-          if (plot.points.length < 2) return undefined;
-          const completeNumbers = new Set(
-            plot.drivers
-              .filter((driver) => {
-                const lap = data.selectionData.allLaps[driver.number]?.find(
-                  (item) => item.lap_number === snapshot.lapNum,
-                );
-                return Boolean(
-                  lap?.lap_duration &&
-                  lap.lap_duration > 0 &&
-                  data.telemetryByDriver[driver.number]?.length,
-                );
-              })
-              .map((driver) => driver.number),
-          );
-          const publishedPlot = omitUnavailableFigureDrivers(plot, completeNumbers);
-          const provenanceDrivers = publishedPlot.drivers.map((driver, index) => {
-            const values = publishedPlot.points.filter(
-              (point) =>
-                Object.entries(point).some(
-                  ([key, value]) =>
-                    key !== 'progress' &&
-                    key !== 'idx' &&
-                    key.endsWith(`_${driver.number}`) &&
-                    typeof value === 'number',
-                ) ||
-                (publishedPlot.axis === 'sample' &&
-                  index === 0 &&
-                  publishedPlot.points.some((point) =>
-                    Object.entries(point).some(
-                      ([key, value]) =>
-                        ['speed', 'throttle', 'brake'].includes(key) && typeof value === 'number',
-                    ),
-                  )),
-            );
-            const status =
-              values.length > 0 &&
-              completeNumbers.has(driver.number) &&
-              !(publishedPlot.axis === 'sample' && index > 0)
-                ? ('complete' as const)
-                : ('missing' as const);
-            return {
-              driverNumber: driver.number,
-              status,
-              sampleCount:
-                status === 'complete' ? (data.telemetryByDriver[driver.number]?.length ?? 0) : 0,
-            };
-          });
-          if (!provenanceDrivers.some((driver) => driver.status === 'complete')) return undefined;
-          return {
-            scope: {
-              year: snapshot.year,
-              circuit: snapshot.circuit as string,
-              sessionKey: snapshot.sessionKey as number,
-              driverNums: [...snapshot.driverNums],
-              lapNum: snapshot.lapNum,
-              tab: 'telemetry',
-            },
-            context: { grandPrix: `${snapshot.circuit} Grand Prix`, session },
-            data: publishedPlot,
-            provenance: {
-              source: 'OpenF1',
-              method: `${plot.kind === 'speed' ? 'Speed' : 'Throttle and brake'} car data plotted on the ${publishedPlot.axis === 'progress' ? 'normalized lap-progress axis' : 'sample axis'}.`,
-              guideExplanation: publishedPlot.guides.length
-                ? 'Vertical guides identify the slow-corner marks inferred by the telemetry repository from the comparison speed trace.'
-                : '',
-              partialAcknowledged: false,
-              drivers: provenanceDrivers,
-            },
-          };
-        };
-        const speedDraft = makeDraft(speed);
-        const pedalDraft = makeDraft(pedals);
-        if (speedDraft) drafts['telemetry-speed-trace'] = structuredClone(speedDraft);
-        if (pedalDraft) drafts['telemetry-throttle-brake'] = structuredClone(pedalDraft);
-      }
+      const { drafts, emptyMessage } = buildComposerDrafts(data, snapshot, initialPanel);
       const legacySnapshot = { ...snapshot };
       setComposer({
         panel: initialPanel,
         drafts,
-        emptyMessage:
-          tab !== 'telemetry' ||
-          (initialPanel &&
-            !['telemetry-speed-trace', 'telemetry-throttle-brake'].includes(initialPanel))
-            ? copy.embed.unsupported
-            : !scopeResolved
-              ? copy.embed.missingScope
-              : pending
-                ? copy.embed.waiting
-                : copy.embed.noPlot,
+        emptyMessage,
         legacy: (panel) =>
           buildIframeSnippet(
             legacySnapshot,
@@ -561,16 +380,17 @@ export function DashboardContainer() {
     window.print();
   }, []);
   const handleToggleSplit = useCallback(() => {
-    setSplitMode((p) => !p);
-    setFeedback(splitMode ? copy.masthead.splitDisabled : copy.masthead.splitEnabled);
+    const next = !splitMode;
+    setSplitMode(next);
+    setFeedback(next ? copy.masthead.splitEnabled : copy.masthead.splitDisabled);
   }, [splitMode]);
   const handleToggleTheme = useCallback(() => {
     const next = themeMode === 'light' ? 'dark' : 'light';
     setThemeMode(next);
+    // Only an explicit toggle is persisted, so OS preference keeps applying until then.
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
-      // only an explicit choice is stored, so the OS preference keeps applying until then
       /* storage unavailable */
     }
   }, [themeMode]);
@@ -599,8 +419,6 @@ export function DashboardContainer() {
     };
   }, [teamDriverColor, themeMode]);
 
-  // Render
-
   return (
     <DriverProvider
       driverNums={data.filters.driverNums}
@@ -617,9 +435,6 @@ export function DashboardContainer() {
         feedback={feedback}
         embedTitle={embedTitle}
         openDashboardUrl={openDashboardUrl}
-        contentLayoutClass={contentLayoutClass}
-        pageShellClass={pageShellClass}
-        tabBoundaryResetKey={tabBoundaryResetKey}
         onPresetNameChange={handlePresetNameChange}
         onSavePreset={handleSavePreset}
         onShareTab={handleShareTab}

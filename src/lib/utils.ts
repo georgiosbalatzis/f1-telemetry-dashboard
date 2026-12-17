@@ -19,3 +19,17 @@ export function fmtClock(date: string) {
 
 /** Stated once per view so each row can show a bare HH:mm:ss. */
 export const CLOCK_ZONE_NOTE = `Times are local (${Intl.DateTimeFormat().resolvedOptions().timeZone}), 24-hour`;
+
+/** OpenF1 historical data begins with the 2023 season. */
+export const FIRST_SEASON_YEAR = 2023;
+
+export function downloadBlob(blob: Blob, filename: string) {
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}

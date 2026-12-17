@@ -30,51 +30,6 @@ export function lapIdentity(lap: OpenF1Lap): LapIdentity {
   };
 }
 
-export type LapEvidence = {
-  source: string;
-  phase: 3;
-  start: string;
-  end: string;
-  validLapNumbers: number[];
-  deletedLapNumbers: number[];
-};
-
-/** Requires independently verified phase and validity; a fast-looking lap alone is never Q3 evidence. */
-export function selectQ3Laps(laps: OpenF1Lap[], evidence: LapEvidence) {
-  if (
-    !evidence.source.trim() ||
-    evidence.phase !== 3 ||
-    !(Date.parse(evidence.start) < Date.parse(evidence.end))
-  ) {
-    throw new Error('Verified Q3 interval required.');
-  }
-
-  const startMs = Date.parse(evidence.start);
-  const endMs = Date.parse(evidence.end);
-
-  const candidates = laps
-    .filter((lap) => {
-      const lapStartMs = Date.parse(lap.date_start);
-      return (
-        evidence.validLapNumbers.includes(lap.lap_number) &&
-        !evidence.deletedLapNumbers.includes(lap.lap_number) &&
-        !lap.is_pit_out_lap &&
-        (lap.lap_duration ?? 0) > 0 &&
-        lapStartMs >= startMs &&
-        lapStartMs < endMs
-      );
-    })
-    .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
-
-  return {
-    candidates,
-    discrepancy:
-      candidates.length === 2
-        ? null
-        : `Expected two verified Q3 flying laps; found ${candidates.length}.`,
-  };
-}
-
 /** OpenF1 pit mini-sectors exclude in-laps, but do not establish official lap validity. */
 export function isFlyingLap(lap: OpenF1Lap, events: OpenF1RaceControl[] = []) {
   const validity = events

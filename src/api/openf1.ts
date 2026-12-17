@@ -14,8 +14,6 @@ const FALLBACK_LAP_WINDOW_MS = 120_000;
 // request starts are spaced this far apart. ~2.9 requests/second.
 const MIN_GAP_MS = 350;
 
-// Types
-
 export interface OpenF1Meeting {
   meeting_key: number;
   meeting_name: string;
@@ -155,8 +153,6 @@ export interface OpenF1SessionResult {
   meeting_key: number;
 }
 
-// URL builder
-
 type QueryValue = string | number | boolean | null | undefined;
 type RequestOptions = {
   signal?: AbortSignal;
@@ -187,8 +183,6 @@ export function buildUrl(
   for (const [k, v] of sortEntries(dateFilters)) parts.push(`${k}${v}`);
   return `${BASE}/${endpoint}${parts.length ? '?' + parts.join('&') : ''}`;
 }
-
-// Fetch with retry
 
 // Pace actual provider starts in FIFO order; cancelled queued requests use no slot.
 let lastDispatch = -Infinity;
@@ -393,8 +387,6 @@ export interface OpenF1Interval {
   session_key: number;
   meeting_key: number;
 }
-
-// API functions
 
 export const getMeetings = (year: number, options?: RequestOptions) =>
   fetchJson<OpenF1Meeting>(buildUrl('meetings', { year }), options);

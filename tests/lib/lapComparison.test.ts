@@ -9,7 +9,6 @@ import {
   lapIdentity,
   projectPosition,
   resampleLaps,
-  selectQ3Laps,
   seriesKey,
   timingValidation,
   validateCorners,
@@ -26,34 +25,6 @@ describe('same-driver physical distance comparison', () => {
     expect(lapIdentity({ ...testLap, date_start: '2026-10-10T14:20:00+00:00' })).toEqual(a);
     expect(lapIdentity({ ...testLap, lap_duration: 101 }).id).not.toBe(a.id);
     expect(() => lapIdentity({ ...testLap, is_pit_out_lap: true })).toThrow();
-  });
-  it('requires verified Q3 evidence and reports missing or extra candidates', () => {
-    const laps = [
-      testLap,
-      { ...testLap, lap_number: 24, date_start: '2026-10-10T14:28:00Z' },
-      { ...testLap, lap_number: 12, date_start: '2026-10-10T13:57:00Z' },
-    ];
-    const evidence = {
-      phase: 3 as const,
-      source: 'Verified timing + deletion review',
-      start: '2026-10-10T14:17:00Z',
-      end: '2026-10-10T14:30:00Z',
-      validLapNumbers: [12, 21, 24],
-      deletedLapNumbers: [],
-    };
-    expect(selectQ3Laps(laps.reverse(), evidence).candidates.map((l) => l.lap_number)).toEqual([
-      21, 24,
-    ]);
-    expect(selectQ3Laps(laps, { ...evidence, deletedLapNumbers: [24] }).discrepancy).toContain(
-      'found 1',
-    );
-    expect(
-      selectQ3Laps([...laps, { ...testLap, lap_number: 22 }], {
-        ...evidence,
-        validLapNumbers: [21, 22, 24],
-      }).discrepancy,
-    ).toContain('found 3');
-    expect(() => selectQ3Laps(laps, { ...evidence, source: '' })).toThrow();
   });
   it('clips actual lap boundaries and rejects corrupt, duplicate and backwards timestamps without mutating raw data', () => {
     const { car } = circle(testLap);

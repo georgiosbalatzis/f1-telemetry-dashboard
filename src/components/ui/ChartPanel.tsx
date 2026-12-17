@@ -87,7 +87,7 @@ export function ChartPanel({
     const background =
       getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() ||
       COLORS.fallback.exportBackground;
-    void exportChartAsSvg(chartSvg, `${sanitizeFilename(exportName)}.svg`, {
+    exportChartAsSvg(chartSvg, `${sanitizeFilename(exportName)}.svg`, {
       legend,
       textColor,
       backgroundColor: background,

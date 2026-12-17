@@ -1,3 +1,5 @@
+import { downloadBlob } from './utils';
+
 export type ExportChartLegendItem = {
   label: string;
   color: string;
@@ -203,18 +205,6 @@ export function buildExportMarkup(
   return serializer.serializeToString(exportSvg);
 }
 
-function downloadSvg(filename: string, markup: string) {
-  const blob = new Blob([markup], { type: 'image/svg+xml;charset=utf-8' });
-  const objectUrl = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = objectUrl;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(objectUrl);
-}
-
 /** Combines charts stacked in one panel (e.g. Weather's shared-time traces) into one SVG, keeping their on-screen offsets. */
 export function stackChartSvgs(svgs: SVGSVGElement[]): SVGSVGElement {
   const top = svgs[0].getBoundingClientRect().top;
@@ -241,7 +231,7 @@ export function sanitizeFilename(value: string) {
     .replace(/(^-|-$)/g, '');
 }
 
-export async function exportChartAsSvg(
+export function exportChartAsSvg(
   svg: SVGSVGElement,
   filename: string,
   options: ExportChartOptions,
@@ -252,5 +242,5 @@ export async function exportChartAsSvg(
     backgroundColor: options.backgroundColor,
     legendFontSize: options.legendFontSize ?? 12,
   });
-  downloadSvg(filename, markup);
+  downloadBlob(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' }), filename);
 }

@@ -244,31 +244,3 @@ export async function figurePng(image: FigureImage, scale = 3): Promise<Blob> {
     URL.revokeObjectURL(url);
   }
 }
-
-/** Stack synchronized saved panels without rasterizing their SVG geometry. */
-export function stackFigureImages(images: FigureImage[]): FigureImage {
-  if (!images.length || images.some((image) => image.width !== images[0].width)) {
-    throw new Error('Synchronized panels must have the same width.');
-  }
-  const doc = document.implementation.createDocument('http://www.w3.org/2000/svg', 'svg');
-  const root = doc.documentElement;
-  let height = 0;
-
-  for (const image of images) {
-    const parsed = new DOMParser().parseFromString(image.svg, 'image/svg+xml');
-    if (parsed.querySelector('parsererror')) throw new Error('Invalid SVG panel.');
-    const nested = doc.importNode(parsed.documentElement, true);
-    nested.setAttribute('y', String(height));
-    root.appendChild(nested);
-    height += image.height;
-  }
-
-  root.setAttribute('width', String(images[0].width));
-  root.setAttribute('height', String(height));
-  root.setAttribute('viewBox', `0 0 ${images[0].width} ${height}`);
-  return {
-    svg: new XMLSerializer().serializeToString(root),
-    width: images[0].width,
-    height,
-  };
-}

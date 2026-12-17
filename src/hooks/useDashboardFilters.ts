@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Tab } from '../lib/types';
 import { TAB_ORDER } from '../lib/tabLabels';
+import { FIRST_SEASON_YEAR } from '../lib/utils';
 
 export type DashboardFilterSnapshot = {
   year: number;
@@ -11,7 +12,7 @@ export type DashboardFilterSnapshot = {
   tab: Tab;
 };
 
-const VALID_YEAR_RANGE = [2023, new Date().getFullYear()] as const;
+const VALID_YEAR_RANGE = [FIRST_SEASON_YEAR, new Date().getFullYear()] as const;
 const VALID_DRIVER_RANGE = [1, 99] as const;
 const VALID_LAP_RANGE = [1, 200] as const;
 const VALID_CIRCUIT_PATTERN = /^[A-Za-z0-9 ._'-]{1,80}$/;

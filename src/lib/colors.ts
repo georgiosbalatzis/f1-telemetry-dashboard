@@ -91,3 +91,38 @@ export function chartColorForTheme(color: string, themeMode: 'dark' | 'light') {
   }
   return '#000000';
 }
+
+const LINE_DASH = [undefined, '10 4', '2 4', '10 4 2 4'] as const;
+const BRAKE_DASH = ['6 4', '10 3 2 3', '2 3', '10 3 2 3 2 3'] as const;
+
+export type DriverDashFn = {
+  (driverNumber: number, channel: 'brake'): string;
+  (driverNumber: number, channel?: 'line' | 'brake'): string | undefined;
+};
+
+/** Assigns stroke dash patterns so teammates sharing a team colour stay distinguishable. */
+export function createDriverDash(
+  driverMap: Record<number, { driver_number: number; team_colour: string }>,
+): DriverDashFn {
+  const teamIndex: Record<number, number> = {};
+  const byTeam = new Map<string, number[]>();
+  for (const driver of Object.values(driverMap)) {
+    const group = byTeam.get(driver.team_colour);
+    if (group) group.push(driver.driver_number);
+    else byTeam.set(driver.team_colour, [driver.driver_number]);
+  }
+  byTeam.forEach((numbers) => {
+    numbers
+      .sort((a, b) => a - b)
+      .forEach((number, index) => {
+        teamIndex[number] = index;
+      });
+  });
+  function driverDash(driverNumber: number, channel: 'brake'): string;
+  function driverDash(driverNumber: number, channel?: 'line' | 'brake'): string | undefined;
+  function driverDash(driverNumber: number, channel?: 'line' | 'brake'): string | undefined {
+    const index = (teamIndex[driverNumber] ?? 0) % 4;
+    return channel === 'brake' ? BRAKE_DASH[index] : LINE_DASH[index];
+  }
+  return driverDash;
+}

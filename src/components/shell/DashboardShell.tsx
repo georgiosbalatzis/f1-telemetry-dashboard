@@ -20,8 +20,7 @@ import { DashboardSelectors } from './DashboardSelectors';
 import { DashboardTabs } from './DashboardTabs';
 import { DriverSelector } from './DriverSelector';
 import { ChartSkeleton, Err } from '../ui/shared';
-
-// Lazy-loaded tab chunks
+import { FIRST_SEASON_YEAR } from '../../lib/utils';
 
 const TelemetryTab = lazy(() =>
   import('../tabs/TelemetryTab').then((m) => ({ default: m.TelemetryTab })),
@@ -64,28 +63,16 @@ function TabLoadingPlaceholder({
   );
 }
 
-// Props
-
 type DashboardShellProps = {
-  // Core data (from useDashboard)
   data: DashboardData;
-
-  // UI state
   splitMode: boolean;
   embedMode: boolean;
   themeMode: 'dark' | 'light';
   presetName: string;
   presetNames: string[];
   feedback: string | null;
-
-  // Computed display values
   embedTitle: string;
   openDashboardUrl: string;
-  contentLayoutClass: string;
-  pageShellClass: string;
-  tabBoundaryResetKey: string;
-
-  // Handlers
   onPresetNameChange: (name: string) => void;
   onSavePreset: () => void;
   onShareTab: (tab: Tab) => Promise<void>;
@@ -97,8 +84,6 @@ type DashboardShellProps = {
   onBack: () => void;
 };
 
-// Component
-
 export function DashboardShell({
   data,
   splitMode,
@@ -109,9 +94,6 @@ export function DashboardShell({
   feedback,
   embedTitle,
   openDashboardUrl,
-  contentLayoutClass,
-  pageShellClass,
-  tabBoundaryResetKey,
   onPresetNameChange,
   onSavePreset,
   onShareTab,
@@ -151,6 +133,10 @@ export function DashboardShell({
     lapsPending,
     expectsDrivers,
   } = data;
+
+  const contentLayoutClass = splitMode ? 'analysis-content analysis-split' : 'analysis-content';
+  const pageShellClass = embedMode ? 'page-shell page-shell-embed' : 'page-shell';
+  const tabBoundaryResetKey = `${filters.tab}:${filters.sessionKey ?? 'none'}:${filters.lapNum}:${filters.driverNums.join(',')}`;
 
   const failedEmbedDrivers = embedMode
     ? comparisonDrivers.filter((driver) => driver.status !== 'Loaded' && !driver.loading)
@@ -528,10 +514,8 @@ export function DashboardShell({
 }
 
 const NO_LAPS: OpenF1Lap[] = [];
-
-// Year options constant (computed once at module load)
 const LAP_TABS: Tab[] = ['telemetry', 'energy', 'trackmap', 'broadcast'];
 const YEAR_OPTIONS = Array.from(
-  { length: new Date().getFullYear() - 2022 },
-  (_, index) => 2023 + index,
+  { length: new Date().getFullYear() - FIRST_SEASON_YEAR + 1 },
+  (_, index) => FIRST_SEASON_YEAR + index,
 );

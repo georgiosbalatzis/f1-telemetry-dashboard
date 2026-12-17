@@ -27,10 +27,8 @@ const LAP_FETCH_DEBOUNCE_MS = 200;
 const MAX_DRIVER_SLOTS = 4;
 
 export function useDashboard() {
-  // Filter state (URL-synced)
   const filters = useDashboardFilters();
 
-  // Tab-driven data-fetch flags
   const needsTelemetryData =
     filters.tab === 'telemetry' || filters.tab === 'energy' || filters.tab === 'broadcast';
   const needsStrategyData = filters.tab === 'tires';
@@ -40,7 +38,6 @@ export function useDashboard() {
   const needsPositionsData = filters.tab === 'positions';
   const needsIntervalsData = filters.tab === 'intervals';
 
-  // Session-level API calls
   const meetings = useMeetings(filters.year);
   const sessions = useSessions(filters.year, filters.circuit);
   const drivers = useDrivers(filters.sessionKey);
@@ -76,7 +73,6 @@ export function useDashboard() {
     filters.lapSelectionAuto ? 0 : LAP_FETCH_DEBOUNCE_MS,
   );
 
-  // Selection data: derives circuit/session/driver/lap options
   const selectionData = useDashboardSelectionData({
     meetings: meetings.data,
     sessions: sessions.data,
@@ -97,7 +93,6 @@ export function useDashboard() {
     setLapNum: filters.setAutoLapNum,
   });
 
-  // Telemetry — windowed to the selected lap per driver
   const windows = selectionData.telemetryWindows;
   const win = (index: number) => ({
     start: needsTelemetryData ? windows[index]?.lapStart || null : null,
@@ -119,7 +114,6 @@ export function useDashboard() {
     filters.tab === 'incidents' || lapsArrived ? filters.sessionKey : null,
   );
 
-  // GPS location — windowed to the selected lap per driver
   const locKey = needsLocationData ? filters.sessionKey : null;
   const locWin = (index: number) => ({
     start: needsLocationData ? windows[index]?.lapStart || null : null,
@@ -131,7 +125,6 @@ export function useDashboard() {
   const loc3 = useLapLocation(locKey, driverSlots[3], locWin(3).start, locWin(3).next);
   const locationStates = useMemo(() => [loc0, loc1, loc2, loc3], [loc0, loc1, loc2, loc3]);
 
-  // Derived data structures
   const locationData = useMemo(
     () => [loc0.data, loc1.data, loc2.data, loc3.data],
     [loc0.data, loc1.data, loc2.data, loc3.data],
@@ -213,7 +206,6 @@ export function useDashboard() {
     ],
   );
 
-  // View model: tab-gated data transformations for charts
   const viewModel = useDashboardViewModel({
     activeTab: filters.tab,
     allLaps: selectionData.allLaps,
@@ -239,14 +231,12 @@ export function useDashboard() {
   const driversPending = !nothingToLoad && drivers.data === null;
   const lapsPending = !nothingToLoad && laps0.data === null && laps0.error === null;
 
-  // Aggregate loading flags
   const anyLoading =
     meetings.loading || sessions.loading || drivers.loading || sessionResults.loading;
   const lapsLoading = lapStates.some((s) => s.loading);
   const locationLoading = needsLocationData && locationStates.some((s) => s.loading);
   const telemetryLoading = needsTelemetryData && telemetryStates.some((s) => s.loading);
 
-  // Lap navigation
   const totalLaps =
     selectionData.lapOptions.length > 0
       ? selectionData.lapOptions[selectionData.lapOptions.length - 1]

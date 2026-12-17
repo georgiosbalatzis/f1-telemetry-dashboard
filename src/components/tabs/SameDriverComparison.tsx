@@ -23,7 +23,7 @@ import { ResponsiveTelemetryPlot } from '../../embeds/TelemetryPlot';
 import { serializeFigureBundle, type FigureBundle } from '../../embeds/contract';
 import { ChartPanel } from '../ui/ChartPanel';
 import { ChartSkeleton, Err, NoData, Panel } from '../ui/shared';
-import { fmtLap } from '../../lib/utils';
+import { downloadBlob, fmtLap } from '../../lib/utils';
 
 type Props = {
   sessionKey: number;
@@ -205,12 +205,7 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
       }
 
       const extension = format === 'json' ? 'f1embed.json' : format === 'raw' ? 'raw.json' : format;
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `lap-comparison-${kind}.${extension}`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadBlob(blob, `lap-comparison-${kind}.${extension}`);
     } catch (error) {
       setExportError(error instanceof Error ? error.message : String(error));
     } finally {

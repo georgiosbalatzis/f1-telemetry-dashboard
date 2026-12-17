@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { copy } from '../copy';
+import { downloadBlob } from '../lib/utils';
 import { buildFigureAnalysisLink } from './links';
 import {
   serializeFigureBundle,
@@ -173,15 +174,12 @@ export function EmbedComposer({
       };
 
       validateFigureBundle(bundle);
-      const blob = new Blob([serializeFigureBundle(bundle)], {
-        type: 'application/json;charset=utf-8',
-      });
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = objectUrl;
-      link.download = marker;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      downloadBlob(
+        new Blob([serializeFigureBundle(bundle)], {
+          type: 'application/json;charset=utf-8',
+        }),
+        marker,
+      );
     } catch (reason) {
       setError(copy.embed.exportError(reason instanceof Error ? reason.message : String(reason)));
     } finally {

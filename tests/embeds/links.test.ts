@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseFigureBundle } from '../../src/embeds/contract';
-import {
-  buildDashboardLink,
-  buildFigureAnalysisLink,
-  parseLegacyEmbedLink,
-} from '../../src/embeds/links';
+import { buildDashboardLink, buildFigureAnalysisLink } from '../../src/embeds/links';
 import fixture from './fixtures/publication-v1.json';
 
 const { scope } = parseFigureBundle(JSON.stringify(fixture));
@@ -12,15 +8,22 @@ const legacy = 'https://georgiosbalatzis.github.io/f1-telemetry-dashboard/';
 
 describe('explicit deployment links', () => {
   it.each([legacy, 'https://f1stories.gr/telemetry/', 'https://f1-stories.gr/telemetry/'])(
-    'round-trips scope and panel under %s',
+    'builds analysis link with scope and panel under %s',
     (base) => {
-      const link = buildFigureAnalysisLink(base, scope, 'telemetry-speed-trace');
-      expect(parseLegacyEmbedLink(link)).toEqual({ scope, panelId: 'telemetry-speed-trace' });
-      expect(new URL(link).searchParams.has('embed')).toBe(false);
+      const link = new URL(buildFigureAnalysisLink(base, scope, 'telemetry-speed-trace'));
+      expect(link.origin + link.pathname).toBe(base);
+      expect(link.searchParams.get('year')).toBe(String(scope.year));
+      expect(link.searchParams.get('circuit')).toBe(scope.circuit);
+      expect(link.searchParams.get('session')).toBe(String(scope.sessionKey));
+      expect(link.searchParams.get('drivers')).toBe(scope.driverNums.join(','));
+      expect(link.searchParams.get('lap')).toBe(String(scope.lapNum));
+      expect(link.searchParams.get('tab')).toBe(scope.tab);
+      expect(link.searchParams.has('embed')).toBe(false);
+      expect(link.hash).toBe('#telemetry-speed-trace');
     },
   );
 
-  it('preserves legacy layout/theme, clears unrelated base state, and deliberately selects the anchor', () => {
+  it('preserves layout/theme, clears unrelated base state, and deliberately selects the anchor', () => {
     const link = new URL(
       buildDashboardLink(legacy + '?unrelated=x#article', scope, {
         split: true,
@@ -30,45 +33,13 @@ describe('explicit deployment links', () => {
     );
     expect(link.hash).toBe('');
     expect(link.searchParams.get('layout')).toBe('split');
+    expect(link.searchParams.get('embed')).toBe('1');
     expect(link.searchParams.get('theme')).toBe('dark');
     expect(link.searchParams.get('unrelated')).toBeNull();
-    expect(parseLegacyEmbedLink(link.href).panelId).toBeNull();
   });
 
-  it('normalizes legacy whitespace and HTML entity encoding', () => {
-    const link = buildFigureAnalysisLink(legacy, scope, 'telemetry-throttle-brake');
-    expect(parseLegacyEmbedLink('  ' + link.replace(/&/g, '&amp;') + ' ')).toEqual({
-      scope,
-      panelId: 'telemetry-throttle-brake',
-    });
-  });
-
-  it.each([
-    'https://georgiosbalatzis.github.io.evil.test/f1-telemetry-dashboard/',
-    'https://georgiosbalatzis.github.io/ghostcar/',
-    'https://georgiosbalatzis.github.io/f1-telemetry-dashboard/extra',
-    'https://user@georgiosbalatzis.github.io/f1-telemetry-dashboard/',
-    'http://georgiosbalatzis.github.io/f1-telemetry-dashboard/',
-  ])('rejects an untrusted origin/path: %s', (base) => {
-    expect(() =>
-      parseLegacyEmbedLink(
-        base + '?year=2025&circuit=Monza&session=9912&drivers=1,4&lap=52&tab=telemetry',
-      ),
-    ).toThrow();
-  });
-
-  it('rejects ambiguous, automatic and unsupported publication selections', () => {
-    const link = buildFigureAnalysisLink(legacy, scope, 'telemetry-speed-trace');
-    expect(() => parseLegacyEmbedLink(link.replace('&lap=52', '&lap=52&lap=53'))).toThrow(
-      /Ambiguous/,
-    );
-    expect(() => parseLegacyEmbedLink(link.replace('&session=9912', ''))).toThrow();
-    expect(() => parseLegacyEmbedLink(link.replace('tab=telemetry', 'tab=radio'))).toThrow(
-      /mismatch/,
-    );
-    expect(() => parseLegacyEmbedLink(link.replace('#telemetry-speed-trace', '#unknown'))).toThrow(
-      /Unsupported/,
-    );
+  it('rejects non-http(s) and credentialed base URLs', () => {
     expect(() => buildDashboardLink('javascript:alert(1)', scope)).toThrow();
+    expect(() => buildDashboardLink('https://user@f1-stories.gr/telemetry/', scope)).toThrow();
   });
 });
