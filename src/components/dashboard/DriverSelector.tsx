@@ -1,6 +1,6 @@
 import { useState, memo } from 'react';
 import type { OpenF1Driver } from '../../api/openf1';
-import { teamColor } from '../../constants/colors';
+import { teamColor } from '../../lib/colors';
 import { copy } from '../../copy';
 import { DriverChip } from './shared';
 

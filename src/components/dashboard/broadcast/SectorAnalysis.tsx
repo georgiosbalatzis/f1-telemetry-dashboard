@@ -1,4 +1,4 @@
-import { COLORS } from '../../../constants/colors';
+import { COLORS } from '../../../lib/colors';
 import type { DriverLapSummary, SectorRow } from '../types';
 import { EmbedPanelButton, NoData, Panel, TableSkeleton } from '../shared';
 import { fmtLap } from '../utils';

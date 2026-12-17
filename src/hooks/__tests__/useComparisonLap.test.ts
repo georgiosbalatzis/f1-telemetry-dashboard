@@ -2,8 +2,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import * as api from '../../api/openf1';
 import { useComparisonLap } from '../useOpenF1';
-import { testLap } from '../../telemetry/__tests__/fixtures';
-import { lapIdentity } from '../../telemetry/lapComparison';
+import { testLap } from '../../lib/__tests__/fixtures';
+import { lapIdentity } from '../../lib/lapComparison';
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 it('retrieves and caches two laps from #44 independently, using both verified boundaries', async () => {
   const a = { ...testLap, session_key: 88113 }, b = { ...a, lap_number: 24, date_start: '2026-10-10T14:28:00Z' };

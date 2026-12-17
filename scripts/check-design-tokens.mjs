@@ -1,9 +1,9 @@
-// Checks src/index.css against docs/design-tokens.json. Needs no network and no F1 Stories checkout.
+// Checks src/index.css against config/design-tokens.json. Needs no network and no F1 Stories checkout.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-const manifest = JSON.parse(read('docs/design-tokens.json'));
+const manifest = JSON.parse(read('config/design-tokens.json'));
 const css = read('src/index.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@import[^;]+;/g, '');
 const normalize = value => value.trim().replace(/\s+/g, ' ');
 const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
@@ -40,4 +40,4 @@ for (const [local, canonical] of Object.entries({
   '--text-strong': '--text-primary', '--text-muted': '--text-secondary', '--text-dim': '--text-secondary',
   '--accent': '--accent', '--focus': '--accent',
 })) assert.equal(resolve(local, technical), manifest.themes.dark[canonical], `Fixed-dark panel: ${local}`);
-console.log('Tokens match docs/design-tokens.json.');
+console.log('Tokens match config/design-tokens.json.');

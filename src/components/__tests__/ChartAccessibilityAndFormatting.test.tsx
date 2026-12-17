@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { OpenF1Driver, OpenF1Pit, OpenF1RaceControl, OpenF1Stint, OpenF1TeamRadio } from '../../api/openf1';
-import { chartColorForTheme, contrastRatio } from '../../constants/colors';
+import { chartColorForTheme, contrastRatio } from '../../lib/colors';
 import { DriverProvider } from '../../contexts/DriverContext';
 import { Stat } from '../dashboard/shared';
 import { StrategyTab } from '../dashboard/StrategyTab';
@@ -9,7 +9,7 @@ import { evenTicks, formatLapAxis, formatPedalAxis } from '../dashboard/chartAxi
 import { IncidentsTab } from '../dashboard/IncidentsTab';
 import { RadioTab } from '../dashboard/RadioTab';
 import { fmtClock } from '../dashboard/utils';
-import { stackChartSvgs } from '../../utils/exportChart';
+import { stackChartSvgs } from '../../lib/exportChart';
 
 afterEach(cleanup);
 

@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { TelemetryPlot } from './TelemetryPlot';
 import { figureLegend } from './plotModel';
-import { buildExportMarkup } from '../utils/exportChart';
+import { buildExportMarkup } from '../lib/exportChart';
 import type { FigureData, FigureImage, FigureTheme } from './contract';
 
 const SURFACE_CSS = `

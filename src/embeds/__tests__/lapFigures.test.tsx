@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { comparisonFixture } from '../../telemetry/__tests__/fixtures';
+import { comparisonFixture } from '../../lib/__tests__/fixtures';
 import { lapFigureBundle, lapFigureData, selectLapFigure, alignedCsv } from '../lapFigures';
 import { parseFigureBundle, serializeFigureBundle, validateFigureBundle } from '../contract';
 import { TelemetryPlot } from '../TelemetryPlot';

@@ -21,9 +21,9 @@ Browser floor: Safari / iOS 16.4+, Chrome and Edge 111+, Firefox 128+ (Tailwind 
 
 f1-stories.gr pulls a pinned commit of this repo, runs `npm run build:f1stories`, and serves the output at `https://f1-stories.gr/telemetry/`.
 
-The old `georgiosbalatzis.github.io/f1-telemetry-dashboard/` URL now redirects there. [`pages-mode.json`](pages-mode.json) is set to `"legacy-redirects"`, so [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs `npm run build:legacy-redirects` and publishes client-side redirect pages ([`scripts/legacy-redirects.mjs`](scripts/legacy-redirects.mjs)) that keep the path, query string and hash. Static figures and datasets stay reachable at their old paths.
+The old `georgiosbalatzis.github.io/f1-telemetry-dashboard/` URL now redirects there. [`config/pages-mode.json`](config/pages-mode.json) is set to `"legacy-redirects"`, so [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs `npm run build:legacy-redirects` and publishes client-side redirect pages ([`scripts/legacy-redirects.mjs`](scripts/legacy-redirects.mjs)) that keep the path, query string and hash. Static figures and datasets stay reachable at their old paths.
 
-If you ever need to roll f1-stories.gr back to a build without `/telemetry/`, switch `"mode"` in `pages-mode.json` back to `"app"` first so readers do not loop between the two hosts.
+If you ever need to roll f1-stories.gr back to a build without `/telemetry/`, switch `"mode"` in `config/pages-mode.json` back to `"app"` first so readers do not loop between the two hosts.
 
 ## Article embeds
 
@@ -33,6 +33,6 @@ Adding `?embed=1` to any dashboard URL (plus an optional `#panel-id` hash for a 
 
 ## Docs
 
-- [Design tokens](docs/DESIGN_TOKENS.md) and [`docs/design-tokens.json`](docs/design-tokens.json)
-- [Theme storage](docs/THEME.md)
-- [Race Desk navigation](docs/RACE_DESK.md)
+- [Design tokens](docs/design-tokens.md) and [`config/design-tokens.json`](config/design-tokens.json)
+- [Theme storage](docs/theme.md)
+- [Race Desk navigation](docs/race-desk.md)

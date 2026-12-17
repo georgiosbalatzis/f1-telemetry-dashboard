@@ -1,4 +1,4 @@
-import { lapIdentity } from '../telemetry/lapComparison';
+import { lapIdentity } from '../lib/lapComparison';
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import type {
   OpenF1Meeting, OpenF1Session, OpenF1Driver, OpenF1Lap,

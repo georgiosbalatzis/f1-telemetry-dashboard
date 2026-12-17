@@ -1,5 +1,5 @@
-import { chartColorForTheme, COLORS } from '../constants/colors';
-import type { ExportChartLegendItem } from '../utils/exportChart';
+import { chartColorForTheme, COLORS } from '../lib/colors';
+import type { ExportChartLegendItem } from '../lib/exportChart';
 import type { ComparisonPoint, SpeedPoint } from '../components/dashboard/types';
 import type { FigureData, FigureDriver, FigureGuide, FigureTheme } from './contract';
 

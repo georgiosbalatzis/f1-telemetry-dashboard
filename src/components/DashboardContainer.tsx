@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDashboard } from '../hooks/useDashboard';
 import { useEmbedHeightReporter } from '../hooks/useEmbedHeightReporter';
 import type { DashboardFilterSnapshot } from '../hooks/useDashboardFilters';
-import { COLORS, chartColorForTheme } from '../constants/colors';
+import { COLORS, chartColorForTheme } from '../lib/colors';
 import { DriverProvider } from '../contexts/DriverContext';
 import { DashboardShell } from './DashboardShell';
 import { TAB_LABELS } from './dashboard/tabLabels';

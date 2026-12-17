@@ -1,4 +1,4 @@
-import { COLORS } from '../../../constants/colors';
+import { COLORS } from '../../../lib/colors';
 import type { SectorRow } from '../types';
 import { EmbedPanelButton, Panel } from '../shared';
 

@@ -2,7 +2,7 @@ import { Children, isValidElement, useContext, type ReactNode } from 'react';
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import { AlertTriangle, Code2, Loader2 } from 'lucide-react';
 import type { OpenF1Driver } from '../../api/openf1';
-import { teamColor } from '../../constants/colors';
+import { teamColor } from '../../lib/colors';
 import { copy } from '../../copy';
 import { TabLeadContext } from './tabLeadContext';
 import { cn } from './utils';

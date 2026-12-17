@@ -22,12 +22,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # pages-mode.json: "app" publishes the app here; "legacy-redirects" publishes pages that send readers to
-      # f1-stories.gr/telemetry/ (see README, "Moved to f1-stories.gr").
+      # config/pages-mode.json: "app" publishes the app here; "legacy-redirects" publishes pages that send readers to
+      # f1-stories.gr/telemetry/ (see README, "Deployment").
       - id: mode
         run: |
-          mode=$(jq -er .mode pages-mode.json)
-          case "$mode" in app|legacy-redirects) ;; *) echo "::error file=pages-mode.json::unknown mode '$mode'"; exit 1 ;; esac
+          mode=$(jq -er .mode config/pages-mode.json)
+          case "$mode" in app|legacy-redirects) ;; *) echo "::error file=config/pages-mode.json::unknown mode '$mode'"; exit 1 ;; esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

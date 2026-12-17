@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { COLORS } from '../constants/colors';
+import { COLORS } from '../lib/colors';
 import {
   AXIS_TICK,
   AXIS_TICK_SOFT,

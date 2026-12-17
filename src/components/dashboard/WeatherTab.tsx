@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { OpenF1Weather } from '../../api/openf1';
-import { COLORS } from '../../constants/colors';
+import { COLORS } from '../../lib/colors';
 import type { WeatherTrendPoint } from './types';
 import { copy } from '../../copy';
 import { PanelSelection, CardGridSkeleton, ChartSkeleton, ChartTip, Err, NoData } from './shared';

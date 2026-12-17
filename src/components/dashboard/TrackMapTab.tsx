@@ -1,5 +1,5 @@
 import { useMemo, memo } from 'react';
-import { teamColor } from '../../constants/colors';
+import { teamColor } from '../../lib/colors';
 import type { OpenF1Location } from '../../api/openf1';
 import { useDriverContext } from '../../contexts/useDriverContext';
 import { PanelSelection, ChartSkeleton, EmbedPanelButton, NoData, Panel } from './shared';

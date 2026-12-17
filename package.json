@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc -b --pretty false",
+    "typecheck": "tsc --noEmit --pretty false",
     "build": "npm run typecheck && vite build",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
@@ -16,7 +16,7 @@
     "check:tokens": "node scripts/check-design-tokens.mjs",
     "build:f1stories": "node scripts/build-f1stories.mjs",
     "build:legacy-redirects": "npm run build:f1stories && node scripts/legacy-redirects.mjs dist dist-legacy",
-    "build:interactive": "vite build --config vite.interactive.config.ts",
+    "build:interactive": "vite build --config config/vite.interactive.config.ts",
     "postbuild": "node scripts/copy-publication-analysis.mjs"
   },
   "dependencies": {

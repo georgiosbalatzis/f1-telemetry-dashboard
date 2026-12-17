@@ -1,5 +1,5 @@
-import type { AlignedLap, CornerMarker, DistancePoint, TrackReference } from '../telemetry/lapComparison';
-import { DEFAULT_ALIGNMENT, seriesKey, timingValidation, validateCorners } from '../telemetry/lapComparison';
+import type { AlignedLap, CornerMarker, DistancePoint, TrackReference } from '../lib/lapComparison';
+import { DEFAULT_ALIGNMENT, seriesKey, timingValidation, validateCorners } from '../lib/lapComparison';
 import type { FigureBundle, FigureData, PublicationScope } from './contract';
 
 /** All individual/combined views retain the same physical origin and fixed speed scale. */

@@ -1,6 +1,6 @@
 import { useMemo, memo } from 'react';
 import type { OpenF1Pit, OpenF1Stint } from '../../api/openf1';
-import { COLORS, teamColor } from '../../constants/colors';
+import { COLORS, teamColor } from '../../lib/colors';
 import { useDriverContext } from '../../contexts/useDriverContext';
 import { PanelSelection, CardGridSkeleton, EmbedPanelButton, NoData, Panel, TableSkeleton } from './shared';
 

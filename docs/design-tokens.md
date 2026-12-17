@@ -2,7 +2,7 @@
 
 The F1 Stories palette is defined in `styles/editorial.css` in the [F1 Stories repository](https://github.com/georgiosbalatzis/f1StoriesPage). Telemetry keeps a local copy of those core tokens in [`src/index.css`](../src/index.css) with no runtime dependency on the main-site repository.
 
-[`design-tokens.json`](design-tokens.json) records the expected values and the F1 Stories commit they were synced from (`2523a16`).
+[`config/design-tokens.json`](../config/design-tokens.json) records the expected values and the F1 Stories commit they were synced from (`2523a16`).
 
 ## Core tokens
 
@@ -34,4 +34,4 @@ Default focus is a 2px `--focus` outline with a 5px offset. Controls inside clip
 
 ## Keeping the copy in sync
 
-`npm run check:tokens` (run in CI) verifies [`src/index.css`](../src/index.css) against [`design-tokens.json`](design-tokens.json): both themes, local aliases, fixed surfaces, and the fixed-dark technical panels. When the main site's tokens change, update `src/index.css`, `docs/design-tokens.json` and its `sourceRevision` together.
+`npm run check:tokens` (run in CI) verifies [`src/index.css`](../src/index.css) against [`config/design-tokens.json`](../config/design-tokens.json): both themes, local aliases, fixed surfaces, and the fixed-dark technical panels. When the main site's tokens change, update `src/index.css`, `config/design-tokens.json` and its `sourceRevision` together.

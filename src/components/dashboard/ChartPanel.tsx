@@ -1,8 +1,8 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Download, Expand, Shrink } from 'lucide-react';
-import { COLORS } from '../../constants/colors';
+import { COLORS } from '../../lib/colors';
 import { copy } from '../../copy';
-import { exportChartAsSvg, sanitizeFilename, stackChartSvgs, type ExportChartLegendItem } from '../../utils/exportChart';
+import { exportChartAsSvg, sanitizeFilename, stackChartSvgs, type ExportChartLegendItem } from '../../lib/exportChart';
 import { EmbedPanelButton, Panel, ToolbarButton } from './shared';
 import { TabLeadContext } from './tabLeadContext';
 import { cn } from './utils';

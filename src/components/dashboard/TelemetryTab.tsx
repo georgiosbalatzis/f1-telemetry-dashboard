@@ -1,7 +1,7 @@
 import { SameDriverComparison } from './SameDriverComparison';
 import { useMemo, useState, memo } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { teamColor } from '../../constants/colors';
+import { teamColor } from '../../lib/colors';
 import { ResponsiveTelemetryPlot } from '../../embeds/TelemetryPlot';
 import { figureLegend, figurePlotData } from '../../embeds/plotModel';
 import { copy } from '../../copy';

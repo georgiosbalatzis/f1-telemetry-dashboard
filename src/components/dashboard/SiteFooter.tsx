@@ -9,7 +9,7 @@ const sponsors = [
   { logo: 'bedhome', name: 'Bed and Home', href: 'https://www.bedandhome.gr/', relation: 'ADVERTISING PARTNER' },
   { logo: 'GrandRealm', name: 'Grand Realm', href: 'https://www.grandrealm.gr/', relation: 'ΣΥΝΕΡΓΑΤΗΣ' },
 ];
-const sponsorAssets = `${import.meta.env.BASE_URL}images/sponsors/normalized/`;
+const sponsorAssets = `${import.meta.env.BASE_URL}sponsors/`;
 
 /** Homepage partners followed by the canonical F1Stories colophon. */
 export function SiteFooter() {

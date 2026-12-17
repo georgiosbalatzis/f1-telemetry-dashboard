@@ -1,4 +1,4 @@
-import type { LapIdentity, CornerMarker, AlignedLap } from '../telemetry/lapComparison';
+import type { LapIdentity, CornerMarker, AlignedLap } from '../lib/lapComparison';
 /** The publication boundary: JSON-only, bounded and independent of the dashboard runtime. */
 import type { DashboardFilterSnapshot } from '../hooks/useDashboardFilters';
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
-import { SINGAPORE_2026 } from '../../telemetry/singapore2026';
+import { SINGAPORE_2026 } from '../../lib/singapore2026';
 import { useDriverContext } from '../../contexts/useDriverContext';
 import { useComparisonLap, useLaps, useRaceControl } from '../../hooks/useOpenF1';
 import {
@@ -11,7 +11,7 @@ import {
   projectPosition,
   resampleLaps,
   timingValidation,
-} from '../../telemetry/lapComparison';
+} from '../../lib/lapComparison';
 import { alignedCsv, lapFigureBundle, lapFigureData, selectLapFigure } from '../../embeds/lapFigures';
 import { figureLegend } from '../../embeds/plotModel';
 import { ResponsiveTelemetryPlot } from '../../embeds/TelemetryPlot';

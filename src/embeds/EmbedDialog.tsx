@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Copy, X } from 'lucide-react';
 import type { DashboardFilterSnapshot } from '../hooks/useDashboardFilters';
-import { COLORS } from '../constants/colors';
+import { COLORS } from '../lib/colors';
 import { copy } from '../copy';
 import { buildDashboardLink } from './links';
 import { isEmbedPanelId, type EmbedPanelId, type FigureTheme } from './contract';

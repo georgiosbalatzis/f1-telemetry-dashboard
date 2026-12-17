@@ -12,7 +12,7 @@ const canonical = (env.VITE_F1STORIES_BUILD === 'true' ? 'https://f1-stories.gr'
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
+    setupFiles: ['./src/test-setup.ts'],
     globals: true,
     css: false,
   },
