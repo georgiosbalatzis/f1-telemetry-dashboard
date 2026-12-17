@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Download } from 'lucide-react';
 import { SINGAPORE_2026 } from '../../telemetry/singapore2026';
 import { useDriverContext } from '../../contexts/useDriverContext';
 import { useComparisonLap, useLaps, useRaceControl } from '../../hooks/useOpenF1';
@@ -256,34 +257,36 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
           ))}
         </div>
 
-        <details>
+        <details className="editorial-disclosure">
           <summary>Βαθμονόμηση απόστασης</summary>
-          <div className="scope-fields">
-            <label className="scope-field">
-              <span className="field-label">Μήκος πίστας (m)</span>
-              <input
-                className="dashboard-select"
-                type="number"
-                min="500"
-                max="10000"
-                value={length}
-                onChange={(e) => setLength(e.target.value)}
-              />
-            </label>
-            <label className="scope-field">
-              <span className="field-label">Πηγή μήκους</span>
-              <input
-                className="dashboard-select"
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-              />
-            </label>
+          <div className="editorial-disclosure-body">
+            <div className="scope-fields">
+              <label className="scope-field">
+                <span className="field-label">Μήκος πίστας (m)</span>
+                <input
+                  className="dashboard-select"
+                  type="number"
+                  min="500"
+                  max="10000"
+                  value={length}
+                  onChange={(e) => setLength(e.target.value)}
+                />
+              </label>
+              <label className="scope-field">
+                <span className="field-label">Πηγή μήκους</span>
+                <input
+                  className="dashboard-select"
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                />
+              </label>
+            </div>
+            <p className="editorial-disclosure-note">
+              Οι θέσεις προβάλλονται στην κλειστή τροχιά του Γύρου A, βαθμονομημένη σε αυτό το μήκος. Η αρχή και η
+              απόσταση είναι προσεγγιστικές. Οι δείκτες στροφών απαιτούν τεκμηριωμένη γεωμετρία· τα διαθέσιμα παράθυρα
+              T1/T3 είναι όρια ανάλυσης.
+            </p>
           </div>
-          <p>
-            Οι θέσεις προβάλλονται στην κλειστή τροχιά του Γύρου A, βαθμονομημένη σε αυτό το μήκος. Η αρχή και η
-            απόσταση είναι προσεγγιστικές. Οι δείκτες στροφών απαιτούν τεκμηριωμένη γεωμετρία· τα διαθέσιμα παράθυρα
-            T1/T3 είναι όρια ανάλυσης.
-          </p>
         </details>
 
         {laps.error && <Err msg={laps.error} onAction={laps.refetch} />}
@@ -309,12 +312,33 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
         <Err msg={comparison.error} />
       ) : comparison?.speed ? (
         <>
-          <p>
-            {comparison.aligned.map((lap) => `L${lap.lap.lapNumber}: ${lap.samples.length} συγχρονισμένα δείγματα`).join(' · ')}.{' '}
-            {comparison.timing.reason}
-          </p>
+          <div className="summary-strip">
+            <div className="summary-strip-title">
+              {driverMap[driver]?.full_name ?? `Οδηγός #${driver}`}
+              <small>{comparison.timing.reason}</small>
+            </div>
+            {comparison.aligned.map((lap, index) => (
+              <div key={lap.lap.id} className="summary-stat">
+                <label>
+                  <i style={{ background: index === 0 ? '#2563eb' : '#d97706' }} />
+                  Γύρος {index === 0 ? 'A' : 'B'} · L{lap.lap.lapNumber}
+                </label>
+                <b>{fmtLap(lap.lap.duration)}</b>
+                <small>{lap.samples.length} δείγματα</small>
+              </div>
+            ))}
+            {comparison.timing.officialDelta != null && (
+              <div className="summary-stat">
+                <label>Διαφορά (B − A)</label>
+                <b>
+                  {comparison.timing.officialDelta >= 0 ? '+' : ''}
+                  {comparison.timing.officialDelta.toFixed(3)}s
+                </b>
+              </div>
+            )}
+          </div>
 
-          <div className="scope-fields">
+          <div className="lap-toolbar">
             <label className="scope-field">
               <span className="field-label">Καμπύλες</span>
               <select className="dashboard-select" value={trace} onChange={(e) => setTrace(e.target.value)}>
@@ -337,34 +361,34 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
                 </select>
               </label>
             )}
-          </div>
 
-          <label className="scope-field">
-            <span className="field-label">Μορφή δημοσίευσης</span>
-            <select className="dashboard-select" value={format} onChange={(e) => setFormat(e.target.value)}>
-              <option value="json">JSON δημοσίευσης · όλα τα θέματα και μεγέθη</option>
-              <option value="svg">SVG</option>
-              <option value="png">PNG · ανάλυση 3×</option>
-              <option value="csv">Ευθυγραμμισμένο CSV · όλα τα κανάλια</option>
-              <option value="raw">Ακατέργαστο JSON · και οι δύο ροές γύρου</option>
-            </select>
-          </label>
-
-          {(format === 'svg' || format === 'png') && (
             <label className="scope-field">
-              <span className="field-label">Παραλλαγή σχήματος</span>
-              <select
-                className="dashboard-select"
-                value={variant}
-                onChange={(e) => setVariant(e.target.value as keyof FigureBundle['images'])}
-              >
-                <option value="wideLight">Desktop · φωτεινό</option>
-                <option value="wideDark">Desktop · σκούρο</option>
-                <option value="narrowLight">Κινητό · φωτεινό</option>
-                <option value="narrowDark">Κινητό · σκούρο</option>
+              <span className="field-label">Μορφή δημοσίευσης</span>
+              <select className="dashboard-select" value={format} onChange={(e) => setFormat(e.target.value)}>
+                <option value="json">JSON δημοσίευσης · όλα τα θέματα και μεγέθη</option>
+                <option value="svg">SVG</option>
+                <option value="png">PNG · ανάλυση 3×</option>
+                <option value="csv">Ευθυγραμμισμένο CSV · όλα τα κανάλια</option>
+                <option value="raw">Ακατέργαστο JSON · και οι δύο ροές γύρου</option>
               </select>
             </label>
-          )}
+
+            {(format === 'svg' || format === 'png') && (
+              <label className="scope-field">
+                <span className="field-label">Παραλλαγή σχήματος</span>
+                <select
+                  className="dashboard-select"
+                  value={variant}
+                  onChange={(e) => setVariant(e.target.value as keyof FigureBundle['images'])}
+                >
+                  <option value="wideLight">Desktop · φωτεινό</option>
+                  <option value="wideDark">Desktop · σκούρο</option>
+                  <option value="narrowLight">Κινητό · φωτεινό</option>
+                  <option value="narrowDark">Κινητό · σκούρο</option>
+                </select>
+              </label>
+            )}
+          </div>
 
           {(['speed', 'pedals'] as const).map((kind) => {
             const plotData = plots![kind];
@@ -379,9 +403,11 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
                 headerRight={
                   <button
                     type="button"
+                    className="editorial-action-btn"
                     disabled={exporting || !legend.length}
                     onClick={() => void download(kind)}
                   >
+                    <Download size={15} aria-hidden="true" />
                     {exporting ? 'Εξαγωγή…' : 'Εξαγωγή δημοσίευσης'}
                   </button>
                 }
@@ -395,18 +421,46 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
             );
           })}
 
-          <details>
+          <details className="editorial-disclosure">
             <summary>Επικύρωση γύρων και ροών</summary>
-            <pre className="overflow-x-auto">
-              {JSON.stringify(
-                {
-                  laps: comparison.aligned.map((lap) => ({ lap: lap.lap, quality: lap.quality })),
-                  timing: comparison.timing,
-                },
-                null,
-                2,
-              )}
-            </pre>
+            <div className="editorial-disclosure-body">
+              <div className="overflow-x-auto">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Γύρος</th>
+                      <th>Χρόνος</th>
+                      <th>Δείγματα car</th>
+                      <th>Δείγματα GPS</th>
+                      <th>Μη συγχρονισμένα</th>
+                      <th>Απορριφθείσες προβολές</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparison.aligned.map((lap, index) => (
+                      <tr
+                        key={lap.lap.id}
+                        style={{ ['--row-color' as string]: index === 0 ? '#2563eb' : '#d97706' }}
+                      >
+                        <td>
+                          {index === 0 ? 'A' : 'B'} · L{lap.lap.lapNumber}
+                        </td>
+                        <td className="total">{fmtLap(lap.lap.duration)}</td>
+                        <td>
+                          {lap.quality.car.accepted} / {lap.quality.car.raw}
+                        </td>
+                        <td>
+                          {lap.quality.location.accepted} / {lap.quality.location.raw}
+                        </td>
+                        <td>{lap.quality.unsynchronized}</td>
+                        <td>{lap.quality.rejectedProjections}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="editorial-disclosure-note">{comparison.timing.reason}</p>
+            </div>
           </details>
         </>
       ) : (

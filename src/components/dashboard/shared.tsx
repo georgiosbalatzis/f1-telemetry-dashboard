@@ -133,9 +133,13 @@ export function Panel({
           <h2>{lead && tabLead?.headline?.title || title}</h2>
           {(lead && tabLead?.headline?.lede) || sub ? <p className="panel-caption">{(lead && tabLead?.headline?.lede) || sub}</p> : null}
         </div>
-        {headerRight}
+        {lead && tabLead?.cardBar ? (
+          <div className="panel-lead-actions">
+            {tabLead.cardBar}
+            {headerRight}
+          </div>
+        ) : headerRight}
       </div>
-      {lead && tabLead?.cardBar}
       {children}
     </div>
   );

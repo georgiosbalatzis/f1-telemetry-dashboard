@@ -62,17 +62,22 @@ export const TelemetryTab = memo(function TelemetryTab({
 }: Props) {
   const [comparisonMode, setComparisonMode] = useState('drivers');
   const modeControl = !embedMode && sessionKey ? (
-    <label className="scope-field">
-      <span className="field-label">Σύγκριση</span>
-      <select
-        className="dashboard-select"
-        value={comparisonMode}
-        onChange={(event) => setComparisonMode(event.target.value)}
+    <div className="mode-switch" role="group" aria-label="Τρόπος σύγκρισης">
+      <button
+        type="button"
+        aria-pressed={comparisonMode === 'drivers'}
+        onClick={() => setComparisonMode('drivers')}
       >
-        <option value="drivers">Οδηγοί · ίδιος γύρος</option>
-        <option value="laps">Ίδιος οδηγός · διαφορετικοί γύροι</option>
-      </select>
-    </label>
+        Οδηγοί · ίδιος γύρος
+      </button>
+      <button
+        type="button"
+        aria-pressed={comparisonMode === 'laps'}
+        onClick={() => setComparisonMode('laps')}
+      >
+        Ίδιος οδηγός · δύο γύροι
+      </button>
+    </div>
   ) : null;
   const { driverNums, driverMap, driverColor, driverDash } = useDriverContext();
   // Purple = quickest of the selected drivers in that sector, green = second quickest.
