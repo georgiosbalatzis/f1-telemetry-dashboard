@@ -1,63 +1,38 @@
 # F1 Telemetry Dashboard
 
-React + TypeScript + Vite app for exploring OpenF1 race telemetry, lap data, weather, radio, and race-control events.
+Telemetry dashboard for [f1-stories.gr/telemetry/](https://f1-stories.gr/telemetry/). It pulls session data from [OpenF1](https://openf1.org/docs) directly in the browser and plots speed, throttle and brake, DRS, gear and RPM traces, a GPS track map, race positions, intervals, tyre strategy, team radio, race control messages, weather, and lap classification.
 
-## Local development
+The season, Grand Prix, session, lap, drivers (up to four) and active tab stay in the query string, so copying the URL shares the exact view.
 
-- Use Node.js 20.
-- Install dependencies with `npm ci`.
-- Start the dev server with `npm run dev`.
+## Local setup
 
-## Supported browsers
+Node 22 is expected (`.nvmrc`).
 
-Safari / iOS / iPadOS 16.4+, Chrome and Edge 111+, Firefox 128+ (phones, tablets and desktops). This is Tailwind CSS v4's own floor; the styles also use `color-mix()`, `:has()` and `aspect-ratio`. `vite.config.ts` builds for exactly these targets.
+```sh
+npm ci
+npm run dev
+```
 
-## Validation
+`npm run ci` runs the token check, ESLint (zero warnings), TypeScript typecheck, Vite build, and Vitest. `npm run build` outputs a standalone build in `dist/` and copies the static Singapore 2026 Q3 report from `analysis/hamilton-singapore-2026/`. `npm run build:f1stories` builds for `/telemetry/` plus the Shadow DOM interactive figure bundle in `dist/interactive/`.
 
-- `npm run lint` fails on warnings.
-- `npm run typecheck` runs the TypeScript project build without emitting a production bundle.
-- `npm run build` runs typecheck and then the Vite production build.
-- `npm run ci` is the local equivalent of the GitHub Actions validation path.
+Browser floor: Safari / iOS 16.4+, Chrome and Edge 111+, Firefox 128+ (Tailwind CSS v4 plus `color-mix()`, `:has()` and `aspect-ratio`).
 
 ## Deployment
 
-- Production deploys are triggered by pushes to `main` or manual runs of [`.github/workflows/deploy.yml`](/Users/giorgos/WebstormProjects/f1-telemetry-dashboard/.github/workflows/deploy.yml).
-- GitHub Actions builds the site with `npm ci` and `npm run ci`, then uploads `dist/` as the Pages artifact.
-- The build includes the frozen Singapore 2026 Q3 figures, Greek report and datasets at `analysis/hamilton-singapore-2026/`.
-- `vite.config.ts` is configured with the `/f1-telemetry-dashboard/` base path required for GitHub Pages.
+f1-stories.gr pulls a pinned commit of this repo, runs `npm run build:f1stories`, and serves the output at `https://f1-stories.gr/telemetry/`.
 
-## Moved to f1-stories.gr
+The old `georgiosbalatzis.github.io/f1-telemetry-dashboard/` URL now redirects there. [`pages-mode.json`](pages-mode.json) is set to `"legacy-redirects"`, so [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs `npm run build:legacy-redirects` and publishes client-side redirect pages ([`scripts/legacy-redirects.mjs`](scripts/legacy-redirects.mjs)) that keep the path, query string and hash. Static figures and datasets stay reachable at their old paths.
 
-The dashboard is published at `https://f1-stories.gr/telemetry/`. [`pages-mode.json`](pages-mode.json) decides what
-`deploy.yml` publishes at `georgiosbalatzis.github.io/f1-telemetry-dashboard/`:
+If you ever need to roll f1-stories.gr back to a build without `/telemetry/`, switch `"mode"` in `pages-mode.json` back to `"app"` first so readers do not loop between the two hosts.
 
-- `"app"` (current): the app, as before.
-- `"legacy-redirects"`: `npm run build:legacy-redirects` builds the f1-stories.gr version, then
-  [`scripts/legacy-redirects.mjs`](scripts/legacy-redirects.mjs) replaces each of its pages with one that sends readers
-  to the same page on f1-stories.gr with the query string and hash, and links it as canonical (noindex where the
-  f1-stories.gr page is noindex). Figures, datasets and other files stay at their old URLs. Any other old path is handled
-  by `404.html`: the same page when it exists (any case, with or without the trailing slash), otherwise the landing page.
+## Article embeds
 
-GitHub Pages cannot send HTTP 301s; these are client-side redirects. Without JavaScript a meta refresh goes to the same
-page without the query and hash, and the page shows the link.
+The in-app embed composer exports a `.f1embed.json` bundle with light/dark SVGs and the underlying snapshot data, so articles render charts with no live OpenF1 requests. Optional interactive inspection loads `dist/interactive/` inside a Shadow DOM.
 
-Publishing (repository owner):
+Adding `?embed=1` to any dashboard URL (plus an optional `#panel-id` hash for a single panel) still works for iframe embeds and strips the site header and footer. The iframe posts `{ type: 'f1s-telemetry:resize', height }` to its parent when its height changes, and accepts `{ type: 'f1s-telemetry:measure' }` or `{ type: 'f1s-telemetry:theme', theme: 'light' | 'dark' }` from the hosting origin.
 
-1. **Settings → Pages → Source: GitHub Actions**, and stop publishing to `gh-pages`. Today the source is the `gh-pages`
-   branch, which is also pushed by hand; any later push there or deploy from it would replace the compatibility pages.
-2. Check that `https://f1-stories.gr/telemetry/` is live and its scheduled refresh is healthy (f1StoriesPage).
-3. Set `"mode": "legacy-redirects"` in a reviewed PR; merging it runs `deploy.yml`.
+## Docs
 
-Rollback: set `"mode": "app"` and merge; the next deploy publishes the app again. Roll this back **before** rolling
-f1-stories.gr back to a release without the tools: that release's `/telemetry/` pages point to github.io, and with the
-redirects live here readers would be sent back and forth.
-
-## Branch discipline
-
-- `main` is the source branch. Do not commit generated `dist/`, `build/`, or root-level `assets/` output to it.
-- `gh-pages` is deploy output only. Do not merge `gh-pages` back into `main`.
-- Open pull requests into `main`; CI in [`.github/workflows/ci.yml`](/Users/giorgos/WebstormProjects/f1-telemetry-dashboard/.github/workflows/ci.yml) must stay green before merge.
-
-## Repo cleanup notes
-
-- The repo previously mixed GitHub Pages output into `main`. Phase 1 restores the app source tree and moves validation/deploy responsibilities back into GitHub Actions.
+- [Design tokens](docs/DESIGN_TOKENS.md) and [`docs/design-tokens.json`](docs/design-tokens.json)
+- [Theme storage](docs/THEME.md)
+- [Race Desk navigation](docs/RACE_DESK.md)
