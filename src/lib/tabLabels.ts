@@ -1,7 +1,26 @@
 import { copy } from '../copy';
 import type { Tab } from './types';
 
-/** The tabs in display order: the tab strip, the "next views" row and URL validation all use this one list. */
+export type WorkspaceId = 'lap' | 'race' | 'broadcast' | 'session';
+
+export type WorkspaceDef = {
+  id: WorkspaceId;
+  label: string;
+  tabs: readonly Tab[];
+};
+
+export const WORKSPACES: readonly WorkspaceDef[] = [
+  { id: 'lap', label: copy.workspaces.lap, tabs: ['telemetry', 'energy', 'trackmap'] },
+  { id: 'race', label: copy.workspaces.race, tabs: ['positions', 'intervals', 'tires'] },
+  { id: 'broadcast', label: copy.workspaces.broadcast, tabs: ['broadcast'] },
+  { id: 'session', label: copy.workspaces.session, tabs: ['incidents', 'radio', 'weather'] },
+];
+
+export function workspaceForTab(tab: Tab): WorkspaceDef {
+  return WORKSPACES.find((workspace) => workspace.tabs.includes(tab)) ?? WORKSPACES[0];
+}
+
+/** All tabs in display order: used by NextViews and URL validation. */
 export const TAB_ORDER: Tab[] = [
   'telemetry',
   'energy',
@@ -9,10 +28,10 @@ export const TAB_ORDER: Tab[] = [
   'positions',
   'intervals',
   'tires',
-  'radio',
-  'incidents',
-  'weather',
   'broadcast',
+  'incidents',
+  'radio',
+  'weather',
 ];
 
 export const TAB_LABELS: Record<Tab, string> = copy.tabs;

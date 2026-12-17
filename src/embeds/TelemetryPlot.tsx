@@ -31,6 +31,8 @@ type Props = {
   theme?: FigureTheme;
   colours?: Record<number, string>;
   axisFontSize?: number;
+  syncId?: string;
+  onHoverProgress?: (progress: number | null) => void;
 };
 
 type FigureTooltipProps = {
@@ -125,6 +127,8 @@ export function TelemetryPlot({
   theme = 'light',
   colours,
   axisFontSize = AXIS_TICK.fontSize,
+  syncId,
+  onHoverProgress,
 }: Props) {
   if (width <= 0) return null;
 
@@ -201,8 +205,28 @@ export function TelemetryPlot({
       )
     : [];
 
+  const handleMouseMove = onHoverProgress
+    ? (chartState: { activeLabel?: string | number; activeTooltipIndex?: number }) => {
+        if (progress && typeof chartState.activeLabel === 'number' && !distance) {
+          onHoverProgress(chartState.activeLabel);
+        } else if (typeof chartState.activeTooltipIndex === 'number' && data.points.length > 1) {
+          onHoverProgress(
+            Math.round((chartState.activeTooltipIndex / (data.points.length - 1)) * 100),
+          );
+        }
+      }
+    : undefined;
+
   return (
-    <Chart width={width} height={plotHeight} data={data.points} margin={margin}>
+    <Chart
+      width={width}
+      height={plotHeight}
+      data={data.points}
+      margin={margin}
+      syncId={syncId}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={onHoverProgress ? () => onHoverProgress(null) : undefined}
+    >
       <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
       <XAxis
         dataKey={xKey}

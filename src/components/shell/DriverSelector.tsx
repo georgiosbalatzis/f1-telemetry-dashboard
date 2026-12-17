@@ -38,10 +38,26 @@ export const DriverSelector = memo(function DriverSelector({
           <div className="selected-drivers">
             {selectedDrivers.map((number) => {
               const driver = drivers.find((item) => item.driver_number === number);
-              return (
+              const label = driver?.name_acronym || `#${number}`;
+              const removable = selectedDrivers.length > 1;
+              return removable ? (
+                <button
+                  key={number}
+                  type="button"
+                  className="selected-driver selected-driver-btn"
+                  aria-label={copy.scope.removeDriver(label)}
+                  onClick={() => onToggle(number)}
+                >
+                  <i style={{ background: teamColor(driver?.team_colour) }} />
+                  <strong>{label}</strong>
+                  <span className="selected-driver-x" aria-hidden="true">
+                    ×
+                  </span>
+                </button>
+              ) : (
                 <span key={number} className="selected-driver">
                   <i style={{ background: teamColor(driver?.team_colour) }} />
-                  <strong>{driver?.name_acronym || `#${number}`}</strong>
+                  <strong>{label}</strong>
                 </span>
               );
             })}

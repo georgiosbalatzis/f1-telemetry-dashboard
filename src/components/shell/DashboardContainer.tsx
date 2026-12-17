@@ -137,11 +137,11 @@ function isShareCancel(error: unknown) {
 }
 
 export function DashboardContainer() {
-  const data = useDashboard();
+  const [embedMode] = useState(readInitialEmbedMode);
+  const data = useDashboard({ embedMode });
   const { filters, selectionData } = data;
 
   const [splitMode, setSplitMode] = useState(readInitialSplitMode);
-  const [embedMode] = useState(readInitialEmbedMode);
   const [composer, setComposer] = useState<{
     panel: string | null;
     drafts: Partial<Record<EmbedPanelId, FigureDraft>>;
@@ -245,6 +245,33 @@ export function DashboardContainer() {
       /* storage unavailable */
     }
   }, [savedPresets]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || embedMode) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable ||
+          target.closest('dialog[open]'))
+      ) {
+        return;
+      }
+      if (event.key === '[' && data.canStepBackward) {
+        event.preventDefault();
+        data.stepLap(-1);
+      } else if (event.key === ']' && data.canStepForward) {
+        event.preventDefault();
+        data.stepLap(1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [data, embedMode]);
 
   useEffect(() => {
     if (!feedback || typeof window === 'undefined') return;

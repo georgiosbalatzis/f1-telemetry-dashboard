@@ -26,7 +26,8 @@ const LAP_FETCH_DEBOUNCE_MS = 200;
 /** Maximum number of simultaneously-compared drivers. */
 const MAX_DRIVER_SLOTS = 4;
 
-export function useDashboard() {
+export function useDashboard(options?: { embedMode?: boolean }) {
+  const embedMode = options?.embedMode ?? false;
   const filters = useDashboardFilters();
 
   const needsTelemetryData =
@@ -34,7 +35,7 @@ export function useDashboard() {
   const needsStrategyData = filters.tab === 'tires';
   const needsRadioData = filters.tab === 'radio';
   const needsWeatherData = filters.tab === 'weather';
-  const needsLocationData = filters.tab === 'trackmap';
+  const needsTrackMapData = filters.tab === 'trackmap';
   const needsPositionsData = filters.tab === 'positions';
   const needsIntervalsData = filters.tab === 'intervals';
 
@@ -113,6 +114,12 @@ export function useDashboard() {
   const raceControl = useRaceControl(
     filters.tab === 'incidents' || lapsArrived ? filters.sessionKey : null,
   );
+
+  // On the telemetry desk (non-embed), dock GPS loads right after car telemetry arrives so startup
+  // pacer slots stay dedicated to speed/pedal traces first.
+  const telemetryArrived = telemetryStates.some((state) => state.data !== null);
+  const needsLocationData =
+    needsTrackMapData || (!embedMode && filters.tab === 'telemetry' && telemetryArrived);
 
   const locKey = needsLocationData ? filters.sessionKey : null;
   const locWin = (index: number) => ({

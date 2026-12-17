@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { DashboardContainer } from '../../src/components/shell/DashboardContainer';
 import { ChartTip, ChartSkeleton, Err } from '../../src/components/ui/shared';
-import { TAB_LABELS } from '../../src/lib/tabLabels';
+import { TAB_LABELS, workspaceForTab } from '../../src/lib/tabLabels';
 import type { Tab } from '../../src/lib/types';
 import { copy } from '../../src/copy';
 
@@ -241,20 +241,36 @@ it('preserves scope, driver selection, both navigation controls, and URL state',
     ['broadcast', 'Ταξινόμηση Γύρου'],
   ];
   for (const [value, heading] of views) {
-    fireEvent.click(screen.getByRole('button', { name: TAB_LABELS[value as Tab] }));
+    const tab = value as Tab;
+    const workspace = workspaceForTab(tab);
+    if (workspace.tabs.length > 1) {
+      fireEvent.click(screen.getByRole('button', { name: workspace.label }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: TAB_LABELS[tab] }));
     expect(params().get('tab')).toBe(value);
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
   }
+  fireEvent.click(screen.getByRole('button', { name: copy.workspaces.session }));
   fireEvent.click(screen.getByRole('button', { name: TAB_LABELS.weather }));
   expect(
     await screen.findByText('Δεν υπάρχουν δεδομένα καιρού για αυτή τη συνεδρία.'),
   ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: copy.workspaces.lap }));
   fireEvent.click(screen.getByRole('button', { name: TAB_LABELS.telemetry }));
   expect(params().get('tab')).toBe('telemetry');
   expect(screen.getByRole('button', { name: TAB_LABELS.telemetry })).toHaveAttribute(
     'aria-current',
     'page',
   );
+  // Keyboard lap stepping ([ / ]) and docked track dominance rail
+  expect(screen.getByRole('complementary', { name: copy.trackDock.title })).toBeInTheDocument();
+  fireEvent.keyDown(window, { key: ']' });
+  expect(params().get('lap')).toBe('2');
+  fireEvent.keyDown(window, { key: '[' });
+  expect(params().get('lap')).toBe('1');
+  // Inline driver removal chip
+  fireEvent.click(screen.getByRole('button', { name: copy.scope.removeDriver('HAM') }));
+  expect(params().get('drivers')).toBe('1');
   fireEvent.change(screen.getByLabelText(copy.scope.session), { target: { value: '9471' } });
   expect(params().get('session')).toBe('9471');
   fireEvent.change(screen.getByLabelText('Grand Prix'), { target: { value: 'Monza' } });

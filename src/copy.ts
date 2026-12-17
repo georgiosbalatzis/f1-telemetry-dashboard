@@ -22,6 +22,12 @@ export const copy = {
     weather: 'Καιρός',
     broadcast: 'Broadcast',
   },
+  workspaces: {
+    lap: 'Τηλεμετρία γύρου',
+    race: 'Ροή αγώνα',
+    broadcast: 'Broadcast',
+    session: 'Αρχείο συνεδρίας',
+  },
   skipToContent: 'Μετάβαση στο περιεχόμενο',
   masthead: {
     homeAria: 'F1 Stories, αρχική σελίδα',
@@ -79,6 +85,7 @@ export const copy = {
     drivers: 'Οδηγοί',
     add: '+ Προσθήκη',
     close: 'Κλείσιμο',
+    removeDriver: (name: string) => `Αφαίρεση ${name}`,
     rosterHelp:
       'Επίλεξε έως τέσσερις οδηγούς. Ο πέμπτος αντικαθιστά τον πρώτο· κράτα τουλάχιστον έναν.',
   },
@@ -204,6 +211,15 @@ export const copy = {
       weather: 'Πίστα, αέρας, υγρασία',
       broadcast: 'Ταξινόμηση γύρου',
     },
+  },
+  trackDock: {
+    title: 'Κυριαρχία πίστας',
+    synced: 'Συγχρονισμένο με γράφημα',
+    openFull: 'Πλήρης χάρτης',
+    loading: 'Φόρτωση χάραξης GPS…',
+    empty: 'Χωρίς δεδομένα GPS για αυτόν τον γύρο.',
+    lapSummary: 'Σύνοψη γύρου',
+    shortcuts: '[ / ] αλλαγή γύρου',
   },
   footer: {
     tagline: 'Τεχνική ανάλυση, άποψη και ελληνική F1 κοινότητα.',

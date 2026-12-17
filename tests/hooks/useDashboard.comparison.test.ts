@@ -48,6 +48,7 @@ it('preserves Broadcast measurements and exposes secondary failures with working
   vi.spyOn(api, 'getSessionsByCircuit').mockResolvedValue([]);
   vi.spyOn(api, 'getDrivers').mockResolvedValue([]);
   vi.spyOn(api, 'getSessionResult').mockResolvedValue([]);
+  vi.spyOn(api, 'getLocationForLap').mockResolvedValue([]);
   let failing = true;
   vi.spyOn(api, 'getLaps').mockImplementation(async (_, driver) => {
     if (failing && (driver === 63 || driver === 1)) throw new Error('HTTP 429');

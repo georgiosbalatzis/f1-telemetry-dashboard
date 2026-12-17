@@ -367,9 +367,12 @@ export function DashboardShell({
                         lapDeltaData={viewModel.lapDeltaData}
                         lapSummaries={viewModel.lapSummaries}
                         gapCards={gapCards}
+                        locationByDriver={locationByDriver}
+                        locationLoading={locationLoading}
                         sessionTitle={embedTitle}
                         embedMode={embedMode}
                         onEmbedPanel={onEmbedPanel}
+                        onOpenTrackMap={() => filters.setTab('trackmap')}
                         onTelemetryRetry={primaryTelemetry?.refetch}
                       />
                     </Suspense>

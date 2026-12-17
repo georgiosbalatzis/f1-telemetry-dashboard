@@ -1,7 +1,7 @@
 /* Session scope, driver roster, and tab navigation */
 .session-scope {
   border-bottom: 1px solid var(--line);
-  padding: 22px 0 16px;
+  padding: 14px 0 12px;
 }
 .scope-fields {
   display: grid;
@@ -104,9 +104,26 @@ optgroup {
 .selected-driver {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 7px;
+  font-size: 13px;
   font-weight: 600;
+}
+.selected-driver-btn {
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  min-height: 44px;
+}
+.selected-driver-x {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .selected-driver-btn:hover .selected-driver-x {
+    color: var(--accent);
+  }
 }
 .selected-driver i,
 .driver-marker {
@@ -177,11 +194,12 @@ optgroup {
 }
 
 .analysis-navigation {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   border-bottom: 1px solid var(--line);
 }
 .tab-strip {
   display: flex;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -190,14 +208,15 @@ optgroup {
 }
 .tab-strip button {
   flex: none;
-  min-height: 56px;
-  padding: 0 16px;
+  min-height: 48px;
+  padding: 0 14px;
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
 }
 @media (hover: hover) {
@@ -205,16 +224,48 @@ optgroup {
     color: var(--accent);
   }
 }
-.tab-strip button[aria-current='page'] {
+.tab-strip button[aria-current='page'],
+.tab-strip button[aria-current='true'] {
   color: var(--text);
+  font-weight: 600;
   border-bottom-color: var(--signal);
 }
-@media (min-width: 1024px) {
-  .tab-strip {
-    justify-content: space-between;
+.subview-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.subview-button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .subview-button:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
   }
-  .tab-strip button {
-    padding-inline: 12px;
+}
+.subview-button[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+  border-color: var(--ink);
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .workspace-strip {
+    gap: 24px;
+  }
+  .workspace-strip button {
+    padding-inline: 2px;
   }
 }
 @media (hover: hover) {
@@ -274,16 +325,16 @@ optgroup {
 }
 .panel-lead .panel-heading {
   align-items: flex-end;
-  gap: 12px 24px;
-  margin-bottom: 18px;
-  padding-bottom: 16px;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .lead-kicker {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -295,17 +346,17 @@ optgroup {
   background: var(--signal);
 }
 .panel-lead .panel-heading h2 {
-  margin: 10px 0 8px;
-  font-size: clamp(26px, 3vw, 40px);
+  margin: 6px 0 4px;
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-transform: none;
 }
 .panel-lead .panel-caption {
   max-width: 640px;
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
 }
 .panel-lead-actions {
   display: flex;
@@ -347,6 +398,159 @@ optgroup {
   .editorial-action-btn:hover:not(:disabled) {
     border-color: var(--accent);
     color: var(--accent);
+  }
+}
+
+/* Race Desk multi-pane cockpit (Telemetry tab) */
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.desk-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.desk-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.track-panel.track-dock {
+  padding: 16px;
+  border: 1px solid var(--line);
+}
+.track-dock-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.track-dock-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.track-dock-sync {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.track-dock-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: -12px 0;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .track-dock-open:hover {
+    color: var(--text);
+  }
+}
+.track-dock-map {
+  padding: 12px 0 8px;
+}
+.track-dock-svg {
+  display: block;
+  max-height: 220px;
+}
+.track-dock-status {
+  padding: 36px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.track-dock-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.track-dock-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+.track-dock-legend-item strong {
+  color: var(--text);
+}
+.track-dock-legend-item i {
+  width: 3px;
+  height: 12px;
+  display: inline-block;
+}
+.track-dock-summary {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.track-dock-rows {
+  margin-top: 6px;
+}
+.track-dock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.track-dock-row:last-child {
+  border-bottom: 0;
+}
+.track-dock-driver {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.track-dock-driver i {
+  width: 3px;
+  height: 14px;
+  display: inline-block;
+}
+.track-dock-time {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.track-dock-gap {
+  color: var(--text-muted);
+  text-align: right;
+  min-width: 64px;
+}
+@media (min-width: 1024px) {
+  .desk-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+    gap: 28px;
+  }
+  .desk-rail {
+    position: sticky;
+    top: 88px;
   }
 }
 

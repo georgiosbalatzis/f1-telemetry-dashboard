@@ -435,7 +435,7 @@ code {
 }
 
 .hero {
-  padding: 16px 0 22px;
+  padding: 10px 0 14px;
   background: linear-gradient(180deg, var(--surface), var(--bg));
 }
 .kicker-row {
@@ -510,33 +510,41 @@ code {
   }
 }
 .display-descriptor {
-  display: block;
-  margin-top: 14px;
+  display: inline-block;
+  margin: 0 0 0 12px;
   color: var(--text-muted);
   font-family: var(--font-body);
-  line-height: 1.5;
+  line-height: 1.4;
+  vertical-align: middle;
 }
 .hero-grid {
   display: grid;
-  gap: 20px;
+  gap: 8px;
   align-items: end;
-  margin-top: 16px;
+  margin-top: 10px;
 }
 .display {
   margin: 0;
-  font: 700 clamp(52px, 8vw, 112px)/0.86 var(--font-display);
-  letter-spacing: -0.01em;
+  font: 700 clamp(32px, 4.4vw, 54px)/0.92 var(--font-display);
+  letter-spacing: -0.015em;
   text-transform: uppercase;
 }
 .display .dot {
   color: var(--signal);
 }
 .hero-subtitle {
-  margin: 10px 0 0;
-  font-size: 18px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .display-descriptor {
+    display: block;
+    margin: 6px 0 0;
+  }
 }
 .hero-aside {
   display: none;
@@ -550,10 +558,10 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
-  min-height: 46px;
-  padding-block: 5px;
-  font-size: 13px;
+  gap: 4px 12px;
+  min-height: 36px;
+  padding-block: 4px;
+  font-size: 12px;
   font-weight: 600;
 }
 .signal-live::before {

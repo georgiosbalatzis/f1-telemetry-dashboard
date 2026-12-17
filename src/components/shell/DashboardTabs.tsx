@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Tab } from '../../lib/types';
-import { TAB_LABELS, TAB_ORDER } from '../../lib/tabLabels';
+import { TAB_LABELS, WORKSPACES, workspaceForTab } from '../../lib/tabLabels';
 
 export function DashboardTabs({
   activeTab,
@@ -10,13 +10,13 @@ export function DashboardTabs({
   onChange: (tab: Tab) => void;
 }) {
   const strip = useRef<HTMLDivElement>(null);
-  // On narrow screens the strip scrolls sideways: keep the active tab centred (no page scroll involved).
-  // Tab widths depend on the loaded font, so centre again once fonts are ready; otherwise the final position
-  // depends on whether the font arrived before this effect ran.
+  const activeWorkspace = workspaceForTab(activeTab);
+
+  // On narrow screens the strip scrolls sideways: keep the active workspace centred without page scroll.
   useEffect(() => {
     const centre = () => {
       const el = strip.current;
-      const active = el?.querySelector<HTMLElement>('[aria-current="page"]');
+      const active = el?.querySelector<HTMLElement>('[aria-current="true"], [aria-current="page"]');
       if (el && active)
         el.scrollLeft = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
     };
@@ -28,30 +28,53 @@ export function DashboardTabs({
     return () => {
       cancelled = true;
     };
-  }, [activeTab]);
+  }, [activeWorkspace.id]);
 
   return (
     <nav className="analysis-navigation" aria-label="Analysis views">
       <div
-        className="tab-strip"
+        className="tab-strip workspace-strip"
         ref={strip}
         onFocus={(event) => {
-          // Native focus can leave a partially visible tab clipped in the horizontal strip.
           if (event.target instanceof HTMLButtonElement)
             event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }}
       >
-        {TAB_ORDER.map((tab) => (
-          <button
-            key={tab}
-            aria-current={activeTab === tab ? 'page' : undefined}
-            aria-controls="analysis-content"
-            onClick={() => onChange(tab)}
-          >
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
+        {WORKSPACES.map((workspace) => {
+          const isCurrent = workspace.id === activeWorkspace.id;
+          const isSingleTab = workspace.tabs.length === 1;
+          return (
+            <button
+              key={workspace.id}
+              type="button"
+              aria-current={isCurrent ? (isSingleTab ? 'page' : 'true') : undefined}
+              aria-controls="analysis-content"
+              onClick={() => {
+                if (!isCurrent) onChange(workspace.tabs[0]);
+              }}
+            >
+              {workspace.label}
+            </button>
+          );
+        })}
       </div>
+
+      {activeWorkspace.tabs.length > 1 && (
+        <div className="subview-strip" role="group" aria-label={activeWorkspace.label}>
+          {activeWorkspace.tabs.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className="subview-button"
+              aria-current={activeTab === tab ? 'page' : undefined}
+              aria-controls="analysis-content"
+              onClick={() => onChange(tab)}
+            >
+              {TAB_LABELS[tab]}
+            </button>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }

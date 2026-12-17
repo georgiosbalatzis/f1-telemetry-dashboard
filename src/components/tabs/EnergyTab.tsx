@@ -145,7 +145,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : comparisonMode ? (
           <div className="h-[120px] sm:h-[160px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
+              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis
@@ -185,7 +185,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : speedData.length > 0 ? (
           <div className="h-[110px] sm:h-[140px]">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={speedData} margin={CHART_MARGIN}>
+              <AreaChart data={speedData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis
                   dataKey="idx"
@@ -245,7 +245,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : comparisonMode ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
+              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis
@@ -278,7 +278,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : speedData.length > 0 ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={speedData} margin={CHART_MARGIN}>
+              <LineChart data={speedData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis
                   dataKey="idx"
@@ -336,7 +336,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : comparisonMode ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN}>
+              <LineChart data={comparisonEnergyData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis dataKey="progress" {...progressAxis} />
                 <YAxis
@@ -372,7 +372,7 @@ export const EnergyTab = memo(function EnergyTab({
         ) : speedData.length > 0 ? (
           <div className="h-[140px] sm:h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={speedData} margin={CHART_MARGIN}>
+              <LineChart data={speedData} margin={CHART_MARGIN} syncId="energy-lap">
                 <CartesianGrid vertical={false} stroke={chartGrid} />
                 <XAxis
                   dataKey="idx"
