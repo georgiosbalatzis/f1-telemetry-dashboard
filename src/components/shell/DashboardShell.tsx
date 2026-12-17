@@ -345,7 +345,7 @@ export function DashboardShell({
                     <Suspense
                       fallback={
                         <TabLoadingPlaceholder
-                          label="Loading telemetry view..."
+                          label={copy.loading.view(TAB_LABELS.telemetry)}
                           skeletonClassName="h-[240px] sm:h-[380px]"
                         />
                       }
@@ -379,7 +379,11 @@ export function DashboardShell({
                   )}
 
                   {filters.tab === 'tires' && (
-                    <Suspense fallback={<TabLoadingPlaceholder label="Loading strategy view..." />}>
+                    <Suspense
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.tires)} />
+                      }
+                    >
                       <StrategyTab
                         lapNum={filters.lapNum}
                         stintsLoading={stints.loading}
@@ -393,7 +397,11 @@ export function DashboardShell({
                   )}
 
                   {filters.tab === 'energy' && (
-                    <Suspense fallback={<TabLoadingPlaceholder label="Loading energy view..." />}>
+                    <Suspense
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.energy)} />
+                      }
+                    >
                       <EnergyTab
                         lapNum={filters.lapNum}
                         speedData={viewModel.speedData}
@@ -407,7 +415,11 @@ export function DashboardShell({
                   )}
 
                   {filters.tab === 'radio' && (
-                    <Suspense fallback={<TabLoadingPlaceholder label="Loading radio view..." />}>
+                    <Suspense
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.radio)} />
+                      }
+                    >
                       <RadioTab
                         loading={teamRadio.loading}
                         error={teamRadio.error}
@@ -419,7 +431,9 @@ export function DashboardShell({
 
                   {filters.tab === 'incidents' && (
                     <Suspense
-                      fallback={<TabLoadingPlaceholder label="Loading race control view..." />}
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.incidents)} />
+                      }
                     >
                       <IncidentsTab
                         loading={raceControl.loading}
@@ -431,7 +445,11 @@ export function DashboardShell({
                   )}
 
                   {filters.tab === 'weather' && (
-                    <Suspense fallback={<TabLoadingPlaceholder label="Loading weather view..." />}>
+                    <Suspense
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.weather)} />
+                      }
+                    >
                       <WeatherTab
                         loading={weather.loading}
                         error={weather.error}
@@ -449,7 +467,7 @@ export function DashboardShell({
                     <Suspense
                       fallback={
                         <TabLoadingPlaceholder
-                          label="Loading track map..."
+                          label={copy.loading.view(TAB_LABELS.trackmap)}
                           skeletonClassName="h-[260px] sm:h-[360px]"
                         />
                       }
@@ -466,7 +484,9 @@ export function DashboardShell({
 
                   {filters.tab === 'positions' && (
                     <Suspense
-                      fallback={<TabLoadingPlaceholder label="Loading race positions..." />}
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.positions)} />
+                      }
                     >
                       <PositionsTab
                         positions={positions.data}
@@ -478,7 +498,11 @@ export function DashboardShell({
                   )}
 
                   {filters.tab === 'intervals' && (
-                    <Suspense fallback={<TabLoadingPlaceholder label="Loading interval data..." />}>
+                    <Suspense
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.intervals)} />
+                      }
+                    >
                       <IntervalsTab
                         intervals={intervals.data}
                         intervalsLoading={intervals.loading}
@@ -490,7 +514,9 @@ export function DashboardShell({
 
                   {filters.tab === 'broadcast' && (
                     <Suspense
-                      fallback={<TabLoadingPlaceholder label="Loading broadcast view..." />}
+                      fallback={
+                        <TabLoadingPlaceholder label={copy.loading.view(TAB_LABELS.broadcast)} />
+                      }
                     >
                       <BroadcastTab
                         lapNum={filters.lapNum}

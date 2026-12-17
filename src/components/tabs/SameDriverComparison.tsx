@@ -65,7 +65,7 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
   const comparison = useMemo(() => {
     if (!lapA || !lapB || rawA.data?.id !== a || rawB.data?.id !== b) return null;
     try {
-      if (a === b) throw new Error('Select two different flying laps.');
+      if (a === b) throw new Error('Επίλεξε δύο διαφορετικούς γρήγορους γύρους.');
 
       const idA = lapIdentity(lapA);
       const idB = lapIdentity(lapB);

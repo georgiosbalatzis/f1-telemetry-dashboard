@@ -379,13 +379,13 @@ export const IntervalsTab = memo(function IntervalsTab({
 
       <div className="data-note">
         <div className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-dim)]">
-          Data note
+          Σημείωση δεδομένων
         </div>
         <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--text-muted)]">
-          Gaps from OpenF1{' '}
-          <code className="font-mono text-[color:var(--text-soft)]">/intervals</code>. The dashed
-          reference line marks the 1.0s DRS activation threshold. Gaps above {MAX_GAP_DISPLAY}s
-          (e.g. safety car periods) are clamped for readability.
+          Διαφορές από OpenF1{' '}
+          <code className="font-mono text-[color:var(--text-soft)]">/intervals</code>. Η
+          διακεκομμένη γραμμή δείχνει το όριο ενεργοποίησης DRS (1.0s). Διαφορές άνω των{' '}
+          {MAX_GAP_DISPLAY}s (π.χ. σε Safety Car) περιορίζονται για αναγνωσιμότητα.
         </p>
       </div>
     </PanelSelection>

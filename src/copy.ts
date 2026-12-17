@@ -7,8 +7,31 @@ export const copy = {
     unavailable: 'Δεν ήταν δυνατή η φόρτωση των δεδομένων. Δοκίμασε ξανά σε λίγο.',
     rateLimited: 'Η υπηρεσία δεδομένων δέχεται πολλά αιτήματα. Περίμενε λίγο και δοκίμασε ξανά.',
     retry: 'Νέα προσπάθεια',
+    renderFailed: (label: string) => `Αποτυχία εμφάνισης της προβολής ${label}.`,
+    unexpectedRender: 'Μη αναμενόμενο σφάλμα εμφάνισης',
     comparison: (loaded: number, total: number, missing: string) =>
       `Διαθέσιμα δεδομένα για ${loaded} από ${total} οδηγούς. Δεν φορτώθηκαν: ${missing}.`,
+  },
+  loading: {
+    generic: 'Φόρτωση…',
+    chart: 'Φόρτωση γραφήματος…',
+    cards: 'Φόρτωση καρτών…',
+    rows: 'Φόρτωση γραμμών…',
+    view: (label: string) => `Φόρτωση προβολής ${label}…`,
+  },
+  share: {
+    copied: (label: string) => `Αντιγράφηκε: ${label}`,
+    shared: (label: string) => `Κοινοποιήθηκε: ${label}`,
+    ready: (label: string) => `Έτοιμο για αντιγραφή: ${label}`,
+    clipboardDenied: (label: string) =>
+      `Το πρόχειρο μπλοκαρίστηκε για «${label}»· αντέγραψέ το χειροκίνητα`,
+    copyFailed: (label: string) => `Αποτυχία αντιγραφής για «${label}»· αντέγραψέ το χειροκίνητα`,
+    shareFailed: (label: string) =>
+      `Αποτυχία κοινοποίησης για «${label}»· αντέγραψέ το χειροκίνητα`,
+    promptLink: 'Αντέγραψε αυτόν τον σύνδεσμο',
+    promptIframe: 'Αντέγραψε αυτόν τον κώδικα iframe',
+    tabLink: (label: string) => `Σύνδεσμος ${label}`,
+    legacyIframe: 'Κώδικας iframe',
   },
   tabs: {
     telemetry: 'Τηλεμετρία',

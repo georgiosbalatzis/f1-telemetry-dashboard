@@ -11,7 +11,7 @@ export function Spinner({ label }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-2 py-10 text-sm text-[color:var(--text-muted)]">
       <Loader2 size={16} className="animate-spin" />
-      {label || 'Loading…'}
+      {label || copy.loading.generic}
     </div>
   );
 }
@@ -23,7 +23,7 @@ function SkeletonBlock({ className }: { className?: string }) {
 }
 
 export function ChartSkeleton({
-  label = 'Loading chart…',
+  label = copy.loading.chart,
   className,
 }: {
   label?: string;
@@ -55,7 +55,7 @@ export function ChartSkeleton({
 
 export function CardGridSkeleton({
   count = 4,
-  label = 'Loading cards…',
+  label = copy.loading.cards,
 }: {
   count?: number;
   label?: string;
@@ -76,7 +76,7 @@ export function CardGridSkeleton({
 
 export function TableSkeleton({
   rows = 5,
-  label = 'Loading rows…',
+  label = copy.loading.rows,
 }: {
   rows?: number;
   label?: string;

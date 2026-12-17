@@ -2,13 +2,13 @@
 
 Telemetry is one of four Race Desk products. The shared architecture lives in [`f1StoriesPage/docs/race-desk-architecture.md`](https://github.com/georgiosbalatzis/f1StoriesPage/blob/main/docs/race-desk-architecture.md).
 
-| Level          | In Telemetry                                                           | Where                                                                                        |
-| -------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Global section | `Δεδομένα` (`aria-current="page"`)                                     | Masthead, `SITE_NAV` in [`src/copy.ts`](../src/copy.ts)                                      |
-| Umbrella       | `F1 STORIES / RACE DESK`                                               | Kicker on the hero rule (not a heading)                                                      |
-| Products       | `THE GRID` · `TELEMETRY` · `GHOST CAR` · `TYRES` (`TELEMETRY` current) | `<nav aria-label="Race Desk" lang="en">`, `RACE_DESK_NAV` in [`src/copy.ts`](../src/copy.ts) |
-| Product        | `TELEMETRY.` with `Τηλεμετρία & ανάλυση γύρου`                         | The page's only `<h1>`                                                                       |
-| Analysis views | Τηλεμετρία, DRS & RPM, Track Map, …                                    | Dashboard tab strip                                                                          |
+| Level          | In Telemetry                                                                    | Where                                                                                        |
+| -------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Global section | `Δεδομένα` (`aria-current="page"`)                                              | Masthead, `SITE_NAV` in [`src/copy.ts`](../src/copy.ts)                                      |
+| Umbrella       | `F1 STORIES / RACE DESK`                                                        | Kicker on the hero rule (not a heading)                                                      |
+| Products       | `THE GRID` · `TELEMETRY` · `GHOST CAR` · `TYRES` (`TELEMETRY` current)          | `<nav aria-label="Race Desk" lang="en">`, `RACE_DESK_NAV` in [`src/copy.ts`](../src/copy.ts) |
+| Product        | `TELEMETRY.` with `Τηλεμετρία & ανάλυση γύρου`                                  | The page's only `<h1>`                                                                       |
+| Analysis views | 4 workspaces (`Τηλεμετρία γύρου`, `Ροή αγώνα`, `Broadcast`, `Αρχείο συνεδρίας`) | Workspace + sub-view strip ([`src/lib/tabLabels.ts`](../src/lib/tabLabels.ts))               |
 
 Two current items at once is intended: `Δεδομένα` in the global navigation and `TELEMETRY` in Race Desk sit at different hierarchy levels.
 

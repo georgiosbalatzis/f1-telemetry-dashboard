@@ -3,9 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import type { OpenF1Location } from '../../api/openf1';
 import { copy } from '../../copy';
 import { useDriverContext } from '../../contexts/useDriverContext';
-import { teamColor } from '../../lib/colors';
-import { MINI_SECTORS, stretchPolylines, stretchWinners } from '../../lib/trackDominance';
-import { buildTransform, fitBox, subsample, toPolyline } from '../../lib/trackMapUtils';
+import { MINI_SECTORS } from '../../lib/trackDominance';
+import { buildTrackScene, darkTrackColours } from '../../lib/trackMapUtils';
 import type { DriverLapSummary } from '../../lib/types';
 import { fmtLap } from '../../lib/utils';
 
@@ -30,69 +29,27 @@ export const TrackDominanceDock = memo(function TrackDominanceDock({
 }: Props) {
   const { driverNums, driverMap, driverDash } = useDriverContext();
 
-  const { trackPolyline, refPts, driverPaths, activeDrivers, box } = useMemo(() => {
-    const allRaw = driverNums
-      .flatMap((n) => subsample(locationByDriver[n] ?? [], 240))
-      .map((p) => ({ x: p.x, y: p.y }));
-    const transform = buildTransform(allRaw);
-    if (!transform) {
-      return {
-        trackPolyline: '',
-        refPts: [],
-        driverPaths: {} as Partial<Record<number, string>>,
-        activeDrivers: [] as number[],
-        box: fitBox([], 0),
-      };
-    }
-
-    const refDriver = [...driverNums].sort(
-      (a, b) => (locationByDriver[b] ?? []).length - (locationByDriver[a] ?? []).length,
-    )[0];
-    const refNorm = subsample(locationByDriver[refDriver] ?? [], 360).map((p) =>
-      transform({ x: p.x, y: p.y }),
-    );
-    const paths: Partial<Record<number, string>> = {};
-    const active: number[] = [];
-    for (const n of driverNums) {
-      const pts = subsample(locationByDriver[n] ?? [], 300).map((p) =>
-        transform({ x: p.x, y: p.y }),
-      );
-      if (pts.length > 1) {
-        paths[n] = toPolyline(pts);
-        active.push(n);
-      }
-    }
-
-    return {
-      trackPolyline: toPolyline(refNorm),
-      refPts: refNorm,
-      driverPaths: paths,
-      activeDrivers: active,
-      box: fitBox(allRaw.map(transform), BOX_MARGIN),
-    };
-  }, [driverNums, locationByDriver]);
-
-  const colourOf = useMemo(() => {
-    const seen: string[] = [];
-    const colours: Record<number, string> = {};
-    for (const n of driverNums) {
-      const base = teamColor(driverMap[n]?.team_colour);
-      colours[n] = seen.includes(base) ? `color-mix(in srgb, ${base} 45%, white)` : base;
-      seen.push(base);
-    }
-    return (n: number) => colours[n] ?? 'var(--color-driver-fallback)';
-  }, [driverMap, driverNums]);
-
-  const winners = useMemo(
+  const {
+    trackPolyline,
+    refPts,
+    driverPaths,
+    activeDrivers,
+    box,
+    winners,
+    stretches,
+    stretchCounts,
+  } = useMemo(
     () =>
-      stretchWinners(Object.fromEntries(activeDrivers.map((n) => [n, locationByDriver[n] ?? []]))),
-    [activeDrivers, locationByDriver],
+      buildTrackScene(driverNums, driverMap, locationByDriver, {
+        boxMargin: BOX_MARGIN,
+        allMax: 240,
+        refMax: 360,
+        driverMax: 300,
+      }),
+    [driverMap, driverNums, locationByDriver],
   );
-  const stretches = useMemo(() => stretchPolylines(refPts), [refPts]);
-  const stretchCounts = useMemo(
-    () => activeDrivers.map((n) => winners.filter((winner) => winner === n).length),
-    [activeDrivers, winners],
-  );
+
+  const colourOf = useMemo(() => darkTrackColours(driverNums, driverMap), [driverMap, driverNums]);
 
   const cursorPoint = useMemo(() => {
     if (hoverProgress == null || refPts.length === 0) return null;

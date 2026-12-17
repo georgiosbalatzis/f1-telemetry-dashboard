@@ -227,14 +227,14 @@ export const PositionsTab = memo(function PositionsTab({
 
       <div className="data-note">
         <div className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-dim)]">
-          Data note
+          Σημείωση δεδομένων
         </div>
         <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--text-muted)]">
-          Race positions from OpenF1{' '}
+          Θέσεις αγώνα από OpenF1{' '}
           <code className="font-mono text-[color:var(--text-soft)]">/position</code>.
-          {totalLaps > 0 && ` Estimated ${totalLaps} laps of data.`} Chart X-axis shows time-sampled
-          buckets across the full session duration. Select specific drivers above to highlight their
-          position lines.
+          {totalLaps > 0 && ` Εκτιμώμενοι ${totalLaps} γύροι δεδομένων.`} Ο οριζόντιος άξονας
+          δείχνει χρονικά δείγματα κατά τη διάρκεια της συνεδρίας. Επίλεξε οδηγούς παραπάνω για να
+          ξεχωρίσεις τις γραμμές τους.
         </p>
       </div>
     </PanelSelection>

@@ -1,17 +1,14 @@
 import { useMemo, memo } from 'react';
-import { teamColor } from '../../lib/colors';
 import type { OpenF1Location } from '../../api/openf1';
 import { useDriverContext } from '../../contexts/useDriverContext';
 import { PanelSelection, ChartSkeleton, EmbedPanelButton, NoData, Panel } from '../ui/shared';
-import { MINI_SECTORS, stretchPolylines, stretchWinners } from '../../lib/trackDominance';
+import { MINI_SECTORS } from '../../lib/trackDominance';
 import {
   MAP_W,
-  buildTransform,
-  fitBox,
-  subsample,
-  toPolyline,
+  buildTrackScene,
+  darkTrackColours,
   type MapBox,
-  type SvgPoint,
+  type TrackDriverMarker,
 } from '../../lib/trackMapUtils';
 
 type Props = {
@@ -38,12 +35,6 @@ function mapPosition(point: { nx: number; ny: number }, box: MapBox) {
   };
 }
 
-type DriverMarker = {
-  nx: number;
-  ny: number;
-  label: string;
-};
-
 export const TrackMapTab = memo(function TrackMapTab({
   lapNum,
   locationByDriver,
@@ -52,110 +43,30 @@ export const TrackMapTab = memo(function TrackMapTab({
   onEmbedPanel,
 }: Props) {
   const { driverNums, driverMap, driverDash } = useDriverContext();
-  const { trackPolyline, refPts, driverPaths, driverMarkers, startPt, activeDrivers, box } =
-    useMemo((): {
-      trackPolyline: string;
-      refPts: SvgPoint[];
-      driverPaths: Partial<Record<number, string>>;
-      driverMarkers: Partial<Record<number, DriverMarker>>;
-      startPt: { nx: number; ny: number } | null;
-      box: MapBox;
-      activeDrivers: number[];
-    } => {
-      // Use all drivers' data combined to get the best track outline
-      const allRaw = driverNums
-        .flatMap((n) => subsample(locationByDriver[n] ?? [], 300))
-        .map((p) => ({ x: p.x, y: p.y }));
-
-      const transform = buildTransform(allRaw);
-      if (!transform) {
-        return {
-          trackPolyline: '',
-          refPts: [],
-          driverPaths: {} as Partial<Record<number, string>>,
-          driverMarkers: {} as Partial<Record<number, DriverMarker>>,
-          startPt: null,
-          box: fitBox([], 0),
-          activeDrivers: [],
-        };
-      }
-
-      // Track outline from the driver with the most data
-      const refDriver = [...driverNums].sort(
-        (a, b) => (locationByDriver[b] ?? []).length - (locationByDriver[a] ?? []).length,
-      )[0];
-      const refRaw = subsample(locationByDriver[refDriver] ?? [], 500).map((p) => ({
-        x: p.x,
-        y: p.y,
-      }));
-      const refNorm = refRaw.map(transform);
-      const outline = toPolyline(refNorm);
-      const first = refNorm[0] ?? null;
-
-      // Per-driver paths
-      const paths: Partial<Record<number, string>> = {};
-      const markers: Partial<Record<number, DriverMarker>> = {};
-      const active: number[] = [];
-      for (const n of driverNums) {
-        const pts = subsample(locationByDriver[n] ?? [], 400).map((p) =>
-          transform({ x: p.x, y: p.y }),
-        );
-        if (pts.length > 1) {
-          paths[n] = toPolyline(pts);
-          active.push(n);
-        }
-
-        const rawPoints = locationByDriver[n] ?? [];
-        const last = rawPoints[rawPoints.length - 1];
-        if (last) {
-          const marker = transform({ x: last.x, y: last.y });
-          markers[n] = {
-            ...marker,
-            label: driverMap[n]?.name_acronym?.slice(0, 3) ?? '?',
-          };
-        }
-      }
-
-      return {
-        trackPolyline: outline,
-        refPts: refNorm,
-        driverPaths: paths,
-        driverMarkers: markers,
-        startPt: first,
-        activeDrivers: active,
-        box: fitBox(allRaw.map(transform), BOX_MARGIN),
-      };
-    }, [driverMap, driverNums, locationByDriver]);
-  // The map sits on a dark panel, so it uses the raw team colours; a teammate of an earlier driver is lightened to stay distinguishable.
-  const colourOf = useMemo(() => {
-    const seen: string[] = [];
-    const colours: Record<number, string> = {};
-    for (const n of driverNums) {
-      const base = teamColor(driverMap[n]?.team_colour);
-      colours[n] = seen.includes(base) ? `color-mix(in srgb, ${base} 45%, white)` : base;
-      seen.push(base);
-    }
-    return (n: number) => colours[n] ?? 'var(--color-driver-fallback)';
-  }, [driverMap, driverNums]);
-  const winners = useMemo(
-    () =>
-      stretchWinners(Object.fromEntries(activeDrivers.map((n) => [n, locationByDriver[n] ?? []]))),
-    [activeDrivers, locationByDriver],
+  const {
+    trackPolyline,
+    driverPaths,
+    driverMarkers,
+    startPt,
+    activeDrivers,
+    box,
+    winners,
+    stretches,
+    stretchCounts,
+  } = useMemo(
+    () => buildTrackScene(driverNums, driverMap, locationByDriver, { boxMargin: BOX_MARGIN }),
+    [driverMap, driverNums, locationByDriver],
   );
-  const stretches = useMemo(() => stretchPolylines(refPts), [refPts]);
-  const stretchCounts = useMemo(
-    () => activeDrivers.map((n) => winners.filter((winner) => winner === n).length),
-    [activeDrivers, winners],
-  );
+  const colourOf = useMemo(() => darkTrackColours(driverNums, driverMap), [driverMap, driverNums]);
   const svgLabel = useMemo(() => {
     const describedDrivers = (activeDrivers.length > 0 ? activeDrivers : driverNums)
       .map((driverNumber) => driverMap[driverNumber]?.full_name ?? `#${driverNumber}`)
       .join(', ');
-    return `Track map for lap ${lapNum}. Drivers: ${describedDrivers}. Lines show each driver's GPS path around the circuit.`;
+    return `Track map για τον γύρο ${lapNum}. Οδηγοί: ${describedDrivers}.`;
   }, [activeDrivers, driverMap, driverNums, lapNum]);
 
   const labelledMarkers = useMemo(() => {
-    const placed: { n: number; marker: DriverMarker; stack: number; flip: boolean }[] = [];
+    const placed: { n: number; marker: TrackDriverMarker; stack: number; flip: boolean }[] = [];
     for (const n of [...activeDrivers].sort(
       (a, b) => (driverMarkers[a]?.ny ?? 0) - (driverMarkers[b]?.ny ?? 0),
     )) {
@@ -330,16 +241,15 @@ export const TrackMapTab = memo(function TrackMapTab({
 
       <div className="data-note">
         <div className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-dim)]">
-          Data note
+          Σημείωση δεδομένων
         </div>
         <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--text-muted)]">
-          GPS from OpenF1 <code className="font-mono text-[color:var(--text-soft)]">/location</code>{' '}
-          at ~3.7 Hz.
+          Δεδομένα GPS από OpenF1{' '}
+          <code className="font-mono text-[color:var(--text-soft)]">/location</code> (~3.7 Hz).{' '}
           {winners.length > 0
-            ? `The line takes the colour of the driver who covered each of ${MINI_SECTORS} equal stretches of lap ${lapNum} in less time.`
-            : `Coloured lines show each driver's path for lap ${lapNum}.`}{' '}
-          Dot markers show the final recorded position. Use the Telemetry tab for speed traces along
-          the same lap.
+            ? `Η γραμμή παίρνει το χρώμα του οδηγού που κάλυψε ταχύτερα καθένα από τα ${MINI_SECTORS} ίσα τμήματα του γύρου ${lapNum}.`
+            : `Οι χρωματιστές γραμμές δείχνουν τη διαδρομή κάθε οδηγού στον γύρο ${lapNum}.`}{' '}
+          Οι κουκκίδες δείχνουν την τελευταία καταγεγραμμένη θέση.
         </p>
       </div>
     </PanelSelection>

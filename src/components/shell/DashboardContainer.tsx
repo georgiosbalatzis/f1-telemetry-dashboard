@@ -107,9 +107,9 @@ function buildIframeSnippet(
 function getClipboardErrorMessage(error: unknown, label: string) {
   const isDomEx = typeof DOMException !== 'undefined' && error instanceof DOMException;
   if (isDomEx && (error.name === 'NotAllowedError' || error.name === 'SecurityError')) {
-    return `${label} clipboard denied; copy manually`;
+    return copy.share.clipboardDenied(label);
   }
-  return `${label} could not be copied; copy manually`;
+  return copy.share.copyFailed(label);
 }
 
 /** Writes to the clipboard. `error` is the message to show if the caller falls back (null when the API is simply absent). */
@@ -326,21 +326,21 @@ export function DashboardContainer() {
       const url = buildDashboardUrl(snapshot, splitMode, embedMode, themeMode);
       const clipboard = await tryClipboard(url, label);
       if (clipboard.copied) {
-        setFeedback(`${label} copied`);
+        setFeedback(copy.share.copied(label));
         return;
       }
       let failure = clipboard.error;
       try {
         if (navigator.share) {
-          await navigator.share({ title: `f1-stories.gr ${TAB_LABELS[snapshot.tab]} view`, url });
-          setFeedback(`${label} shared`);
+          await navigator.share({ title: `f1-stories.gr ${TAB_LABELS[snapshot.tab]}`, url });
+          setFeedback(copy.share.shared(label));
           return;
         }
       } catch (err) {
-        if (!isShareCancel(err)) failure = failure ?? `${label} could not be shared; copy manually`;
+        if (!isShareCancel(err)) failure = failure ?? copy.share.shareFailed(label);
       }
-      window.prompt('Copy this link', url);
-      setFeedback(failure ?? `${label} ready`);
+      window.prompt(copy.share.promptLink, url);
+      setFeedback(failure ?? copy.share.ready(label));
     },
     [embedMode, splitMode, themeMode],
   );
@@ -349,15 +349,16 @@ export function DashboardContainer() {
   const copySnippet = useCallback(async (snippet: string, label: string) => {
     const { copied, error } = await tryClipboard(snippet, label);
     if (copied) {
-      setFeedback(`${label} copied`);
+      setFeedback(copy.share.copied(label));
       return;
     }
-    window.prompt('Copy this iframe snippet', snippet);
-    setFeedback(error ?? `${label} ready`);
+    window.prompt(copy.share.promptIframe, snippet);
+    setFeedback(error ?? copy.share.ready(label));
   }, []);
 
   const handleShareTab = useCallback(
-    async (tab: Tab) => shareSnapshot({ ...filters.snapshot, tab }, `${TAB_LABELS[tab]} link`),
+    async (tab: Tab) =>
+      shareSnapshot({ ...filters.snapshot, tab }, copy.share.tabLink(TAB_LABELS[tab])),
     [filters.snapshot, shareSnapshot],
   );
   const handleOpenComposer = useCallback(
@@ -500,7 +501,7 @@ export function DashboardContainer() {
           }
           legacySnippet={(panel) => composer.legacy(panel)}
           onClose={() => setComposer(null)}
-          onLegacy={(snippet) => void copySnippet(snippet, 'Legacy iframe')}
+          onLegacy={(snippet) => void copySnippet(snippet, copy.share.legacyIframe)}
         />
       )}
     </DriverProvider>

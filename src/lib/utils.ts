@@ -18,7 +18,7 @@ export function fmtClock(date: string) {
 }
 
 /** Stated once per view so each row can show a bare HH:mm:ss. */
-export const CLOCK_ZONE_NOTE = `Times are local (${Intl.DateTimeFormat().resolvedOptions().timeZone}), 24-hour`;
+export const CLOCK_ZONE_NOTE = `Τοπική ώρα (${Intl.DateTimeFormat().resolvedOptions().timeZone}), 24ωρη`;
 
 /** OpenF1 historical data begins with the 2023 season. */
 export const FIRST_SEASON_YEAR = 2023;
