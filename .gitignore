@@ -29,6 +29,9 @@ dist-ssr
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 
-# Perf audit output
+# Perf audit & agent scratch output
 .perf-baseline/
 .playwright-mcp/
+.impeccable/
+.claude/
+graphify-out/
