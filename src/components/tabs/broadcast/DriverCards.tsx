@@ -38,14 +38,17 @@ export function DriverCards({
         ) : undefined
       }
     >
-      <div className={`grid gap-3 sm:grid-cols-2 ${sorted.length === 3 ? 'xl:grid-cols-3' : sorted.length > 3 ? 'xl:grid-cols-4' : ''}`}>
+      <div
+        className={`grid gap-3 sm:grid-cols-2 ${sorted.length === 3 ? 'xl:grid-cols-3' : sorted.length > 3 ? 'xl:grid-cols-4' : ''}`}
+      >
         {sorted.map((summary, index) => {
-          const pos        = index + 1;
-          const driver     = driverMap[summary.driverNumber];
-          const color      = summary.color;
-          const isLeader   = pos === 1;
-          const sectorMeta = sectorRowMetaByName[driver?.name_acronym ?? `#${summary.driverNumber}`];
-          const sectorRow  = sectorMeta?.row;
+          const pos = index + 1;
+          const driver = driverMap[summary.driverNumber];
+          const color = summary.color;
+          const isLeader = pos === 1;
+          const sectorMeta =
+            sectorRowMetaByName[driver?.name_acronym ?? `#${summary.driverNumber}`];
+          const sectorRow = sectorMeta?.row;
 
           return (
             <div key={summary.driverNumber} className="bc-driver-card">
@@ -102,7 +105,7 @@ export function DriverCards({
                       <div className="bc-driver-card-sectors">
                         {times.map((t, i) => {
                           const cls = allClasses[i];
-                          const s   = SECTOR_STYLE[cls];
+                          const s = SECTOR_STYLE[cls];
                           return (
                             <div key={i} className="bc-driver-card-sector">
                               <div className="bc-driver-card-sector-label">S{i + 1}</div>
@@ -128,19 +131,22 @@ export function DriverCards({
                   <div className="bc-driver-card-stat">
                     <div className="bc-driver-card-stat-label">Top Speed</div>
                     <div className="bc-driver-card-stat-val">
-                      {summary.topSpeed?.toFixed(0) ?? '—'}<span> km/h</span>
+                      {summary.topSpeed?.toFixed(0) ?? '—'}
+                      <span> km/h</span>
                     </div>
                   </div>
                   <div className="bc-driver-card-stat">
                     <div className="bc-driver-card-stat-label">Throttle</div>
                     <div className="bc-driver-card-stat-val">
-                      {summary.avgThrottle?.toFixed(0) ?? '—'}<span>%</span>
+                      {summary.avgThrottle?.toFixed(0) ?? '—'}
+                      <span>%</span>
                     </div>
                   </div>
                   <div className="bc-driver-card-stat">
                     <div className="bc-driver-card-stat-label">DRS Open</div>
                     <div className="bc-driver-card-stat-val">
-                      {summary.drsOpenPct?.toFixed(0) ?? '—'}<span>%</span>
+                      {summary.drsOpenPct?.toFixed(0) ?? '—'}
+                      <span>%</span>
                     </div>
                   </div>
                 </div>

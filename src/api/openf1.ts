@@ -176,7 +176,11 @@ function sortEntries(params: Record<string, QueryValue>) {
  * without escaping colons, matching the API's expected filter format.
  * @internal exported for unit tests only
  */
-export function buildUrl(endpoint: string, params: Record<string, QueryValue>, dateFilters: Record<string, string> = {}): string {
+export function buildUrl(
+  endpoint: string,
+  params: Record<string, QueryValue>,
+  dateFilters: Record<string, string> = {},
+): string {
   const parts = sortEntries(params)
     .filter(([, v]) => v !== undefined && v !== null && v !== '')
     .map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`);
@@ -189,7 +193,13 @@ export function buildUrl(endpoint: string, params: Record<string, QueryValue>, d
 // Pace actual provider starts in FIFO order; cancelled queued requests use no slot.
 let lastDispatch = -Infinity;
 let pacerTimer: number | undefined;
-const pending: Array<{ url: string; signal: AbortSignal; resolve: (response: Response) => void; reject: (reason: unknown) => void; onAbort: () => void }> = [];
+const pending: Array<{
+  url: string;
+  signal: AbortSignal;
+  resolve: (response: Response) => void;
+  reject: (reason: unknown) => void;
+  onAbort: () => void;
+}> = [];
 
 function dispatchNext() {
   if (pacerTimer !== undefined || pending.length === 0) return;
@@ -214,15 +224,25 @@ function dispatchNext() {
 
 function pacedFetch(url: string, signal: AbortSignal): Promise<Response> {
   return new Promise((resolve, reject) => {
-    const request = { url, signal, resolve, reject, onAbort: () => {
-      const index = pending.indexOf(request);
-      if (index !== -1) pending.splice(index, 1);
-      reject(signal.reason instanceof Error ? signal.reason : new DOMException('Request aborted', 'AbortError'));
-      if (pending.length === 0 && pacerTimer !== undefined) {
-        window.clearTimeout(pacerTimer);
-        pacerTimer = undefined;
-      }
-    } };
+    const request = {
+      url,
+      signal,
+      resolve,
+      reject,
+      onAbort: () => {
+        const index = pending.indexOf(request);
+        if (index !== -1) pending.splice(index, 1);
+        reject(
+          signal.reason instanceof Error
+            ? signal.reason
+            : new DOMException('Request aborted', 'AbortError'),
+        );
+        if (pending.length === 0 && pacerTimer !== undefined) {
+          window.clearTimeout(pacerTimer);
+          pacerTimer = undefined;
+        }
+      },
+    };
     if (signal.aborted) {
       request.onAbort();
       return;
@@ -243,7 +263,11 @@ function sleep(ms: number, signal?: AbortSignal) {
     function onAbort() {
       signal?.removeEventListener('abort', onAbort);
       window.clearTimeout(timeoutId);
-      reject(signal?.reason instanceof Error ? signal.reason : new DOMException('Request aborted', 'AbortError'));
+      reject(
+        signal?.reason instanceof Error
+          ? signal.reason
+          : new DOMException('Request aborted', 'AbortError'),
+      );
     }
 
     if (signal) {
@@ -329,7 +353,9 @@ async function fetchJson<T>(url: string, options: RequestOptions = {}): Promise<
         throw new Error(`OpenF1 API ${res.status} ${res.statusText}`);
       } catch (err: unknown) {
         if (signal.aborted) {
-          throw signal.reason instanceof Error ? signal.reason : new DOMException('Request aborted', 'AbortError');
+          throw signal.reason instanceof Error
+            ? signal.reason
+            : new DOMException('Request aborted', 'AbortError');
         }
         lastErr = err instanceof Error ? err : new Error('Fetch failed');
         if (i < retries) await sleep(1000 * (i + 1), signal);
@@ -380,7 +406,10 @@ export const getDrivers = (sessionKey: number, options?: RequestOptions) =>
   fetchJson<OpenF1Driver>(buildUrl('drivers', { session_key: sessionKey }), options);
 
 export const getLaps = (sessionKey: number, driverNumber: number, options?: RequestOptions) =>
-  fetchJson<OpenF1Lap>(buildUrl('laps', { session_key: sessionKey, driver_number: driverNumber }), options);
+  fetchJson<OpenF1Lap>(
+    buildUrl('laps', { session_key: sessionKey, driver_number: driverNumber }),
+    options,
+  );
 
 export const getStints = (sessionKey: number, options?: RequestOptions) =>
   fetchJson<OpenF1Stint>(buildUrl('stints', { session_key: sessionKey }), options);
@@ -415,10 +444,15 @@ function getForLap<T>(
   nextLapDateStart?: string,
   options?: RequestOptions,
 ): Promise<T[]> {
-  const dateEnd = nextLapDateStart
-    || new Date(new Date(lapDateStart).getTime() + FALLBACK_LAP_WINDOW_MS).toISOString();
+  const dateEnd =
+    nextLapDateStart ||
+    new Date(new Date(lapDateStart).getTime() + FALLBACK_LAP_WINDOW_MS).toISOString();
   return fetchJson<T>(
-    buildUrl(endpoint, { session_key: sessionKey, driver_number: driverNumber }, { 'date>=': lapDateStart, 'date<=': dateEnd }),
+    buildUrl(
+      endpoint,
+      { session_key: sessionKey, driver_number: driverNumber },
+      { 'date>=': lapDateStart, 'date<=': dateEnd },
+    ),
     options,
   );
 }
@@ -429,7 +463,15 @@ export const getLocationForLap = (
   lapDateStart: string,
   nextLapDateStart?: string,
   options?: RequestOptions,
-) => getForLap<OpenF1Location>('location', sessionKey, driverNumber, lapDateStart, nextLapDateStart, options);
+) =>
+  getForLap<OpenF1Location>(
+    'location',
+    sessionKey,
+    driverNumber,
+    lapDateStart,
+    nextLapDateStart,
+    options,
+  );
 
 /** Car telemetry for a single lap (see getForLap for the window). */
 export const getCarDataForLap = (
@@ -438,4 +480,12 @@ export const getCarDataForLap = (
   lapDateStart: string,
   nextLapDateStart?: string,
   options?: RequestOptions,
-) => getForLap<OpenF1CarData>('car_data', sessionKey, driverNumber, lapDateStart, nextLapDateStart, options);
+) =>
+  getForLap<OpenF1CarData>(
+    'car_data',
+    sessionKey,
+    driverNumber,
+    lapDateStart,
+    nextLapDateStart,
+    options,
+  );

@@ -14,14 +14,22 @@ describe('saved figure image renderer', () => {
       expect(doc.querySelector('parsererror')).toBeNull();
       expect(doc.documentElement.getAttribute('width')).toBe(String(image.width));
       expect(doc.documentElement.getAttribute('height')).toBe(String(image.height));
-      expect(image.svg).not.toMatch(/var\s*\(|(?:xlink:)?(?:href|src)=["'](?:https?:|\/\/)|<foreignObject|<script/i);
+      expect(image.svg).not.toMatch(
+        /var\s*\(|(?:xlink:)?(?:href|src)=["'](?:https?:|\/\/)|<foreignObject|<script/i,
+      );
       expect(image.svg).toContain('Throttle');
       expect(image.svg).toContain('Brake');
       expect(image.svg).toContain("font-family:Arial, 'DejaVu Sans', sans-serif");
       expect(doc.querySelectorAll('clipPath').length).toBeGreaterThan(0);
-      const textSizes = [...doc.querySelectorAll('text')].map((node) => node.getAttribute('font-size')).filter((size): size is string => size !== null).map(Number).filter(Number.isFinite);
+      const textSizes = [...doc.querySelectorAll('text')]
+        .map((node) => node.getAttribute('font-size'))
+        .filter((size): size is string => size !== null)
+        .map(Number)
+        .filter(Number.isFinite);
       expect(Math.min(...textSizes)).toBeGreaterThanOrEqual(12);
-      expect(doc.documentElement.getAttribute('color')).toBe(key.toLowerCase().includes('dark') ? '#eee8db' : '#20251f');
+      expect(doc.documentElement.getAttribute('color')).toBe(
+        key.toLowerCase().includes('dark') ? '#eee8db' : '#20251f',
+      );
     }
     expect(images.narrowLight.width).toBeLessThan(images.wideLight.width);
     expect(window.location.href).toBe(href);

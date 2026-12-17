@@ -2,12 +2,12 @@
 
 ## F1 Stories contract
 
-| | |
-| --- | --- |
-| Storage | `localStorage`, key `f1stories-theme` (shared across f1-stories.gr, Telemetry, Ghost Car and BetCast) |
-| Explicit values | `light`, `dark` |
+|                        |                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Storage                | `localStorage`, key `f1stories-theme` (shared across f1-stories.gr, Telemetry, Ghost Car and BetCast)  |
+| Explicit values        | `light`, `dark`                                                                                        |
 | Anything else / absent | Follow `prefers-color-scheme`. Other stored values (such as a sibling app's `auto`) are left untouched |
-| Written | Only when the reader presses the theme toggle |
+| Written                | Only when the reader presses the theme toggle                                                          |
 
 Each app owns how it paints the resolved theme. Telemetry sets `data-theme="light|dark"` on `<html>`.
 

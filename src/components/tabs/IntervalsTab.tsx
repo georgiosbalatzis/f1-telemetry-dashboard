@@ -1,9 +1,26 @@
 import { useMemo, memo } from 'react';
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import type { OpenF1Interval } from '../../api/openf1';
 import { teamColor } from '../../lib/colors';
 import { useDriverContext } from '../../contexts/useDriverContext';
-import { PanelSelection, CardGridSkeleton, ChartSkeleton, ChartTip, NoData, Panel, Stat } from '../ui/shared';
+import {
+  PanelSelection,
+  CardGridSkeleton,
+  ChartSkeleton,
+  ChartTip,
+  NoData,
+  Panel,
+  Stat,
+} from '../ui/shared';
 import { ChartPanel } from '../ui/ChartPanel';
 import type { ChartLegendItem } from '../ui/ChartPanel';
 import { AXIS_TICK, CHART_MARGIN, evenTicks, useXTickCount } from '../../lib/chartAxis';
@@ -20,7 +37,12 @@ const DRS_DETECTION_WINDOW_S = 1.0;
 const MAX_CHART_POINTS = 120;
 const MAX_GAP_DISPLAY = 60; // cap gaps at 60s to avoid outliers from safety cars crushing the chart
 
-export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoading, embedMode = false, onEmbedPanel }: Props) {
+export const IntervalsTab = memo(function IntervalsTab({
+  intervals,
+  intervalsLoading,
+  embedMode = false,
+  onEmbedPanel,
+}: Props) {
   const { driverNums, driverMap, driverColor, driverDash } = useDriverContext();
   const chartGrid = 'var(--chart-grid)';
   const chartAxis = 'var(--chart-axis)';
@@ -51,7 +73,10 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
     const bucketTimes = Array.from({ length: N }, (_, i) => tMin + (i / (N - 1)) * duration);
     const nearest: Record<number, OpenF1Interval[]> = {};
     for (const n of activeDrvs) {
-      nearest[n] = nearestPerBucket(timed[n].sort((a, b) => a.timestamp - b.timestamp), bucketTimes).map((sample) => sample.entry);
+      nearest[n] = nearestPerBucket(
+        timed[n].sort((a, b) => a.timestamp - b.timestamp),
+        bucketTimes,
+      ).map((sample) => sample.entry);
     }
 
     const data = bucketTimes.map((_, i) => {
@@ -70,10 +95,12 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
     });
 
     // Latest gaps
-    const latest: OpenF1Interval[] = activeDrvs.map((n) => {
-      const samples = byDriver[n];
-      return samples[samples.length - 1];
-    }).filter(Boolean);
+    const latest: OpenF1Interval[] = activeDrvs
+      .map((n) => {
+        const samples = byDriver[n];
+        return samples[samples.length - 1];
+      })
+      .filter(Boolean);
 
     // Count DRS-range samples per selected driver (gap_to_leader <= 1.0 && interval <= 1.0)
     const windows = activeDrvs.map((n) => {
@@ -88,22 +115,27 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
     return { chartData: data, latestGaps: latest, drsWindows: windows };
   }, [intervals, driverNums]);
 
-  const sessionTicks = evenTicks(chartData.map((point) => point.t), useXTickCount());
+  const sessionTicks = evenTicks(
+    chartData.map((point) => point.t),
+    useXTickCount(),
+  );
 
   const legend = useMemo<ChartLegendItem[]>(
-    () => driverNums
-      .filter((n) => chartData.some((pt) => pt[`gap_${n}`] != null))
-      .map((n) => ({ label: driverMap[n]?.name_acronym || `#${n}`, strokeDasharray: driverDash(n), color: driverColor(n) })),
+    () =>
+      driverNums
+        .filter((n) => chartData.some((pt) => pt[`gap_${n}`] != null))
+        .map((n) => ({
+          label: driverMap[n]?.name_acronym || `#${n}`,
+          strokeDasharray: driverDash(n),
+          color: driverColor(n),
+        })),
     [chartData, driverNums, driverMap, driverColor, driverDash],
   );
 
   if (intervalsLoading) {
     return (
       <PanelSelection embedMode={embedMode}>
-        <Panel lead
-          title="Τρέχουσες Διαφορές"
-          sub="Φόρτωση τελευταίων δειγμάτων intervals"
-        >
+        <Panel lead title="Τρέχουσες Διαφορές" sub="Φόρτωση τελευταίων δειγμάτων intervals">
           <CardGridSkeleton count={8} label="Φόρτωση δεδομένων intervals…" />
         </Panel>
         <ChartPanel
@@ -131,9 +163,13 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
   return (
     <PanelSelection embedMode={embedMode}>
       {/* Gap to leader chart */}
-      <ChartPanel lead
+      <ChartPanel
+        lead
         title="Απόσταση από τον Πρωτοπόρο"
-        sub={`${driverNums.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} — διαφορές με όριο τα ${MAX_GAP_DISPLAY}s`}
+        sub={`${driverNums
+          .map((n) => driverMap[n]?.name_acronym)
+          .filter(Boolean)
+          .join(' vs ')} — διαφορές με όριο τα ${MAX_GAP_DISPLAY}s`}
         exportName="gap-to-leader"
         legend={legend}
         panelId="intervals-gap-to-leader"
@@ -141,23 +177,63 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
         onEmbedPanel={onEmbedPanel}
       >
         {latestGaps.length > 0 && (
-          <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label="Τρέχουσες διαφορές, οριζόντια κύλιση για όλες τις στήλες">
+          <div
+            className="overflow-x-auto mb-6"
+            tabIndex={0}
+            role="region"
+            aria-label="Τρέχουσες διαφορές, οριζόντια κύλιση για όλες τις στήλες"
+          >
             <table className="data-table">
-              <thead><tr><th>Οδηγός</th><th>Από τον 1ο</th><th>Από τον μπροστινό</th><th>DRS</th></tr></thead>
-              <tbody>{latestGaps.map((entry) => {
-                const gap = entry.gap_to_leader;
-                const interval = entry.interval;
-                const isLeader = gap === 0; // the leader has no car ahead
-                const inDrs = !isLeader && interval != null && interval >= 0 && interval <= DRS_DETECTION_WINDOW_S;
-                return (
-                  <tr key={entry.driver_number} className="interval-summary" style={{ ['--row-color' as string]: teamColor(driverMap[entry.driver_number]?.team_colour) }}>
-                    <td>{driverMap[entry.driver_number]?.name_acronym ?? `#${entry.driver_number}`}</td>
-                    <td className="total">{gap != null && gap > 0 ? `+${gap.toFixed(3)}s` : gap === 0 ? 'Leader' : '—'}</td>
-                    <td>{!isLeader && interval != null && interval >= 0 ? `+${interval.toFixed(3)}s` : '—'}</td>
-                    <td style={{ color: inDrs ? 'var(--color-drs)' : undefined }}>{inDrs ? '● DRS' : '—'}</td>
-                  </tr>
-                );
-              })}</tbody>
+              <thead>
+                <tr>
+                  <th>Οδηγός</th>
+                  <th>Από τον 1ο</th>
+                  <th>Από τον μπροστινό</th>
+                  <th>DRS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {latestGaps.map((entry) => {
+                  const gap = entry.gap_to_leader;
+                  const interval = entry.interval;
+                  const isLeader = gap === 0; // the leader has no car ahead
+                  const inDrs =
+                    !isLeader &&
+                    interval != null &&
+                    interval >= 0 &&
+                    interval <= DRS_DETECTION_WINDOW_S;
+                  return (
+                    <tr
+                      key={entry.driver_number}
+                      className="interval-summary"
+                      style={{
+                        ['--row-color' as string]: teamColor(
+                          driverMap[entry.driver_number]?.team_colour,
+                        ),
+                      }}
+                    >
+                      <td>
+                        {driverMap[entry.driver_number]?.name_acronym ?? `#${entry.driver_number}`}
+                      </td>
+                      <td className="total">
+                        {gap != null && gap > 0
+                          ? `+${gap.toFixed(3)}s`
+                          : gap === 0
+                            ? 'Leader'
+                            : '—'}
+                      </td>
+                      <td>
+                        {!isLeader && interval != null && interval >= 0
+                          ? `+${interval.toFixed(3)}s`
+                          : '—'}
+                      </td>
+                      <td style={{ color: inDrs ? 'var(--color-drs)' : undefined }}>
+                        {inDrs ? '● DRS' : '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
             </table>
           </div>
         )}
@@ -166,16 +242,44 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={CHART_MARGIN}>
                 <CartesianGrid vertical={false} stroke={chartGrid} />
-                <XAxis dataKey="t" ticks={sessionTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} label={{ value: 'Session progress →', position: 'insideBottomRight', offset: -4, fill: chartAxis, fontSize: 10 }} />
-                <YAxis tick={AXIS_TICK} stroke={chartGrid} tickFormatter={(v: number) => `+${v.toFixed(0)}s`} />
+                <XAxis
+                  dataKey="t"
+                  ticks={sessionTicks}
+                  interval={0}
+                  tick={AXIS_TICK}
+                  stroke={chartGrid}
+                  label={{
+                    value: 'Session progress →',
+                    position: 'insideBottomRight',
+                    offset: -4,
+                    fill: chartAxis,
+                    fontSize: 10,
+                  }}
+                />
+                <YAxis
+                  tick={AXIS_TICK}
+                  stroke={chartGrid}
+                  tickFormatter={(v: number) => `+${v.toFixed(0)}s`}
+                />
                 <Tooltip content={<ChartTip unit="s" labelPrefix="Δείγμα συνεδρίας · " />} />
-                <ReferenceLine y={DRS_DETECTION_WINDOW_S} stroke="var(--color-drs)" strokeDasharray="5 4" label={{ value: 'DRS 1s', fill: 'var(--color-drs)', fontSize: 11, position: 'insideTopRight' }} />
+                <ReferenceLine
+                  y={DRS_DETECTION_WINDOW_S}
+                  stroke="var(--color-drs)"
+                  strokeDasharray="5 4"
+                  label={{
+                    value: 'DRS 1s',
+                    fill: 'var(--color-drs)',
+                    fontSize: 11,
+                    position: 'insideTopRight',
+                  }}
+                />
                 {driverNums.map((n) => (
                   <Line
                     key={n}
                     type="monotone"
                     dataKey={`gap_${n}`}
-                    stroke={driverColor(n)} strokeDasharray={driverDash(n)}
+                    stroke={driverColor(n)}
+                    strokeDasharray={driverDash(n)}
                     strokeWidth={2}
                     dot={false}
                     connectNulls
@@ -186,7 +290,9 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="Δεν υπάρχουν αρκετά δεδομένα intervals για τους επιλεγμένους οδηγούς." />}
+        ) : (
+          <NoData msg="Δεν υπάρχουν αρκετά δεδομένα intervals για τους επιλεγμένους οδηγούς." />
+        )}
       </ChartPanel>
 
       {/* DRS battle summary */}
@@ -224,16 +330,38 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={CHART_MARGIN}>
                 <CartesianGrid vertical={false} stroke={chartGrid} />
-                <XAxis dataKey="t" ticks={sessionTicks} interval={0} tick={AXIS_TICK} stroke={chartGrid} />
-                <YAxis tick={AXIS_TICK} stroke={chartGrid} domain={[0, 5]} tickFormatter={(v: number) => `${v.toFixed(1)}s`} />
+                <XAxis
+                  dataKey="t"
+                  ticks={sessionTicks}
+                  interval={0}
+                  tick={AXIS_TICK}
+                  stroke={chartGrid}
+                />
+                <YAxis
+                  tick={AXIS_TICK}
+                  stroke={chartGrid}
+                  domain={[0, 5]}
+                  tickFormatter={(v: number) => `${v.toFixed(1)}s`}
+                />
                 <Tooltip content={<ChartTip unit="s" labelPrefix="Δείγμα συνεδρίας · " />} />
-                <ReferenceLine y={DRS_DETECTION_WINDOW_S} stroke="var(--color-drs)" strokeDasharray="5 4" label={{ value: 'DRS', fill: 'var(--color-drs)', fontSize: 11, position: 'insideTopRight' }} />
+                <ReferenceLine
+                  y={DRS_DETECTION_WINDOW_S}
+                  stroke="var(--color-drs)"
+                  strokeDasharray="5 4"
+                  label={{
+                    value: 'DRS',
+                    fill: 'var(--color-drs)',
+                    fontSize: 11,
+                    position: 'insideTopRight',
+                  }}
+                />
                 {driverNums.map((n) => (
                   <Line
                     key={n}
                     type="monotone"
                     dataKey={`int_${n}`}
-                    stroke={driverColor(n)} strokeDasharray={driverDash(n)}
+                    stroke={driverColor(n)}
+                    strokeDasharray={driverDash(n)}
                     strokeWidth={2}
                     dot={false}
                     connectNulls
@@ -244,15 +372,20 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
               </LineChart>
             </ResponsiveContainer>
           </div>
-        ) : <NoData msg="Δεν υπάρχουν διαθέσιμα δεδομένα intervals." />}
+        ) : (
+          <NoData msg="Δεν υπάρχουν διαθέσιμα δεδομένα intervals." />
+        )}
       </ChartPanel>
 
       <div className="data-note">
-        <div className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-dim)]">Data note</div>
+        <div className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-dim)]">
+          Data note
+        </div>
         <p className="mt-1 text-[12px] leading-[1.55] text-[color:var(--text-muted)]">
-          Gaps from OpenF1 <code className="font-mono text-[color:var(--text-soft)]">/intervals</code>.
-          The dashed reference line marks the 1.0s DRS activation threshold.
-          Gaps above {MAX_GAP_DISPLAY}s (e.g. safety car periods) are clamped for readability.
+          Gaps from OpenF1{' '}
+          <code className="font-mono text-[color:var(--text-soft)]">/intervals</code>. The dashed
+          reference line marks the 1.0s DRS activation threshold. Gaps above {MAX_GAP_DISPLAY}s
+          (e.g. safety car periods) are clamped for readability.
         </p>
       </div>
     </PanelSelection>

@@ -33,8 +33,12 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div className="dashboard-panel flex flex-col items-center justify-center gap-4 rounded-[2px] p-8 text-center sm:rounded-[2px]">
         <div>
-          <p className="text-sm font-semibold text-[color:var(--color-danger)]">Failed to render {this.props.label}.</p>
-          <p className="mt-1 text-xs text-[color:var(--text-muted)]">{this.state.error.message || 'Unexpected render error'}</p>
+          <p className="text-sm font-semibold text-[color:var(--color-danger)]">
+            Failed to render {this.props.label}.
+          </p>
+          <p className="mt-1 text-xs text-[color:var(--text-muted)]">
+            {this.state.error.message || 'Unexpected render error'}
+          </p>
         </div>
         <button
           type="button"

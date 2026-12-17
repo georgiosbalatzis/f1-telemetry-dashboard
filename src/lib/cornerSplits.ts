@@ -10,10 +10,16 @@ const BINS = 200;
 
 /** Elapsed time (scaled to the official lap time) at each of BINS+1 equal steps of lap distance. */
 function timeAtDistance(trace: LapTrace) {
-  const samples = trace.samples.map((sample) => ({ t: Date.parse(sample.date), v: Math.max(sample.speed, 0) / 3.6 })).filter((s) => Number.isFinite(s.t));
+  const samples = trace.samples
+    .map((sample) => ({ t: Date.parse(sample.date), v: Math.max(sample.speed, 0) / 3.6 }))
+    .filter((s) => Number.isFinite(s.t));
   if (samples.length < 2) return null;
   const dist = [0];
-  for (let i = 1; i < samples.length; i += 1) dist.push(dist[i - 1] + ((samples[i].v + samples[i - 1].v) / 2) * ((samples[i].t - samples[i - 1].t) / 1000));
+  for (let i = 1; i < samples.length; i += 1)
+    dist.push(
+      dist[i - 1] +
+        ((samples[i].v + samples[i - 1].v) / 2) * ((samples[i].t - samples[i - 1].t) / 1000),
+    );
   const total = dist[dist.length - 1];
   const span = samples[samples.length - 1].t - samples[0].t;
   if (total <= 0 || span <= 0) return null;

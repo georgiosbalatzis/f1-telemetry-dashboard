@@ -1,0 +1,142 @@
+/* Local copy of the F1 Stories core tokens (docs/design-tokens.md).
+   Data-series colours below stay independent of the interface tokens. */
+:root {
+  color-scheme: light;
+  --font-body:
+    'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-brand: 'Barlow Condensed', var(--font-body);
+  --bg-base: #f2eee4;
+  --bg-surface: #e9e3d6;
+  --bg-surface-alt: #dfd9ca;
+  --text-primary: #20251f;
+  --text-secondary: #5b6256;
+  --border: #c8c8b9;
+  --bg: var(--bg-base);
+  --surface: var(--bg-surface);
+  --surface-soft: var(--bg-surface-alt);
+  --surface-soft-2: var(--bg-surface);
+  --surface-track: #bcb9ae;
+  --surface-avatar: var(--bg-surface-alt);
+  --line: var(--border);
+  --line-strong: var(--text-secondary);
+  --text: var(--text-primary);
+  --text-strong: var(--text-primary);
+  --text-soft: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --text-dim: var(--text-secondary);
+  --text-faint: var(--text-secondary);
+  --accent: #a82e1c;
+  --accent-hover: #8e281a;
+  --accent-border: color-mix(in srgb, var(--accent) 44%, transparent);
+  --accent-muted: #ed4c3214;
+  --input-bg: transparent;
+  --selection: color-mix(in srgb, var(--accent) 14.5%, transparent);
+  --focus: var(--accent);
+  --chart-grid: var(--border);
+  --chart-axis: var(--text-secondary);
+  --chart-axis-soft: var(--text-secondary);
+  /* Data-series and status colours, kept separate from the interface tokens. */
+  --chart-gear: #20251f;
+  --color-drs: #a82e1c;
+  --color-position-leader: var(--color-drs);
+  --color-lap-neutral: #62685d;
+  --color-gap: #6ec6bb;
+  --color-gap-rail: #47494a;
+  --track-reference: #777975;
+  --track-halo: #222426;
+  --color-track-start: #ff826b;
+  --chart-rpm: #5b6256;
+  --chart-reference: #858779;
+  --color-driver-fallback: #5b6256;
+  --color-danger: #ad322c;
+  --color-success: #276846;
+  --color-warning: #795500;
+  --color-weather-air: #5b6256;
+  --color-weather-track: #a82e1c;
+  --color-weather-humidity: #426b87;
+  --color-weather-wind: #397456;
+  --color-sector-fastest: #7d3fa0;
+  --color-sector-fastest-bg: #7d3fa012;
+  --color-sector-fastest-bg-soft: #7d3fa009;
+  --color-sector-second: #276846;
+  --color-sector-second-bg: #27684612;
+  --color-sector-slower: #795500;
+  --color-sector-slower-bg: #79550012;
+  --color-compound-soft: #ad322c;
+  --color-compound-medium: #795500;
+  --color-compound-hard: #5b6256;
+  --color-compound-intermediate: #276846;
+  --color-compound-wet: #286b9b;
+  --color-compound-unknown: #5b6256;
+  --color-compound-hypersoft: #993962;
+  --color-compound-ultrasoft: #7d3fa0;
+  --color-compound-supersoft: #ad322c;
+  --font-display: var(--font-brand);
+  --signal: #ed4c32;
+  --signal-ink: #17191b;
+  --colophon-bg: #20251f;
+  --colophon-text: #e9e3d6;
+  --text-inverse-secondary: #c0bfb2;
+  --border-inverse: rgba(233, 227, 214, 0.18);
+  --sponsor-paper: #f2eee4;
+  --sponsor-text: #5b6256;
+  --cut: 40px;
+  --paper: var(--bg);
+  --ink: var(--text);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-base: #1b1a19;
+  --bg-surface: #242321;
+  --bg-surface-alt: #2e2c29;
+  --text-primary: #eee8db;
+  --text-secondary: #b6bbac;
+  --border: #4b5146;
+  --surface-track: #47494a;
+  --accent: #ff775f;
+  --accent-hover: #ff947f;
+  --selection: color-mix(in srgb, var(--accent) 25.1%, transparent);
+  --chart-gear: #eee7dc;
+  --color-drs: #ff826b;
+  --color-lap-neutral: #92938d;
+  --chart-rpm: #c7c2b8;
+  --chart-reference: #777975;
+  --color-driver-fallback: #a6a6a0;
+  --color-danger: #f17b75;
+  --color-success: #70bd91;
+  --color-warning: #d9b76f;
+  --color-weather-air: #c3bba9;
+  --color-weather-track: #ff826b;
+  --color-weather-humidity: #9aafbc;
+  --color-weather-wind: #8caf99;
+  --color-sector-fastest: #c29bea;
+  --color-sector-fastest-bg: #c29bea18;
+  --color-sector-fastest-bg-soft: #c29bea0c;
+  --color-sector-second: #70bd91;
+  --color-sector-second-bg: #70bd9118;
+  --color-sector-slower: #d9b76f;
+  --color-sector-slower-bg: #d9b76f18;
+  --color-compound-soft: #f17b75;
+  --color-compound-medium: #e6c559;
+  --color-compound-hard: #eee7dc;
+  --color-compound-intermediate: #70bd91;
+  --color-compound-wet: #79b5e0;
+  --color-compound-unknown: #a6a6a0;
+  --color-compound-hypersoft: #e9a1bd;
+  --color-compound-ultrasoft: #c29bea;
+  --color-compound-supersoft: #f17b75;
+}
+
+/* These two technical spreads intentionally stay dark in either theme; their UI uses the canonical dark edition. */
+.gap-card,
+.track-panel {
+  --surface: #242321;
+  --line: #4b5146;
+  --text: #eee8db;
+  --text-strong: var(--text);
+  --text-muted: #b6bbac;
+  --text-dim: var(--text-muted);
+  --accent: #ff775f;
+  --focus: var(--accent);
+}

@@ -12,7 +12,10 @@ type PositionChartResult = {
  * For each bucket time, the sample whose timestamp is closest (ties go to the earlier sample; among samples sharing
  * one timestamp the last wins). `samples` must be sorted ascending and non-empty. O(samples + buckets).
  */
-export function nearestPerBucket<S extends { timestamp: number }>(samples: S[], bucketTimes: number[]): S[] {
+export function nearestPerBucket<S extends { timestamp: number }>(
+  samples: S[],
+  bucketTimes: number[],
+): S[] {
   let pointer = 0;
   return bucketTimes.map((bucketTime) => {
     while (pointer + 1 < samples.length && samples[pointer + 1].timestamp <= bucketTime) {
@@ -20,7 +23,9 @@ export function nearestPerBucket<S extends { timestamp: number }>(samples: S[], 
     }
     const current = samples[pointer];
     const next = samples[pointer + 1];
-    return next && Math.abs(next.timestamp - bucketTime) < Math.abs(current.timestamp - bucketTime) ? next : current;
+    return next && Math.abs(next.timestamp - bucketTime) < Math.abs(current.timestamp - bucketTime)
+      ? next
+      : current;
   });
 }
 
@@ -63,10 +68,13 @@ export function buildPositionChartData(positions: OpenF1Position[]): PositionCha
   });
 
   const duration = tMax - tMin || 1;
-  const bucketTimes = Array.from({ length: MAX_CHART_POINTS }, (_, index) => (
-    tMin + (index / (MAX_CHART_POINTS - 1)) * duration
-  ));
-  const buckets = bucketTimes.map((_, index) => ({ t: index + 1 } as Record<string, number | string>));
+  const bucketTimes = Array.from(
+    { length: MAX_CHART_POINTS },
+    (_, index) => tMin + (index / (MAX_CHART_POINTS - 1)) * duration,
+  );
+  const buckets = bucketTimes.map(
+    (_, index) => ({ t: index + 1 }) as Record<string, number | string>,
+  );
 
   allDrivers.forEach((driverNumber) => {
     const samples = byDriver.get(driverNumber);

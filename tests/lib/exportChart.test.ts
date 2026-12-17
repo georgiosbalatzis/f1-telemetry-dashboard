@@ -12,7 +12,9 @@ const svgOf = (markup: string) => {
 it('exported charts carry real colours instead of page-only CSS variables', () => {
   document.documentElement.style.setProperty('--chart-grid', '#d4d0c5');
   document.documentElement.style.setProperty('--accent', '#a82e1c');
-  const svg = svgOf('<line stroke="var(--chart-grid)"/><path stroke="var(--accent)" fill="var(--missing, #123456)"/><g style="color: var(--accent)"><text fill="#000">x</text></g>');
+  const svg = svgOf(
+    '<line stroke="var(--chart-grid)"/><path stroke="var(--accent)" fill="var(--missing, #123456)"/><g style="color: var(--accent)"><text fill="#000">x</text></g>',
+  );
 
   resolveCssVariables(svg);
 
@@ -27,9 +29,15 @@ it('exported charts carry the page-CSS grid colour and chart font', () => {
   document.documentElement.style.setProperty('--chart-grid', '#343739');
   document.documentElement.style.setProperty('--font-body', "'IBM Plex Sans', sans-serif");
 
-  const markup = buildExportMarkup(svgOf('<g class="recharts-cartesian-grid"><line/></g>'), { legend: [], textColor: '#fff', backgroundColor: '#000' });
+  const markup = buildExportMarkup(svgOf('<g class="recharts-cartesian-grid"><line/></g>'), {
+    legend: [],
+    textColor: '#fff',
+    backgroundColor: '#000',
+  });
 
-  expect(markup).toContain('.recharts-cartesian-grid line,.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:#343739}');
+  expect(markup).toContain(
+    '.recharts-cartesian-grid line,.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:#343739}',
+  );
   expect(markup).toContain(".recharts-text{font-family:'IBM Plex Sans', sans-serif;");
   expect(markup).not.toContain('var(');
 });

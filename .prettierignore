@@ -1,0 +1,7 @@
+dist/
+dist-interactive/
+dist-legacy/
+content/
+node_modules/
+package-lock.json
+tests/embeds/fixtures/

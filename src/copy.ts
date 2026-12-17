@@ -7,7 +7,8 @@ export const copy = {
     unavailable: 'Δεν ήταν δυνατή η φόρτωση των δεδομένων. Δοκίμασε ξανά σε λίγο.',
     rateLimited: 'Η υπηρεσία δεδομένων δέχεται πολλά αιτήματα. Περίμενε λίγο και δοκίμασε ξανά.',
     retry: 'Νέα προσπάθεια',
-    comparison: (loaded: number, total: number, missing: string) => `Διαθέσιμα δεδομένα για ${loaded} από ${total} οδηγούς. Δεν φορτώθηκαν: ${missing}.`,
+    comparison: (loaded: number, total: number, missing: string) =>
+      `Διαθέσιμα δεδομένα για ${loaded} από ${total} οδηγούς. Δεν φορτώθηκαν: ${missing}.`,
   },
   tabs: {
     telemetry: 'Τηλεμετρία',
@@ -78,13 +79,15 @@ export const copy = {
     drivers: 'Οδηγοί',
     add: '+ Προσθήκη',
     close: 'Κλείσιμο',
-    rosterHelp: 'Επίλεξε έως τέσσερις οδηγούς. Ο πέμπτος αντικαθιστά τον πρώτο· κράτα τουλάχιστον έναν.',
+    rosterHelp:
+      'Επίλεξε έως τέσσερις οδηγούς. Ο πέμπτος αντικαθιστά τον πρώτο· κράτα τουλάχιστον έναν.',
   },
   lapStrip: {
     title: (driver: string) => `Χρόνοι γύρου · ${driver}`,
     safetyCar: 'Safety car',
     selected: (lap: number) => `Γύρος ${lap}`,
-    bar: (lap: number, time: string | null, note: string | null) => [`Γύρος ${lap}`, time, note].filter(Boolean).join(', '),
+    bar: (lap: number, time: string | null, note: string | null) =>
+      [`Γύρος ${lap}`, time, note].filter(Boolean).join(', '),
     pit: 'Pit stop',
   },
   panel: {
@@ -108,7 +111,10 @@ export const copy = {
   },
   gapCard: {
     who: (target: string, reference: string) => `${target} · απόσταση από ${reference}`,
-    sub: (lapTime: string, topSpeed: number | null) => [lapTime, topSpeed != null ? `top speed ${Math.round(topSpeed)} km/h` : null].filter(Boolean).join(' · '),
+    sub: (lapTime: string, topSpeed: number | null) =>
+      [lapTime, topSpeed != null ? `top speed ${Math.round(topSpeed)} km/h` : null]
+        .filter(Boolean)
+        .join(' · '),
     slow: 'Αργές στροφές',
     medium: 'Μεσαίες στροφές',
     fast: 'Ευθείες',
@@ -123,37 +129,65 @@ export const copy = {
   },
   radio: {
     listen: 'Άκουσε την ηχογράφηση',
-    listenAria: (driver: string, time: string) => `Άκουσε την ηχογράφηση του ${driver} στις ${time}`,
+    listenAria: (driver: string, time: string) =>
+      `Άκουσε την ηχογράφηση του ${driver} στις ${time}`,
   },
   iframe: {
-    title: 'Ενσωμάτωση σε άρθρο', wholeTab: 'Ολόκληρη καρτέλα',
-    theme: 'Εμφάνιση', light: 'Φωτεινή', dark: 'Σκοτεινή',
-    code: 'Κώδικας για το άρθρο', copy: 'Αντιγραφή κώδικα',
+    title: 'Ενσωμάτωση σε άρθρο',
+    wholeTab: 'Ολόκληρη καρτέλα',
+    theme: 'Εμφάνιση',
+    light: 'Φωτεινή',
+    dark: 'Σκοτεινή',
+    code: 'Κώδικας για το άρθρο',
+    copy: 'Αντιγραφή κώδικα',
     copied: 'Αντιγράφηκε. Επικόλλησέ το στο άρθρο.',
     copyBlocked: 'Ο browser μπλόκαρε την αντιγραφή. Ο κώδικας είναι επιλεγμένος: πάτα Ctrl/⌘ + C.',
-    preview: 'Προεπισκόπηση, όπως θα εμφανιστεί στο άρθρο', previewTitle: 'Προεπισκόπηση ενσωμάτωσης',
-    loading: 'Φόρτωση προεπισκόπησης…', savedFigure: 'Εξαγωγή αποθηκευμένου σχήματος',
+    preview: 'Προεπισκόπηση, όπως θα εμφανιστεί στο άρθρο',
+    previewTitle: 'Προεπισκόπηση ενσωμάτωσης',
+    loading: 'Φόρτωση προεπισκόπησης…',
+    savedFigure: 'Εξαγωγή αποθηκευμένου σχήματος',
   },
   embed: {
-    open: 'Άνοιξε την ανάλυση ↗', title: 'Δημιουργία σχήματος τηλεμετρίας', close: 'Κλείσιμο',
-    panel: 'Γράφημα', titleLabel: 'Τίτλος', description: 'Προσβάσιμη περιγραφή', caption: 'Λεζάντα',
-    selectPanel: 'Επίλεξε γράφημα', speed: 'Ταχύτητα', pedals: 'Γκάζι και φρένο',
-    scope: 'Αποθηκευμένο πεδίο', preview: 'Προεπισκόπηση στενού σχήματος',
-    widePreview: 'Ευρεία προεπισκόπηση', context: 'Πλαίσιο', source: 'OpenF1 · σταθερό στιγμιότυπο δεδομένων',
+    open: 'Άνοιξε την ανάλυση ↗',
+    title: 'Δημιουργία σχήματος τηλεμετρίας',
+    close: 'Κλείσιμο',
+    panel: 'Γράφημα',
+    titleLabel: 'Τίτλος',
+    description: 'Προσβάσιμη περιγραφή',
+    caption: 'Λεζάντα',
+    selectPanel: 'Επίλεξε γράφημα',
+    speed: 'Ταχύτητα',
+    pedals: 'Γκάζι και φρένο',
+    scope: 'Αποθηκευμένο πεδίο',
+    preview: 'Προεπισκόπηση στενού σχήματος',
+    widePreview: 'Ευρεία προεπισκόπηση',
+    context: 'Πλαίσιο',
+    source: 'OpenF1 · σταθερό στιγμιότυπο δεδομένων',
     complete: 'Τα δεδομένα είναι πλήρη για όλους τους επιλεγμένους οδηγούς.',
-    partial: (names: string) => `Λείπουν δεδομένα για: ${names}. Δήλωσε ότι η σύγκριση είναι μερική για να συνεχίσεις.`,
+    partial: (names: string) =>
+      `Λείπουν δεδομένα για: ${names}. Δήλωσε ότι η σύγκριση είναι μερική για να συνεχίσεις.`,
     acknowledge: 'Κατανοώ ότι το δημοσιευμένο γράφημα έχει ελλιπή δεδομένα',
-    download: 'Λήψη πακέτου δημοσίευσης', exporting: 'Δημιουργία τεσσάρων εικόνων…',
-    marker: 'Αντιγραφή δείκτη άρθρου', markerHelp: 'Τοποθέτησε το πακέτο δίπλα στο άρθρο ή στον φάκελο embeds και πρόσθεσε τον δείκτη.',
+    download: 'Λήψη πακέτου δημοσίευσης',
+    exporting: 'Δημιουργία τεσσάρων εικόνων…',
+    marker: 'Αντιγραφή δείκτη άρθρου',
+    markerHelp:
+      'Τοποθέτησε το πακέτο δίπλα στο άρθρο ή στον φάκελο embeds και πρόσθεσε τον δείκτη.',
     captionRequired: 'Πρόσθεσε μια λεζάντα που εξηγεί τι δείχνει το γράφημα ή πώς διαβάζεται.',
-    copied: 'Ο δείκτης αντιγράφηκε', copyFailed: 'Η αυτόματη αντιγραφή απέτυχε. Επίλεξε και αντέγραψε τον δείκτη.',
-    bundleReady: 'Το πακέτο δημοσίευσης λήφθηκε', missingScope: 'Επίλεξε επιβεβαιωμένη συνεδρία, γύρο και οδηγούς πριν από την εξαγωγή.',
+    copied: 'Ο δείκτης αντιγράφηκε',
+    copyFailed: 'Η αυτόματη αντιγραφή απέτυχε. Επίλεξε και αντέγραψε τον δείκτη.',
+    bundleReady: 'Το πακέτο δημοσίευσης λήφθηκε',
+    missingScope: 'Επίλεξε επιβεβαιωμένη συνεδρία, γύρο και οδηγούς πριν από την εξαγωγή.',
     noPlot: 'Δεν υπάρχουν ολοκληρωμένα δεδομένα γραφήματος για αποθήκευση.',
-    legacy: 'Παλαιού τύπου iframe', legacyCopy: 'Αντιγραφή κώδικα iframe', legacyHelp: 'Για μη υποστηριζόμενα γραφήματα ή παλαιότερες σελίδες.',
-    unsupported: 'Αυτό το γράφημα δεν υποστηρίζεται ακόμη ως αποθηκευμένο σχήμα. Χρησιμοποίησε τον σύνδεσμο πλήρους ανάλυσης ή το παλαιού τύπου iframe.',
+    legacy: 'Παλαιού τύπου iframe',
+    legacyCopy: 'Αντιγραφή κώδικα iframe',
+    legacyHelp: 'Για μη υποστηριζόμενα γραφήματα ή παλαιότερες σελίδες.',
+    unsupported:
+      'Αυτό το γράφημα δεν υποστηρίζεται ακόμη ως αποθηκευμένο σχήμα. Χρησιμοποίησε τον σύνδεσμο πλήρους ανάλυσης ή το παλαιού τύπου iframe.',
     chooseFigure: 'Επίλεξε ένα από τα υποστηριζόμενα γραφήματα για να συνεχίσεις.',
-    waiting: 'Περίμενε να ολοκληρωθούν οι λήψεις της επιλεγμένης συνεδρίας και του γύρου πριν από τη δημοσίευση.',
-    exportError: (reason: string) => `Η εξαγωγή απέτυχε: ${reason}. Το πρόχειρο διατηρήθηκε· διόρθωσε το πεδίο και δοκίμασε ξανά.`,
+    waiting:
+      'Περίμενε να ολοκληρωθούν οι λήψεις της επιλεγμένης συνεδρίας και του γύρου πριν από τη δημοσίευση.',
+    exportError: (reason: string) =>
+      `Η εξαγωγή απέτυχε: ${reason}. Το πρόχειρο διατηρήθηκε· διόρθωσε το πεδίο και δοκίμασε ξανά.`,
   },
   weather: { track: 'Πίστα', air: 'Αέρας', humidity: 'Υγρασία', wind: 'Άνεμος' },
   next: {
@@ -183,7 +217,9 @@ export const copy = {
 // Mirrors f1StoriesPage/partials/nav.html. If the site nav changes, update this list too.
 const AGGREGATED = import.meta.env.VITE_F1STORIES_BUILD === 'true';
 export const SITE = AGGREGATED ? '' : 'https://f1-stories.gr';
-const BETCAST = AGGREGATED ? '/betcast/' : 'https://georgiosbalatzis.github.io/BetCastVisualisation/';
+const BETCAST = AGGREGATED
+  ? '/betcast/'
+  : 'https://georgiosbalatzis.github.io/BetCastVisualisation/';
 export const SITE_NAV = [
   { label: 'Αρχική', href: `${SITE}/` },
   { label: 'Άρθρα', href: `${SITE}/blog-module/blog/index.html` },
@@ -199,7 +235,10 @@ export const SITE_NAV = [
 export const RACE_DESK_NAV = [
   { label: 'THE GRID', href: `${SITE}/standings/` },
   { label: 'TELEMETRY', href: import.meta.env.BASE_URL, current: true },
-  { label: 'GHOST CAR', href: AGGREGATED ? '/ghostcar/' : 'https://georgiosbalatzis.github.io/ghostcar/' },
+  {
+    label: 'GHOST CAR',
+    href: AGGREGATED ? '/ghostcar/' : 'https://georgiosbalatzis.github.io/ghostcar/',
+  },
   { label: 'TYRES', href: AGGREGATED ? '/tyres/' : 'https://georgiosbalatzis.github.io/Tyres/' },
 ] as const;
 
@@ -212,9 +251,25 @@ export const SITE_FOOTER_LINKS = [
   { label: 'BetCast ↗', href: BETCAST, external: !AGGREGATED },
 ] as const;
 export const SITE_SOCIAL_LINKS = [
-  { label: 'F1 Stories στο YouTube', href: 'https://www.youtube.com/@f1_stories_original', icon: 'fa-youtube' },
-  { label: 'F1 Stories στο Facebook', href: 'https://www.facebook.com/f1storiess', icon: 'fa-facebook-f' },
-  { label: 'F1 Stories στο Instagram', href: 'https://www.instagram.com/myf1stories/', icon: 'fa-instagram' },
+  {
+    label: 'F1 Stories στο YouTube',
+    href: 'https://www.youtube.com/@f1_stories_original',
+    icon: 'fa-youtube',
+  },
+  {
+    label: 'F1 Stories στο Facebook',
+    href: 'https://www.facebook.com/f1storiess',
+    icon: 'fa-facebook-f',
+  },
+  {
+    label: 'F1 Stories στο Instagram',
+    href: 'https://www.instagram.com/myf1stories/',
+    icon: 'fa-instagram',
+  },
   { label: 'Email στο F1 Stories', href: 'mailto:myf1stories@gmail.com', icon: 'fa-envelope' },
 ] as const;
-export const SITE_LEGAL = { home: `${SITE}/`, privacy: `${SITE}/privacy/privacy.html`, terms: `${SITE}/privacy/terms.html` } as const;
+export const SITE_LEGAL = {
+  home: `${SITE}/`,
+  privacy: `${SITE}/privacy/privacy.html`,
+  terms: `${SITE}/privacy/terms.html`,
+} as const;

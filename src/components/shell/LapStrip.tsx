@@ -10,7 +10,14 @@ const fmt = (seconds: number) => {
 
 /** One bar per lap of the reference driver; taller = quicker. Click or use the arrow keys to pick the lap. */
 // One button per lap: F1 races run at most ~80 laps, which keeps the strip inside the 80-button budget.
-export const LapStrip = memo(function LapStrip({ driverName, laps, safetyCar, lapNum, onSelect, pending = false }: {
+export const LapStrip = memo(function LapStrip({
+  driverName,
+  laps,
+  safetyCar,
+  lapNum,
+  onSelect,
+  pending = false,
+}: {
   driverName: string;
   laps: OpenF1Lap[];
   safetyCar: Set<number>;
@@ -24,7 +31,10 @@ export const LapStrip = memo(function LapStrip({ driverName, laps, safetyCar, la
   if (bars.length < 2) {
     return pending ? (
       <section className="lap-strip" aria-hidden="true">
-        <div className="lap-strip-head"><span className="section-label">&nbsp;</span><span className="lap-strip-key">&nbsp;</span></div>
+        <div className="lap-strip-head">
+          <span className="section-label">&nbsp;</span>
+          <span className="lap-strip-key">&nbsp;</span>
+        </div>
         <div className="lap-strip-bars" />
       </section>
     ) : null;
@@ -37,7 +47,9 @@ export const LapStrip = memo(function LapStrip({ driverName, laps, safetyCar, la
     const index = bars.findIndex((bar) => bar.lap === lapNum);
     const next = bars[Math.min(bars.length - 1, Math.max(0, index + step))];
     onSelect(next.lap);
-    window.requestAnimationFrame(() => group.current?.querySelector<HTMLElement>(`[data-lap="${next.lap}"]`)?.focus());
+    window.requestAnimationFrame(() =>
+      group.current?.querySelector<HTMLElement>(`[data-lap="${next.lap}"]`)?.focus(),
+    );
   };
 
   return (
@@ -45,20 +57,43 @@ export const LapStrip = memo(function LapStrip({ driverName, laps, safetyCar, la
       <div className="lap-strip-head">
         <span className="section-label">{copy.lapStrip.title(driverName)}</span>
         <span className="lap-strip-key">
-          {bars.some((bar) => bar.state === 'sc') && <span data-state="sc">{copy.lapStrip.safetyCar}</span>}
+          {bars.some((bar) => bar.state === 'sc') && (
+            <span data-state="sc">{copy.lapStrip.safetyCar}</span>
+          )}
           <span data-state="selected">{copy.lapStrip.selected(lapNum)}</span>
         </span>
       </div>
-      <div className="lap-strip-bars" role="group" aria-label={copy.lapStrip.title(driverName)} ref={group} onKeyDown={move}>
+      <div
+        className="lap-strip-bars"
+        role="group"
+        aria-label={copy.lapStrip.title(driverName)}
+        ref={group}
+        onKeyDown={move}
+      >
         {bars.map((bar) => {
-          const note = bar.state === 'sc' ? copy.lapStrip.safetyCar : bar.state === 'pit' ? copy.lapStrip.pit : null;
+          const note =
+            bar.state === 'sc'
+              ? copy.lapStrip.safetyCar
+              : bar.state === 'pit'
+                ? copy.lapStrip.pit
+                : null;
           return (
             <button
-              key={bar.lap} type="button" data-lap={bar.lap} data-state={bar.state}
-              aria-pressed={bar.lap === lapNum} tabIndex={bar.lap === lapNum ? 0 : -1}
-              aria-label={copy.lapStrip.bar(bar.lap, bar.duration != null ? fmt(bar.duration) : null, note)}
+              key={bar.lap}
+              type="button"
+              data-lap={bar.lap}
+              data-state={bar.state}
+              aria-pressed={bar.lap === lapNum}
+              tabIndex={bar.lap === lapNum ? 0 : -1}
+              aria-label={copy.lapStrip.bar(
+                bar.lap,
+                bar.duration != null ? fmt(bar.duration) : null,
+                note,
+              )}
               onClick={() => onSelect(bar.lap)}
-            ><span style={{ height: `${bar.height}%` }} /></button>
+            >
+              <span style={{ height: `${bar.height}%` }} />
+            </button>
           );
         })}
       </div>

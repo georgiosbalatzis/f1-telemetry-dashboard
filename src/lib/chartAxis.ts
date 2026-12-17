@@ -30,7 +30,9 @@ function subscribe(onChange: () => void) {
 }
 
 function isNarrow() {
-  return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(NARROW_QUERY).matches;
+  return (
+    typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(NARROW_QUERY).matches
+  );
 }
 
 /** Number of X ticks that fit the current viewport: about five on mobile. */

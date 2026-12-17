@@ -28,7 +28,9 @@ export function routes(dir) {
     .sort()
     .map((route) => ({
       route,
-      noindex: /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(fs.readFileSync(path.join(dir, route, 'index.html'), 'utf8')),
+      noindex: /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(
+        fs.readFileSync(path.join(dir, route, 'index.html'), 'utf8'),
+      ),
     }));
 }
 
@@ -84,7 +86,8 @@ export function notFoundPage(known) {
 /** Writes the compatibility site: build files minus HTML, one page per route, 404.html and .nojekyll. */
 export function writeSite(build, out) {
   const known = routes(build);
-  if (!known.some(({ route }) => route === '')) throw new Error(`${build}: no landing page; build for f1-stories.gr first`);
+  if (!known.some(({ route }) => route === ''))
+    throw new Error(`${build}: no landing page; build for f1-stories.gr first`);
   fs.rmSync(out, { recursive: true, force: true });
   for (const rel of files(build)) {
     if (rel.endsWith('.html') || rel.endsWith('.map')) continue;
@@ -102,7 +105,10 @@ export function writeSite(build, out) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [build, out] = process.argv.slice(2);
-  if (!build || !out) throw new Error('Usage: node scripts/legacy-redirects.mjs <build dir> <out dir>');
+  if (!build || !out)
+    throw new Error('Usage: node scripts/legacy-redirects.mjs <build dir> <out dir>');
   const result = writeSite(path.resolve(build), path.resolve(out));
-  console.log(`Legacy compatibility site: ${result.pages} pages (+ 404.html) → ${TARGET}, ${result.files} files in ${out}`);
+  console.log(
+    `Legacy compatibility site: ${result.pages} pages (+ 404.html) → ${TARGET}, ${result.files} files in ${out}`,
+  );
 }

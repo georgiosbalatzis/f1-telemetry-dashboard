@@ -31,7 +31,10 @@ export const BroadcastTab = memo(function BroadcastTab({
   onEmbedPanel,
 }: Props) {
   // lapSummaries is already ordered fastest first (untimed drivers last) with gaps filled in.
-  const sorted = useMemo(() => lapSummaries.filter((summary) => summary.lapTime != null), [lapSummaries]);
+  const sorted = useMemo(
+    () => lapSummaries.filter((summary) => summary.lapTime != null),
+    [lapSummaries],
+  );
 
   const { s1Classes, s2Classes, s3Classes, bestI1, bestI2, bestSt } = useMemo(
     () => buildSectorAnalysis(sectorRows),
@@ -46,18 +49,20 @@ export const BroadcastTab = memo(function BroadcastTab({
 
   const sectorRowMetaByName = useMemo(
     () =>
-      Object.fromEntries(
-        sectorRows.map((row, index) => [row.name, { row, index }]),
-      ) as Record<string, { row: SectorRow; index: number }>,
+      Object.fromEntries(sectorRows.map((row, index) => [row.name, { row, index }])) as Record<
+        string,
+        { row: SectorRow; index: number }
+      >,
     [sectorRows],
   );
 
-  const hasSectors    = sectorRows.some((r) => r.total != null);
+  const hasSectors = sectorRows.some((r) => r.total != null);
   const hasSpeedTraps = sectorRows.some((r) => r.i1 != null || r.i2 != null || r.st != null);
 
   return (
     <PanelSelection embedMode={embedMode}>
-      <TimingTower key="broadcast-timing-tower"
+      <TimingTower
+        key="broadcast-timing-tower"
         lapNum={lapNum}
         lapsLoading={lapsLoading}
         sorted={sorted}
@@ -67,11 +72,14 @@ export const BroadcastTab = memo(function BroadcastTab({
 
       {gapCards.length > 0 && (
         <div key="broadcast-gap-cards" className="gap-cards">
-          {gapCards.map((card) => <GapCard key={card.driverNumber} card={card} context={`${sessionTitle} · L${lapNum}`} />)}
+          {gapCards.map((card) => (
+            <GapCard key={card.driverNumber} card={card} context={`${sessionTitle} · L${lapNum}`} />
+          ))}
         </div>
       )}
 
-      <SectorAnalysis key="broadcast-sector-analysis"
+      <SectorAnalysis
+        key="broadcast-sector-analysis"
         lapsLoading={lapsLoading}
         hasSectors={hasSectors}
         sectorRows={sectorRows}
@@ -84,7 +92,8 @@ export const BroadcastTab = memo(function BroadcastTab({
       />
 
       {hasSpeedTraps && (
-        <SpeedTrap key="broadcast-speed-traps"
+        <SpeedTrap
+          key="broadcast-speed-traps"
           sectorRows={sectorRows}
           bestI1={bestI1}
           bestI2={bestI2}
@@ -94,7 +103,8 @@ export const BroadcastTab = memo(function BroadcastTab({
         />
       )}
 
-      <DriverCards key="broadcast-driver-cards"
+      <DriverCards
+        key="broadcast-driver-cards"
         sorted={sorted}
         s1Classes={s1Classes}
         s2Classes={s2Classes}

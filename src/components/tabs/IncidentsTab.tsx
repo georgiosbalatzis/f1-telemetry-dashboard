@@ -30,12 +30,19 @@ function flagTone(flag: string) {
   return 'text-[color:var(--text-muted)]';
 }
 
-export const IncidentsTab = memo(function IncidentsTab({ loading, error, messages, onRetry }: Props) {
+export const IncidentsTab = memo(function IncidentsTab({
+  loading,
+  error,
+  messages,
+  onRetry,
+}: Props) {
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('ALL');
 
   const filters = useMemo(() => {
-    const unique = Array.from(new Set(messages.map((message) => message.flag).filter(Boolean))) as string[];
+    const unique = Array.from(
+      new Set(messages.map((message) => message.flag).filter(Boolean)),
+    ) as string[];
     return ['ALL', ...unique.slice(0, 6)];
   }, [messages]);
 
@@ -49,13 +56,26 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
   }, [activeFilter, messages, query]);
 
   return (
-    <Panel lead title="Race Control" sub={`Επίσημες σημαίες, ποινές, safety car και μηνύματα συνεδρίας · ${CLOCK_ZONE_NOTE}`}>
-      {loading ? <Spinner /> : error ? <Err msg={error} onAction={onRetry} /> : messages.length > 0 ? (
+    <Panel
+      lead
+      title="Race Control"
+      sub={`Επίσημες σημαίες, ποινές, safety car και μηνύματα συνεδρίας · ${CLOCK_ZONE_NOTE}`}
+    >
+      {loading ? (
+        <Spinner />
+      ) : error ? (
+        <Err msg={error} onAction={onRetry} />
+      ) : messages.length > 0 ? (
         <>
           <div className="mb-4 flex items-center gap-3 lg:justify-between">
             <div className="relative min-w-0 flex-1 lg:max-w-sm">
-              <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-dim)]" />
-              <label htmlFor="incidents-search" className="sr-only">Αναζήτηση συμβάντων</label>
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-dim)]"
+              />
+              <label htmlFor="incidents-search" className="sr-only">
+                Αναζήτηση συμβάντων
+              </label>
               <input
                 id="incidents-search"
                 value={query}
@@ -67,8 +87,16 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
             <label className="flex shrink-0 items-center gap-2 text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-muted)] lg:hidden">
               Σημαία
               <span className="w-[7rem]">
-                <select className="dashboard-select" value={activeFilter} onChange={(event) => setActiveFilter(event.target.value)}>
-                  {filters.map((filter) => <option key={filter} value={filter}>{filter}</option>)}
+                <select
+                  className="dashboard-select"
+                  value={activeFilter}
+                  onChange={(event) => setActiveFilter(event.target.value)}
+                >
+                  {filters.map((filter) => (
+                    <option key={filter} value={filter}>
+                      {filter}
+                    </option>
+                  ))}
                 </select>
               </span>
             </label>
@@ -95,13 +123,23 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
             {filteredMessages.map((message, index) => (
               <div key={index} className="race-event" data-tone={toneOf(message)}>
                 <div className="text-[10px] text-[color:var(--text-dim)]">
-                  {message.lap_number != null && <div className="race-lap">L{message.lap_number}</div>}
-                  <time className="clock-time" dateTime={message.date}>{fmtClock(message.date)}</time>
+                  {message.lap_number != null && (
+                    <div className="race-lap">L{message.lap_number}</div>
+                  )}
+                  <time className="clock-time" dateTime={message.date}>
+                    {fmtClock(message.date)}
+                  </time>
                 </div>
                 <div>
                   <div className="mb-1 flex flex-wrap items-center gap-2">
-                    {message.flag && <span className={cn('flag-label', flagTone(message.flag))}>{message.flag}</span>}
-                    <span className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-muted)]">{message.category}</span>
+                    {message.flag && (
+                      <span className={cn('flag-label', flagTone(message.flag))}>
+                        {message.flag}
+                      </span>
+                    )}
+                    <span className="text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-muted)]">
+                      {message.category}
+                    </span>
                   </div>
                   <p className="text-sm text-[color:var(--text-soft)]">{message.message}</p>
                 </div>
@@ -109,7 +147,9 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
             ))}
           </div>
         </>
-      ) : <NoData msg="Δεν υπάρχουν μηνύματα Race Control για αυτή τη συνεδρία." />}
+      ) : (
+        <NoData msg="Δεν υπάρχουν μηνύματα Race Control για αυτή τη συνεδρία." />
+      )}
     </Panel>
   );
 });

@@ -47,9 +47,15 @@ const NORMALIZED_TELEMETRY_POINTS = 120;
 export function buildNormalizedComparisonData(
   driverNums: number[],
   telemetryByDriver: Record<number, OpenF1CarData[] | null>,
-  assignSample: (point: ComparisonPoint, driverNumber: number, sample: OpenF1CarData | undefined) => void,
+  assignSample: (
+    point: ComparisonPoint,
+    driverNumber: number,
+    sample: OpenF1CarData | undefined,
+  ) => void,
 ) {
-  const activeDrivers = driverNums.filter((driverNumber) => (telemetryByDriver[driverNumber] || []).length > 0);
+  const activeDrivers = driverNums.filter(
+    (driverNumber) => (telemetryByDriver[driverNumber] || []).length > 0,
+  );
   // Keep a surviving driver's trace when a multi-driver request is partial.
   if (driverNums.length < 2 || !activeDrivers.length) return [];
 
@@ -77,7 +83,14 @@ export function buildNormalizedComparisonData(
  */
 export function summarizeTelemetry(telemetry: OpenF1CarData[]) {
   if (telemetry.length === 0) {
-    return { topSpeed: null, avgThrottle: null, avgBrake: null, peakRpm: null, peakGear: null, drsOpenPct: null };
+    return {
+      topSpeed: null,
+      avgThrottle: null,
+      avgBrake: null,
+      peakRpm: null,
+      peakGear: null,
+      drsOpenPct: null,
+    };
   }
   let topSpeed = -Infinity;
   let peakRpm = -Infinity;
@@ -122,15 +135,17 @@ export function useDashboardViewModel({
     if (activeTab !== 'telemetry' && activeTab !== 'energy') return [];
     if (!primaryTelemetry?.length) return [];
     const step = Math.max(1, Math.floor(primaryTelemetry.length / 250));
-    return primaryTelemetry.filter((_, index) => index % step === 0).map((point, index) => ({
-      idx: index,
-      speed: point.speed,
-      throttle: point.throttle,
-      brake: -point.brake,
-      gear: point.n_gear,
-      drs: point.drs >= 10 ? 1 : 0,
-      rpm: point.rpm,
-    }));
+    return primaryTelemetry
+      .filter((_, index) => index % step === 0)
+      .map((point, index) => ({
+        idx: index,
+        speed: point.speed,
+        throttle: point.throttle,
+        brake: -point.brake,
+        gear: point.n_gear,
+        drs: point.drs >= 10 ? 1 : 0,
+        rpm: point.rpm,
+      }));
   }, [activeTab, primaryTelemetry]);
 
   const lapTimeData = useMemo(() => {
@@ -184,34 +199,54 @@ export function useDashboardViewModel({
 
   const filteredRadio = useMemo(() => {
     if (activeTab !== 'radio') return [];
-    return (teamRadio || []).filter((message) => driverNums.length === 0 || driverNums.includes(message.driver_number));
+    return (teamRadio || []).filter(
+      (message) => driverNums.length === 0 || driverNums.includes(message.driver_number),
+    );
   }, [activeTab, driverNums, teamRadio]);
 
-  const raceControlMessages = useMemo(() => activeTab === 'incidents' ? raceControl || [] : [], [activeTab, raceControl]);
-  const latestWeather = useMemo(() => activeTab === 'weather' && weather?.length ? weather[weather.length - 1] : null, [activeTab, weather]);
+  const raceControlMessages = useMemo(
+    () => (activeTab === 'incidents' ? raceControl || [] : []),
+    [activeTab, raceControl],
+  );
+  const latestWeather = useMemo(
+    () => (activeTab === 'weather' && weather?.length ? weather[weather.length - 1] : null),
+    [activeTab, weather],
+  );
   const comparisonSpeedData = useMemo<ComparisonPoint[]>(() => {
     if (activeTab !== 'telemetry') return [];
-    return buildNormalizedComparisonData(driverNums, telemetryByDriver, (point, driverNumber, sample) => {
-      point[`speed_${driverNumber}`] = sample?.speed;
-    });
+    return buildNormalizedComparisonData(
+      driverNums,
+      telemetryByDriver,
+      (point, driverNumber, sample) => {
+        point[`speed_${driverNumber}`] = sample?.speed;
+      },
+    );
   }, [activeTab, driverNums, telemetryByDriver]);
 
   const comparisonControlData = useMemo<ComparisonPoint[]>(() => {
     if (activeTab !== 'telemetry') return [];
-    return buildNormalizedComparisonData(driverNums, telemetryByDriver, (point, driverNumber, sample) => {
-      point[`throttle_${driverNumber}`] = sample?.throttle;
-      point[`brake_${driverNumber}`] = sample?.brake != null ? -sample.brake : undefined;
-    });
+    return buildNormalizedComparisonData(
+      driverNums,
+      telemetryByDriver,
+      (point, driverNumber, sample) => {
+        point[`throttle_${driverNumber}`] = sample?.throttle;
+        point[`brake_${driverNumber}`] = sample?.brake != null ? -sample.brake : undefined;
+      },
+    );
   }, [activeTab, driverNums, telemetryByDriver]);
 
   const comparisonEnergyData = useMemo<ComparisonPoint[]>(() => {
     if (activeTab !== 'energy') return [];
-    return buildNormalizedComparisonData(driverNums, telemetryByDriver, (point, driverNumber, sample) => {
-      point[`speed_${driverNumber}`] = sample?.speed; // only used to find the corners for the shared axis
-      point[`gear_${driverNumber}`] = sample?.n_gear;
-      point[`rpm_${driverNumber}`] = sample?.rpm;
-      point[`drs_${driverNumber}`] = sample ? (sample.drs >= 10 ? 1 : 0) : undefined;
-    });
+    return buildNormalizedComparisonData(
+      driverNums,
+      telemetryByDriver,
+      (point, driverNumber, sample) => {
+        point[`speed_${driverNumber}`] = sample?.speed; // only used to find the corners for the shared axis
+        point[`gear_${driverNumber}`] = sample?.n_gear;
+        point[`rpm_${driverNumber}`] = sample?.rpm;
+        point[`drs_${driverNumber}`] = sample ? (sample.drs >= 10 ? 1 : 0) : undefined;
+      },
+    );
   }, [activeTab, driverNums, telemetryByDriver]);
 
   const lapDeltaData = useMemo(() => {
@@ -241,15 +276,22 @@ export function useDashboardViewModel({
   const cornerSplits = useMemo(() => {
     if (activeTab !== 'telemetry' && activeTab !== 'broadcast') return null;
     const traces = driverNums.flatMap((driverNumber) => {
-      const lapTime = allLaps[driverNumber]?.find((entry) => entry.lap_number === lapNum)?.lap_duration;
+      const lapTime = allLaps[driverNumber]?.find(
+        (entry) => entry.lap_number === lapNum,
+      )?.lap_duration;
       const samples = telemetryByDriver[driverNumber];
       return lapTime && samples?.length ? [{ driverNumber, trace: { samples, lapTime } }] : [];
     });
     if (traces.length < 2) return null;
-    const reference = traces.reduce((best, item) => (item.trace.lapTime < best.trace.lapTime ? item : best));
+    const reference = traces.reduce((best, item) =>
+      item.trace.lapTime < best.trace.lapTime ? item : best,
+    );
     const byDriver: Record<number, CornerSplits> = {};
     traces.forEach((item) => {
-      const splits = item.driverNumber === reference.driverNumber ? null : computeCornerSplits(reference.trace, item.trace);
+      const splits =
+        item.driverNumber === reference.driverNumber
+          ? null
+          : computeCornerSplits(reference.trace, item.trace);
       if (splits) byDriver[item.driverNumber] = splits;
     });
     return { reference: reference.driverNumber, byDriver };
@@ -261,7 +303,8 @@ export function useDashboardViewModel({
       const telemetry = telemetryByDriver[driverNumber] || [];
       const driver = driverMap[driverNumber];
       // Speed-trap readings are displayed separately; they are not lap maxima.
-      const { topSpeed, avgThrottle, avgBrake, peakRpm, peakGear, drsOpenPct } = summarizeTelemetry(telemetry);
+      const { topSpeed, avgThrottle, avgBrake, peakRpm, peakGear, drsOpenPct } =
+        summarizeTelemetry(telemetry);
       return {
         driverNumber,
         name: driver?.name_acronym || `#${driverNumber}`,
@@ -277,7 +320,9 @@ export function useDashboardViewModel({
       };
     });
 
-    const validLapTimes = rows.map((row) => row.lapTime).filter((time): time is number => time != null && time > 0);
+    const validLapTimes = rows
+      .map((row) => row.lapTime)
+      .filter((time): time is number => time != null && time > 0);
     const leader = validLapTimes.length > 0 ? Math.min(...validLapTimes) : null;
     return rows
       .map((row) => ({
@@ -298,7 +343,11 @@ export function useDashboardViewModel({
     return weather
       .filter((_, index) => index % step === 0)
       .map((entry) => ({
-        time: new Date(entry.date).toLocaleTimeString(copy.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+        time: new Date(entry.date).toLocaleTimeString(copy.locale, {
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }),
         air: entry.air_temperature,
         track: entry.track_temperature,
         humidity: entry.humidity,
@@ -306,10 +355,47 @@ export function useDashboardViewModel({
       }));
   }, [activeTab, weather]);
 
-  const driverColor = useCallback((driverNumber: number) => `#${driverMap[driverNumber]?.team_colour || '888'}`, [driverMap]);
+  const driverColor = useCallback(
+    (driverNumber: number) => `#${driverMap[driverNumber]?.team_colour || '888'}`,
+    [driverMap],
+  );
 
   return useMemo(
-    () => ({ speedData, comparisonSpeedData, comparisonControlData, comparisonEnergyData, lapTimeData, lapDeltaData, lapSummaries, cornerSplits, sectorRows, stintsByDriver, filteredPits, filteredRadio, raceControlMessages, latestWeather, weatherTrend, driverColor }),
-    [speedData, comparisonSpeedData, comparisonControlData, comparisonEnergyData, lapTimeData, lapDeltaData, lapSummaries, cornerSplits, sectorRows, stintsByDriver, filteredPits, filteredRadio, raceControlMessages, latestWeather, weatherTrend, driverColor],
+    () => ({
+      speedData,
+      comparisonSpeedData,
+      comparisonControlData,
+      comparisonEnergyData,
+      lapTimeData,
+      lapDeltaData,
+      lapSummaries,
+      cornerSplits,
+      sectorRows,
+      stintsByDriver,
+      filteredPits,
+      filteredRadio,
+      raceControlMessages,
+      latestWeather,
+      weatherTrend,
+      driverColor,
+    }),
+    [
+      speedData,
+      comparisonSpeedData,
+      comparisonControlData,
+      comparisonEnergyData,
+      lapTimeData,
+      lapDeltaData,
+      lapSummaries,
+      cornerSplits,
+      sectorRows,
+      stintsByDriver,
+      filteredPits,
+      filteredRadio,
+      raceControlMessages,
+      latestWeather,
+      weatherTrend,
+      driverColor,
+    ],
   );
 }

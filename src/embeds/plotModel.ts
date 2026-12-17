@@ -14,13 +14,19 @@ export function figurePlotData(
   const channels = kind === 'speed' ? ['speed'] : ['throttle', 'brake'];
   const keys =
     axis === 'progress'
-      ? ['progress', ...channels.flatMap((channel) => drivers.map((driver) => `${channel}_${plotId(driver)}`))]
+      ? [
+          'progress',
+          ...channels.flatMap((channel) => drivers.map((driver) => `${channel}_${plotId(driver)}`)),
+        ]
       : ['idx', ...channels];
 
   const source = axis === 'progress' ? comparison : samples;
   const points = source.map((point) =>
     Object.fromEntries(
-      keys.map((key) => [key, (point as unknown as Record<string, number | undefined>)[key] ?? null]),
+      keys.map((key) => [
+        key,
+        (point as unknown as Record<string, number | undefined>)[key] ?? null,
+      ]),
     ),
   );
 

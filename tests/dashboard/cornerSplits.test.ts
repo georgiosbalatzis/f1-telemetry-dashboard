@@ -11,13 +11,18 @@ function trace(pace: number, lapTime: number, slow = 100, fast = 300): LapTrace 
 }
 
 it('adds the three parts up to the lap-time gap', () => {
-  const splits = computeCornerSplits(trace(1, 90), trace(0.98, 90.4)) as NonNullable<ReturnType<typeof computeCornerSplits>>;
+  const splits = computeCornerSplits(trace(1, 90), trace(0.98, 90.4)) as NonNullable<
+    ReturnType<typeof computeCornerSplits>
+  >;
   expect(splits.slow + splits.medium + splits.fast).toBeCloseTo(0.4, 2);
 });
 
 it('puts the loss where the target was slower', () => {
   // Target matches the reference on the fast stretch but is 10 km/h down on the slow one.
-  const splits = computeCornerSplits(trace(1, 100), { ...trace(1, 100, 90, 300), lapTime: 105 }) as NonNullable<ReturnType<typeof computeCornerSplits>>;
+  const splits = computeCornerSplits(trace(1, 100), {
+    ...trace(1, 100, 90, 300),
+    lapTime: 105,
+  }) as NonNullable<ReturnType<typeof computeCornerSplits>>;
   expect(splits.slow).toBeGreaterThan(3);
   expect(Math.abs(splits.fast)).toBeLessThan(splits.slow);
 });

@@ -12,7 +12,9 @@ beforeAll(async () => {
 });
 
 it('loads the pre-paint script blocking in <head>, with no executable inline script', () => {
-  expect(page.slice(0, page.indexOf('</head>'))).toMatch(/<script src="\/theme-init\.js"><\/script>/);
+  expect(page.slice(0, page.indexOf('</head>'))).toMatch(
+    /<script src="\/theme-init\.js"><\/script>/,
+  );
   expect(page.match(/<script>([\s\S]*?)<\/script>/g)).toBeNull();
 });
 
@@ -22,13 +24,19 @@ const html = document.documentElement;
 let store: Map<string, string>;
 const localStorage = {
   getItem: (key: string) => store.get(key) ?? null,
-  setItem: (key: string, value: string) => { store.set(key, value); },
-  removeItem: (key: string) => { store.delete(key); },
+  setItem: (key: string, value: string) => {
+    store.set(key, value);
+  },
+  removeItem: (key: string) => {
+    store.delete(key);
+  },
 };
 
 function boot({ osDark = false, search = '' } = {}) {
   vi.stubGlobal('localStorage', localStorage);
-  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(prefers-color-scheme: dark)' && osDark }));
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(prefers-color-scheme: dark)' && osDark,
+  }));
   window.history.replaceState({}, '', `/${search}`);
   new Function(script)();
   return html.getAttribute('data-theme');
@@ -39,7 +47,10 @@ beforeEach(() => {
   html.removeAttribute('data-theme');
   document.head.innerHTML = '<meta name="theme-color" content="#f2eee4" />';
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 it('applies a stored explicit choice over the OS preference', () => {
   localStorage.setItem(KEY, 'dark');
@@ -55,18 +66,24 @@ it('follows the OS when nothing is stored, without storing anything', () => {
   expect(store.size).toBe(0);
 });
 
-it.each(['purple', 'auto', ''])('treats stored %j as "follow the OS" and leaves it untouched', (value) => {
-  localStorage.setItem(KEY, value);
-  expect(boot({ osDark: true })).toBe('dark');
-  expect(localStorage.getItem(KEY)).toBe(value);
-});
+it.each(['purple', 'auto', ''])(
+  'treats stored %j as "follow the OS" and leaves it untouched',
+  (value) => {
+    localStorage.setItem(KEY, value);
+    expect(boot({ osDark: true })).toBe('dark');
+    expect(localStorage.getItem(KEY)).toBe(value);
+  },
+);
 
-it.each(['dark', 'light'] as const)('migrates a legacy %s choice once, then drops the old key', (value) => {
-  localStorage.setItem(LEGACY, value);
-  expect(boot({ osDark: value === 'light' })).toBe(value);
-  expect(localStorage.getItem(KEY)).toBe(value);
-  expect(localStorage.getItem(LEGACY)).toBeNull();
-});
+it.each(['dark', 'light'] as const)(
+  'migrates a legacy %s choice once, then drops the old key',
+  (value) => {
+    localStorage.setItem(LEGACY, value);
+    expect(boot({ osDark: value === 'light' })).toBe(value);
+    expect(localStorage.getItem(KEY)).toBe(value);
+    expect(localStorage.getItem(LEGACY)).toBeNull();
+  },
+);
 
 it('keeps the canonical value when the legacy key disagrees', () => {
   localStorage.setItem(KEY, 'light');
@@ -90,6 +107,8 @@ it('lets ?theme= override for one view without touching storage', () => {
 });
 
 it('still paints when storage access throws', () => {
-  vi.spyOn(localStorage, 'getItem').mockImplementation(() => { throw new DOMException('blocked', 'SecurityError'); });
+  vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
+    throw new DOMException('blocked', 'SecurityError');
+  });
   expect(boot({ osDark: true })).toBe('dark');
 });

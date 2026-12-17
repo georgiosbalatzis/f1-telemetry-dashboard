@@ -1,15 +1,36 @@
 import { lapIdentity } from '../lib/lapComparison';
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import type {
-  OpenF1Meeting, OpenF1Session, OpenF1Driver, OpenF1Lap,
-  OpenF1CarData, OpenF1Stint, OpenF1Pit, OpenF1Weather,
-  OpenF1RaceControl, OpenF1TeamRadio, OpenF1SessionResult,
-  OpenF1Location, OpenF1Position, OpenF1Interval,
+  OpenF1Meeting,
+  OpenF1Session,
+  OpenF1Driver,
+  OpenF1Lap,
+  OpenF1CarData,
+  OpenF1Stint,
+  OpenF1Pit,
+  OpenF1Weather,
+  OpenF1RaceControl,
+  OpenF1TeamRadio,
+  OpenF1SessionResult,
+  OpenF1Location,
+  OpenF1Position,
+  OpenF1Interval,
 } from '../api/openf1';
 import {
-  getMeetings, getSessionsByCircuit, getDrivers, getLaps, getCarDataForLap,
-  getStints, getPits, getWeather, getRaceControl, getTeamRadio, getSessionResult,
-  getPositions, getIntervals, getLocationForLap,
+  getMeetings,
+  getSessionsByCircuit,
+  getDrivers,
+  getLaps,
+  getCarDataForLap,
+  getStints,
+  getPits,
+  getWeather,
+  getRaceControl,
+  getTeamRadio,
+  getSessionResult,
+  getPositions,
+  getIntervals,
+  getLocationForLap,
 } from '../api/openf1';
 
 // Cache
@@ -49,7 +70,9 @@ function setCacheEntry<T>(key: string, data: T) {
   cache.set(key, { data, ts: Date.now(), lastAccessed: Date.now() });
   if (cache.size <= MAX_CACHE_ENTRIES) return;
 
-  const oldest = [...cache.entries()].sort((left, right) => left[1].lastAccessed - right[1].lastAccessed);
+  const oldest = [...cache.entries()].sort(
+    (left, right) => left[1].lastAccessed - right[1].lastAccessed,
+  );
   while (cache.size > MAX_CACHE_ENTRIES && oldest.length > 0) {
     const [staleKey] = oldest.shift()!;
     cache.delete(staleKey);
@@ -104,8 +127,15 @@ type FetchDataState<T> = Omit<FetchState<T>, 'refetch'>;
  * The effect runs whenever `key` changes. The fetcher ref is updated every render
  * so the closure always captures the latest params.
  */
-function useFetch<T>(key: string | null, fetcher: (signal: AbortSignal) => Promise<T>): FetchState<T> {
-  const [state, setState] = useState<FetchDataState<T>>({ data: null, loading: false, error: null });
+function useFetch<T>(
+  key: string | null,
+  fetcher: (signal: AbortSignal) => Promise<T>,
+): FetchState<T> {
+  const [state, setState] = useState<FetchDataState<T>>({
+    data: null,
+    loading: false,
+    error: null,
+  });
   const [refetchToken, setRefetchToken] = useState(0);
   const fetcherRef = useRef(fetcher);
   const seqRef = useRef(0);
@@ -128,7 +158,11 @@ function useFetch<T>(key: string | null, fetcher: (signal: AbortSignal) => Promi
   useEffect(() => {
     if (!key) {
       // Disabled hooks run this on every mount/key change: keep the same state object when it is already idle.
-      setState((prev) => (prev.data === null && !prev.loading && prev.error === null ? prev : { data: null, loading: false, error: null }));
+      setState((prev) =>
+        prev.data === null && !prev.loading && prev.error === null
+          ? prev
+          : { data: null, loading: false, error: null },
+      );
       return;
     }
 
@@ -192,32 +226,26 @@ function useFetch<T>(key: string | null, fetcher: (signal: AbortSignal) => Promi
 // Typed hooks
 
 export function useMeetings(year: number) {
-  return useFetch<OpenF1Meeting[]>(
-    `meetings:${year}`,
-    (signal) => getMeetings(year, { signal }),
-  );
+  return useFetch<OpenF1Meeting[]>(`meetings:${year}`, (signal) => getMeetings(year, { signal }));
 }
 
 export function useSessions(year: number, circuit: string | null) {
-  return useFetch<OpenF1Session[]>(
-    circuit ? `sessions:${year}:${circuit}` : null,
-    (signal) => getSessionsByCircuit(year, circuit!, { signal }),
+  return useFetch<OpenF1Session[]>(circuit ? `sessions:${year}:${circuit}` : null, (signal) =>
+    getSessionsByCircuit(year, circuit!, { signal }),
   );
 }
 
 export function useDrivers(sessionKey: number | null) {
-  return useFetch<OpenF1Driver[]>(
-    sessionKey ? `drivers:${sessionKey}` : null,
-    (signal) => getDrivers(sessionKey!, { signal }),
+  return useFetch<OpenF1Driver[]>(sessionKey ? `drivers:${sessionKey}` : null, (signal) =>
+    getDrivers(sessionKey!, { signal }),
   );
 }
 
 /** Only fetches if both sessionKey and driverNumber are valid positive numbers */
 export function useLaps(sessionKey: number | null, driverNumber: number | null | undefined) {
   const ok = sessionKey != null && driverNumber != null && driverNumber > 0;
-  return useFetch<OpenF1Lap[]>(
-    ok ? `laps:${sessionKey}:${driverNumber}` : null,
-    (signal) => getLaps(sessionKey!, driverNumber!, { signal }),
+  return useFetch<OpenF1Lap[]>(ok ? `laps:${sessionKey}:${driverNumber}` : null, (signal) =>
+    getLaps(sessionKey!, driverNumber!, { signal }),
   );
 }
 
@@ -230,64 +258,62 @@ export function useLapTelemetry(
 ) {
   const ok = sessionKey != null && driverNumber != null && driverNumber > 0 && !!lapDateStart;
   return useFetch<OpenF1CarData[]>(
-    ok ? `telem:${sessionKey}:${driverNumber}:${lapDateStart}:${nextLapDateStart ?? "fallback"}` : null,
-    (signal) => getCarDataForLap(sessionKey!, driverNumber!, lapDateStart!, nextLapDateStart || undefined, { signal, timeoutMs: 20_000 }),
+    ok
+      ? `telem:${sessionKey}:${driverNumber}:${lapDateStart}:${nextLapDateStart ?? 'fallback'}`
+      : null,
+    (signal) =>
+      getCarDataForLap(sessionKey!, driverNumber!, lapDateStart!, nextLapDateStart || undefined, {
+        signal,
+        timeoutMs: 20_000,
+      }),
   );
 }
 
 export function useStints(sessionKey: number | null) {
-  return useFetch<OpenF1Stint[]>(
-    sessionKey ? `stints:${sessionKey}` : null,
-    (signal) => getStints(sessionKey!, { signal }),
+  return useFetch<OpenF1Stint[]>(sessionKey ? `stints:${sessionKey}` : null, (signal) =>
+    getStints(sessionKey!, { signal }),
   );
 }
 
 export function usePits(sessionKey: number | null) {
-  return useFetch<OpenF1Pit[]>(
-    sessionKey ? `pits:${sessionKey}` : null,
-    (signal) => getPits(sessionKey!, { signal }),
+  return useFetch<OpenF1Pit[]>(sessionKey ? `pits:${sessionKey}` : null, (signal) =>
+    getPits(sessionKey!, { signal }),
   );
 }
 
 export function useWeather(sessionKey: number | null) {
-  return useFetch<OpenF1Weather[]>(
-    sessionKey ? `weather:${sessionKey}` : null,
-    (signal) => getWeather(sessionKey!, { signal }),
+  return useFetch<OpenF1Weather[]>(sessionKey ? `weather:${sessionKey}` : null, (signal) =>
+    getWeather(sessionKey!, { signal }),
   );
 }
 
 export function useRaceControl(sessionKey: number | null) {
-  return useFetch<OpenF1RaceControl[]>(
-    sessionKey ? `rc:${sessionKey}` : null,
-    (signal) => getRaceControl(sessionKey!, { signal }),
+  return useFetch<OpenF1RaceControl[]>(sessionKey ? `rc:${sessionKey}` : null, (signal) =>
+    getRaceControl(sessionKey!, { signal }),
   );
 }
 
 export function useTeamRadio(sessionKey: number | null) {
-  return useFetch<OpenF1TeamRadio[]>(
-    sessionKey ? `radio:${sessionKey}` : null,
-    (signal) => getTeamRadio(sessionKey!, { signal }),
+  return useFetch<OpenF1TeamRadio[]>(sessionKey ? `radio:${sessionKey}` : null, (signal) =>
+    getTeamRadio(sessionKey!, { signal }),
   );
 }
 
 export function useSessionResult(sessionKey: number | null) {
-  return useFetch<OpenF1SessionResult[]>(
-    sessionKey ? `result:${sessionKey}` : null,
-    (signal) => getSessionResult(sessionKey!, { signal }),
+  return useFetch<OpenF1SessionResult[]>(sessionKey ? `result:${sessionKey}` : null, (signal) =>
+    getSessionResult(sessionKey!, { signal }),
   );
 }
 
 export function usePositions(sessionKey: number | null) {
-  return useFetch<OpenF1Position[]>(
-    sessionKey ? `positions:${sessionKey}` : null,
-    (signal) => getPositions(sessionKey!, { signal, timeoutMs: 30_000 }),
+  return useFetch<OpenF1Position[]>(sessionKey ? `positions:${sessionKey}` : null, (signal) =>
+    getPositions(sessionKey!, { signal, timeoutMs: 30_000 }),
   );
 }
 
 export function useIntervals(sessionKey: number | null) {
-  return useFetch<OpenF1Interval[]>(
-    sessionKey ? `intervals:${sessionKey}` : null,
-    (signal) => getIntervals(sessionKey!, { signal, timeoutMs: 30_000 }),
+  return useFetch<OpenF1Interval[]>(sessionKey ? `intervals:${sessionKey}` : null, (signal) =>
+    getIntervals(sessionKey!, { signal, timeoutMs: 30_000 }),
   );
 }
 
@@ -299,8 +325,14 @@ export function useLapLocation(
 ) {
   const ok = sessionKey != null && driverNumber != null && driverNumber > 0 && !!lapDateStart;
   return useFetch<OpenF1Location[]>(
-    ok ? `location:${sessionKey}:${driverNumber}:${lapDateStart}:${nextLapDateStart ?? "fallback"}` : null,
-    (signal) => getLocationForLap(sessionKey!, driverNumber!, lapDateStart!, nextLapDateStart || undefined, { signal, timeoutMs: 20_000 }),
+    ok
+      ? `location:${sessionKey}:${driverNumber}:${lapDateStart}:${nextLapDateStart ?? 'fallback'}`
+      : null,
+    (signal) =>
+      getLocationForLap(sessionKey!, driverNumber!, lapDateStart!, nextLapDateStart || undefined, {
+        signal,
+        timeoutMs: 20_000,
+      }),
   );
 }
 
@@ -311,8 +343,20 @@ export function useComparisonLap(lap: OpenF1Lap | null) {
     identity ? `comparison:${identity.id}` : null,
     async (signal) => {
       const [car, location] = await Promise.all([
-        getCarDataForLap(identity!.sessionKey, identity!.driverNumber, identity!.start, identity!.end, { signal, timeoutMs: 30000 }),
-        getLocationForLap(identity!.sessionKey, identity!.driverNumber, identity!.start, identity!.end, { signal, timeoutMs: 30000 }),
+        getCarDataForLap(
+          identity!.sessionKey,
+          identity!.driverNumber,
+          identity!.start,
+          identity!.end,
+          { signal, timeoutMs: 30000 },
+        ),
+        getLocationForLap(
+          identity!.sessionKey,
+          identity!.driverNumber,
+          identity!.start,
+          identity!.end,
+          { signal, timeoutMs: 30000 },
+        ),
       ]);
       return { id: identity!.id, car, location };
     },

@@ -1,12 +1,15 @@
-import { defineConfig } from 'vitest/config'
-import { loadEnv } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
-const env = loadEnv('production', '.', '')
+const env = loadEnv('production', '.', '');
 // Standalone builds default to /f1-telemetry-dashboard/; build:f1stories sets APP_BASE=/telemetry/.
-const base = env.APP_BASE || '/f1-telemetry-dashboard/'
-const canonical = (env.VITE_F1STORIES_BUILD === 'true' ? 'https://f1-stories.gr' : 'https://georgiosbalatzis.github.io') + base
+const base = env.APP_BASE || '/f1-telemetry-dashboard/';
+const canonical =
+  (env.VITE_F1STORIES_BUILD === 'true'
+    ? 'https://f1-stories.gr'
+    : 'https://georgiosbalatzis.github.io') + base;
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -19,7 +22,13 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
-    { name: 'canonical-url', transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%CANONICAL_URL%', canonical) } },
+    {
+      name: 'canonical-url',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html) => html.replaceAll('%CANONICAL_URL%', canonical),
+      },
+    },
   ],
   base,
   build: {
@@ -28,24 +37,24 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined
+          if (!id.includes('node_modules')) return undefined;
 
           if (
-            id.includes('/node_modules/react/')
-            || id.includes('/node_modules/react-dom/')
-            || id.includes('/node_modules/scheduler/')
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/')
           ) {
-            return 'react-vendor'
+            return 'react-vendor';
           }
 
           if (id.includes('/node_modules/lucide-react/')) {
-            return 'icons'
+            return 'icons';
           }
 
           // Everything else in node_modules is Recharts and its dependencies (lodash, d3-*, ...): one lazy 'charts' chunk.
-          return 'charts'
+          return 'charts';
         },
       },
     },
   },
-})
+});

@@ -36,7 +36,9 @@ function waitForChart(host: HTMLElement, signal?: AbortSignal) {
 
     const timeout = window.setTimeout(() => {
       observer.disconnect();
-      reject(new Error('The chart did not finish rendering. Wait for telemetry to load and retry.'));
+      reject(
+        new Error('The chart did not finish rendering. Wait for telemetry to load and retry.'),
+      );
     }, 2000);
 
     observer.observe(host, { childList: true, subtree: true });
@@ -186,7 +188,9 @@ async function renderVariant(
 
     const finalHeight =
       Number(
-        new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement.getAttribute('height'),
+        new DOMParser()
+          .parseFromString(markup, 'image/svg+xml')
+          .documentElement.getAttribute('height'),
       ) || chartHeight;
     return { svg: markup, width: chartWidth, height: finalHeight };
   } finally {

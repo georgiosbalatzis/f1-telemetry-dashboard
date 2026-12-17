@@ -40,9 +40,7 @@ const fakeMeeting = {
 
 describe('getMeetings – happy path', () => {
   it('returns parsed meeting data from the API', async () => {
-    server.use(
-      http.get(`${BASE}/meetings`, () => HttpResponse.json([fakeMeeting])),
-    );
+    server.use(http.get(`${BASE}/meetings`, () => HttpResponse.json([fakeMeeting])));
 
     const signal = new AbortController().signal;
     const data = await getMeetings(2024, { signal });
@@ -55,7 +53,10 @@ describe('getMeetings – happy path', () => {
 describe('getMeetings – error path', () => {
   it('throws on a 500 server error', async () => {
     server.use(
-      http.get(`${BASE}/meetings`, () => new HttpResponse(null, { status: 500, statusText: 'Internal Server Error' })),
+      http.get(
+        `${BASE}/meetings`,
+        () => new HttpResponse(null, { status: 500, statusText: 'Internal Server Error' }),
+      ),
     );
 
     const signal = new AbortController().signal;
@@ -84,11 +85,18 @@ describe('request pacing', () => {
   it('starts back-to-back requests at least 300 ms apart', async () => {
     const starts: number[] = [];
     server.use(
-      http.get(`${BASE}/meetings`, () => { starts.push(Date.now()); return HttpResponse.json([fakeMeeting]); }),
+      http.get(`${BASE}/meetings`, () => {
+        starts.push(Date.now());
+        return HttpResponse.json([fakeMeeting]);
+      }),
     );
 
     const signal = new AbortController().signal;
-    await Promise.all([getMeetings(2024, { signal }), getMeetings(2023, { signal }), getMeetings(2022, { signal })]);
+    await Promise.all([
+      getMeetings(2024, { signal }),
+      getMeetings(2023, { signal }),
+      getMeetings(2022, { signal }),
+    ]);
 
     starts.sort((a, b) => a - b);
     expect(starts).toHaveLength(3);
@@ -99,7 +107,10 @@ describe('request pacing', () => {
   it('does not send a request that is aborted while queued', async () => {
     let calls = 0;
     server.use(
-      http.get(`${BASE}/meetings`, () => { calls += 1; return HttpResponse.json([fakeMeeting]); }),
+      http.get(`${BASE}/meetings`, () => {
+        calls += 1;
+        return HttpResponse.json([fakeMeeting]);
+      }),
     );
 
     const first = getMeetings(2024, { signal: new AbortController().signal });

@@ -1,7 +1,7 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-const dashboardBase = process.env.APP_BASE || '/f1-telemetry-dashboard/'
+const dashboardBase = process.env.APP_BASE || '/f1-telemetry-dashboard/';
 
 export default defineConfig({
   plugins: [react()],
@@ -19,11 +19,16 @@ export default defineConfig({
         chunkFileNames: 'assets/chunk-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
         manualChunks(id) {
-          if (!id.includes('/node_modules')) return undefined
-          if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/') || id.includes('/node_modules/scheduler/')) return 'react-vendor'
-          return 'charts'
+          if (!id.includes('/node_modules')) return undefined;
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/')
+          )
+            return 'react-vendor';
+          return 'charts';
         },
       },
     },
   },
-})
+});

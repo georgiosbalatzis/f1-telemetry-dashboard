@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { buildNormalizedComparisonData, summarizeTelemetry } from '../../src/hooks/useDashboardViewModel';
+import {
+  buildNormalizedComparisonData,
+  summarizeTelemetry,
+} from '../../src/hooks/useDashboardViewModel';
 import type { OpenF1CarData } from '../../src/api/openf1';
 
 function makeSamples(count: number, driverNumber: number): OpenF1CarData[] {
@@ -47,7 +50,7 @@ describe('buildNormalizedComparisonData', () => {
   it('returns 120 evenly-spaced points for 2 active drivers', () => {
     const telemetry = {
       44: makeSamples(200, 44),
-      1:  makeSamples(180, 1),
+      1: makeSamples(180, 1),
     };
     const result = buildNormalizedComparisonData([44, 1], telemetry, () => {});
     expect(result).toHaveLength(120);
@@ -56,7 +59,7 @@ describe('buildNormalizedComparisonData', () => {
   it('first point has progress 0 and last has progress 100', () => {
     const telemetry = {
       44: makeSamples(200, 44),
-      1:  makeSamples(200, 1),
+      1: makeSamples(200, 1),
     };
     const result = buildNormalizedComparisonData([44, 1], telemetry, () => {});
     expect(result[0]?.progress).toBe(0);
@@ -66,7 +69,7 @@ describe('buildNormalizedComparisonData', () => {
   it('calls assignSample for each driver at each point', () => {
     const telemetry = {
       44: makeSamples(120, 44),
-      1:  makeSamples(120, 1),
+      1: makeSamples(120, 1),
     };
     const calls: Array<{ driverNumber: number }> = [];
     buildNormalizedComparisonData([44, 1], telemetry, (_, driverNumber) => {
@@ -78,11 +81,33 @@ describe('buildNormalizedComparisonData', () => {
 });
 
 describe('summarizeTelemetry', () => {
-  const sample = (speed: number, throttle: number, brake: number, rpm: number, n_gear: number, drs: number) =>
-    ({ date: '2025-01-01T00:00:00Z', driver_number: 1, speed, throttle, brake, n_gear, rpm, drs, session_key: 1, meeting_key: 1 });
+  const sample = (
+    speed: number,
+    throttle: number,
+    brake: number,
+    rpm: number,
+    n_gear: number,
+    drs: number,
+  ) => ({
+    date: '2025-01-01T00:00:00Z',
+    driver_number: 1,
+    speed,
+    throttle,
+    brake,
+    n_gear,
+    rpm,
+    drs,
+    session_key: 1,
+    meeting_key: 1,
+  });
 
   it('matches the separate-pass formulas it replaced', () => {
-    const laps = [sample(300, 100, 0, 11000, 8, 12), sample(120, 10, 100, 9000, 3, 0), sample(250, 60, 0, 12500, 7, 10), sample(90, 0, 100, 8000, 2, 8)];
+    const laps = [
+      sample(300, 100, 0, 11000, 8, 12),
+      sample(120, 10, 100, 9000, 3, 0),
+      sample(250, 60, 0, 12500, 7, 10),
+      sample(90, 0, 100, 8000, 2, 8),
+    ];
     expect(summarizeTelemetry(laps)).toEqual({
       topSpeed: Math.max(...laps.map((e) => e.speed)),
       avgThrottle: laps.reduce((sum, e) => sum + e.throttle, 0) / laps.length,
@@ -94,6 +119,13 @@ describe('summarizeTelemetry', () => {
   });
 
   it('is all null without samples', () => {
-    expect(summarizeTelemetry([])).toEqual({ topSpeed: null, avgThrottle: null, avgBrake: null, peakRpm: null, peakGear: null, drsOpenPct: null });
+    expect(summarizeTelemetry([])).toEqual({
+      topSpeed: null,
+      avgThrottle: null,
+      avgBrake: null,
+      peakRpm: null,
+      peakGear: null,
+      drsOpenPct: null,
+    });
   });
 });

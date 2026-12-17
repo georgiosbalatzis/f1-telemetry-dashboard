@@ -1,5 +1,10 @@
 import type { AlignedLap, CornerMarker, DistancePoint, TrackReference } from '../lib/lapComparison';
-import { DEFAULT_ALIGNMENT, seriesKey, timingValidation, validateCorners } from '../lib/lapComparison';
+import {
+  DEFAULT_ALIGNMENT,
+  seriesKey,
+  timingValidation,
+  validateCorners,
+} from '../lib/lapComparison';
 import type { FigureBundle, FigureData, PublicationScope } from './contract';
 
 /** All individual/combined views retain the same physical origin and fixed speed scale. */
@@ -72,7 +77,9 @@ export function lapFigureBundle(
   laps: AlignedLap[],
   context: FigureBundle['context'] = { grandPrix: scope.circuit, session: 'Lap comparison' },
 ): FigureBundle {
-  const plottedLaps = data.drivers.map((driver) => laps.find((lap) => lap.lap.id === driver.lap!.id)!);
+  const plottedLaps = data.drivers.map((driver) =>
+    laps.find((lap) => lap.lap.id === driver.lap!.id)!,
+  );
   const lapSummaries = data.drivers
     .map((d) => `${d.acronym}: ${d.lap!.duration.toFixed(3)} s`)
     .join('; ');
@@ -89,7 +96,8 @@ export function lapFigureBundle(
     context,
     editorial: {
       title,
-      caption: 'Reconstructed physical distance; gaps preserved. Brake is application state. OpenF1 timestamps and position are approximate.',
+      caption:
+        'Reconstructed physical distance; gaps preserved. Brake is application state. OpenF1 timestamps and position are approximate.',
       description: `${title}. ${lapSummaries}. ${data.distanceAxis!.origin}`,
     },
     provenance: {
@@ -101,7 +109,8 @@ export function lapFigureBundle(
         })),
         timing: timingValidation(plottedLaps, []),
       },
-      method: 'Timestamp synchronization and projection onto a common closed trajectory calibrated to a sourced circuit length. Linear speed/throttle; held brake state. No extrapolation.',
+      method:
+        'Timestamp synchronization and projection onto a common closed trajectory calibrated to a sourced circuit length. Linear speed/throttle; held brake state. No extrapolation.',
       guideExplanation: data.distanceAxis!.corners.length
         ? 'Sourced corner positions projected onto the same reference trajectory; analysis windows and uncertainty documented in distanceAxis.corners.'
         : '',

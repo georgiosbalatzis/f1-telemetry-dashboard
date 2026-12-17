@@ -174,7 +174,12 @@ export function TelemetryPlot({
         type: 'number' as const,
         domain: data.distanceAxis!.domain,
         allowDataOverflow: true,
-        label: { value: 'Distance (m)', position: 'insideBottom' as const, offset: -4, ...softTickStyle },
+        label: {
+          value: 'Distance (m)',
+          position: 'insideBottom' as const,
+          offset: -4,
+          ...softTickStyle,
+        },
       }
     : progress
       ? {
@@ -190,9 +195,9 @@ export function TelemetryPlot({
   const distanceFocusCorners = distance
     ? data.distanceAxis!.corners.filter(
         (corner) =>
-          (corner.label === 'T1' || corner.label === 'T3')
-          && corner.start >= data.distanceAxis!.domain[0]
-          && corner.end <= data.distanceAxis!.domain[1],
+          (corner.label === 'T1' || corner.label === 'T3') &&
+          corner.start >= data.distanceAxis!.domain[0] &&
+          corner.end <= data.distanceAxis!.domain[1],
       )
     : [];
 
@@ -244,8 +249,8 @@ export function TelemetryPlot({
         />
       ))}
 
-      {progress
-        && data.guides.map((guide) => {
+      {progress &&
+        data.guides.map((guide) => {
           const showLabel =
             distance && (guide.label === 'T1' || guide.label === 'T3' || distanceSpan < 1000);
           return (

@@ -1,7 +1,10 @@
 import type { OpenF1Meeting } from '../api/openf1';
 
 /** The earliest meeting that has not started yet, or null when the loaded season has none. */
-export function pickNextMeeting(meetings: OpenF1Meeting[] | null | undefined, now = Date.now()): { name: string; start: number } | null {
+export function pickNextMeeting(
+  meetings: OpenF1Meeting[] | null | undefined,
+  now = Date.now(),
+): { name: string; start: number } | null {
   const upcoming = (meetings ?? [])
     .map((meeting) => ({ name: meeting.meeting_name, start: Date.parse(meeting.date_start) }))
     .filter((meeting) => Number.isFinite(meeting.start) && meeting.start > now)

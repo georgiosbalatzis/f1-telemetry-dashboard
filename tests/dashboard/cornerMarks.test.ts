@@ -14,6 +14,12 @@ it('finds the slow points in driving order and labels them', () => {
 });
 
 it('ignores shallow dips and returns nothing without a full speed series', () => {
-  expect(cornerMarks(points.map((p) => ({ ...p, speed_1: 300 - (p.speed_1 < 300 ? 10 : 0) })), 1, String)).toEqual([]);
+  expect(
+    cornerMarks(
+      points.map((p) => ({ ...p, speed_1: 300 - (p.speed_1 < 300 ? 10 : 0) })),
+      1,
+      String,
+    ),
+  ).toEqual([]);
   expect(cornerMarks([{ progress: 0 }, { progress: 1 }], 1, String)).toEqual([]);
 });

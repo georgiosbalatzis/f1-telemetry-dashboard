@@ -16,11 +16,17 @@ const CONTEXTUAL_NEXT: Partial<Record<Tab, readonly [Tab, Tab, Tab]>> = {
 };
 
 /** Three contextual next views below the active analysis. */
-export function NextViews({ activeTab, onChange }: { activeTab: Tab; onChange: (tab: Tab) => void }) {
+export function NextViews({
+  activeTab,
+  onChange,
+}: {
+  activeTab: Tab;
+  onChange: (tab: Tab) => void;
+}) {
   const start = TAB_ORDER.indexOf(activeTab);
   const next =
-    CONTEXTUAL_NEXT[activeTab]
-    ?? Array.from({ length: 3 }, (_, offset) => TAB_ORDER[(start + 1 + offset) % TAB_ORDER.length]);
+    CONTEXTUAL_NEXT[activeTab] ??
+    Array.from({ length: 3 }, (_, offset) => TAB_ORDER[(start + 1 + offset) % TAB_ORDER.length]);
 
   const open = (tab: Tab) => {
     onChange(tab);

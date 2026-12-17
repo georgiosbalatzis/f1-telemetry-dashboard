@@ -1,9 +1,4 @@
-import type {
-  OpenF1CarData,
-  OpenF1Lap,
-  OpenF1Location,
-  OpenF1RaceControl,
-} from '../api/openf1';
+import type { OpenF1CarData, OpenF1Lap, OpenF1Location, OpenF1RaceControl } from '../api/openf1';
 
 export type LapIdentity = {
   id: string;
@@ -17,12 +12,7 @@ export type LapIdentity = {
 
 export function lapIdentity(lap: OpenF1Lap): LapIdentity {
   const start = Date.parse(lap.date_start);
-  if (
-    !Number.isFinite(start)
-    || !lap.lap_duration
-    || lap.lap_duration <= 0
-    || lap.is_pit_out_lap
-  ) {
+  if (!Number.isFinite(start) || !lap.lap_duration || lap.lap_duration <= 0 || lap.is_pit_out_lap) {
     throw new Error('A completed flying lap with timestamps is required.');
   }
 
@@ -52,9 +42,9 @@ export type LapEvidence = {
 /** Requires independently verified phase and validity; a fast-looking lap alone is never Q3 evidence. */
 export function selectQ3Laps(laps: OpenF1Lap[], evidence: LapEvidence) {
   if (
-    !evidence.source.trim()
-    || evidence.phase !== 3
-    || !(Date.parse(evidence.start) < Date.parse(evidence.end))
+    !evidence.source.trim() ||
+    evidence.phase !== 3 ||
+    !(Date.parse(evidence.start) < Date.parse(evidence.end))
   ) {
     throw new Error('Verified Q3 interval required.');
   }
@@ -66,12 +56,12 @@ export function selectQ3Laps(laps: OpenF1Lap[], evidence: LapEvidence) {
     .filter((lap) => {
       const lapStartMs = Date.parse(lap.date_start);
       return (
-        evidence.validLapNumbers.includes(lap.lap_number)
-        && !evidence.deletedLapNumbers.includes(lap.lap_number)
-        && !lap.is_pit_out_lap
-        && (lap.lap_duration ?? 0) > 0
-        && lapStartMs >= startMs
-        && lapStartMs < endMs
+        evidence.validLapNumbers.includes(lap.lap_number) &&
+        !evidence.deletedLapNumbers.includes(lap.lap_number) &&
+        !lap.is_pit_out_lap &&
+        (lap.lap_duration ?? 0) > 0 &&
+        lapStartMs >= startMs &&
+        lapStartMs < endMs
       );
     })
     .sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
@@ -92,25 +82,23 @@ export function isFlyingLap(lap: OpenF1Lap, events: OpenF1RaceControl[] = []) {
       const driver = event.driver_number ?? Number(event.message.match(/\bCAR\s+(\d+)\b/)?.[1]);
       const number = event.lap_number ?? Number(event.message.match(/\bLAP\s+(\d+)\b/)?.[1]);
       return (
-        driver === lap.driver_number
-        && number === lap.lap_number
-        && /DELETED|REINSTATED/.test(event.message)
+        driver === lap.driver_number &&
+        number === lap.lap_number &&
+        /DELETED|REINSTATED/.test(event.message)
       );
     })
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
     .slice(-1)[0];
 
-  const hasPitSegment = [
-    lap.segments_sector_1,
-    lap.segments_sector_2,
-    lap.segments_sector_3,
-  ].some((values) => values.includes(2064));
+  const hasPitSegment = [lap.segments_sector_1, lap.segments_sector_2, lap.segments_sector_3].some(
+    (values) => values.includes(2064),
+  );
 
   return (
-    !lap.is_pit_out_lap
-    && (lap.lap_duration ?? 0) > 0
-    && !hasPitSegment
-    && (!validity || /REINSTATED/.test(validity.message))
+    !lap.is_pit_out_lap &&
+    (lap.lap_duration ?? 0) > 0 &&
+    !hasPitSegment &&
+    (!validity || /REINSTATED/.test(validity.message))
   );
 }
 
@@ -140,13 +128,13 @@ function clean<T extends { date: string; session_key: number; driver_number: num
     const t = Date.parse(sample.date);
     if (t <= previous) nonMonotonic++;
     if (
-      !Number.isFinite(t)
-      || t <= previous
-      || t < lapStartMs
-      || t >= lapEndMs
-      || sample.session_key !== lap.sessionKey
-      || sample.driver_number !== lap.driverNumber
-      || !valid(sample)
+      !Number.isFinite(t) ||
+      t <= previous ||
+      t < lapStartMs ||
+      t >= lapEndMs ||
+      sample.session_key !== lap.sessionKey ||
+      sample.driver_number !== lap.driverNumber ||
+      !valid(sample)
     ) {
       continue;
     }
@@ -174,10 +162,18 @@ function clean<T extends { date: string; session_key: number; driver_number: num
 }
 
 export const cleanCar = (raw: OpenF1CarData[], lap: LapIdentity) =>
-  clean(raw, lap, (sample) => Number.isFinite(sample.speed) && sample.speed >= 0 && sample.speed <= 400);
+  clean(
+    raw,
+    lap,
+    (sample) => Number.isFinite(sample.speed) && sample.speed >= 0 && sample.speed <= 400,
+  );
 
 export const cleanLocation = (raw: OpenF1Location[], lap: LapIdentity) =>
-  clean(raw, lap, (sample) => [sample.x, sample.y].every(Number.isFinite) && (sample.x !== 0 || sample.y !== 0));
+  clean(
+    raw,
+    lap,
+    (sample) => [sample.x, sample.y].every(Number.isFinite) && (sample.x !== 0 || sample.y !== 0),
+  );
 
 type Vertex = { x: number; y: number; distance: number };
 
@@ -222,7 +218,10 @@ export function buildTrackReference(
   const cleaned = cleanLocation(raw, lap).samples;
   const rawLength = cleaned
     .slice(1)
-    .reduce((total, point, i) => total + Math.hypot(point.x - cleaned[i].x, point.y - cleaned[i].y), 0);
+    .reduce(
+      (total, point, i) => total + Math.hypot(point.x - cleaned[i].x, point.y - cleaned[i].y),
+      0,
+    );
   const provisionalScale = length / rawLength;
 
   const samples: OpenF1Location[] = [];
@@ -230,7 +229,8 @@ export function buildTrackReference(
     const previous = samples[samples.length - 1];
     if (previous) {
       const dtSec = (Date.parse(point.date) - Date.parse(previous.date)) / 1000;
-      const impliedSpeed = (Math.hypot(point.x - previous.x, point.y - previous.y) * provisionalScale) / dtSec;
+      const impliedSpeed =
+        (Math.hypot(point.x - previous.x, point.y - previous.y) * provisionalScale) / dtSec;
       if (impliedSpeed > options.maxSpeedMetresPerSecond) continue;
     }
     samples.push(point);
@@ -243,8 +243,8 @@ export function buildTrackReference(
   const first = samples[0];
   const last = samples[samples.length - 1];
   if (
-    Date.parse(first.date) - Date.parse(lap.start) > options.maxLocationGapMs
-    || Date.parse(lap.end) - Date.parse(last.date) > options.maxLocationGapMs
+    Date.parse(first.date) - Date.parse(lap.start) > options.maxLocationGapMs ||
+    Date.parse(lap.end) - Date.parse(last.date) > options.maxLocationGapMs
   ) {
     throw new Error('Position coverage does not reach the lap boundaries.');
   }
@@ -299,8 +299,12 @@ export function projectPosition(x: number, y: number, reference: TrackReference)
     const b = reference.vertices[i];
     const dx = b.x - a.x;
     const dy = b.y - a.y;
-    const fraction = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
-    const residual = Math.hypot(x - a.x - dx * fraction, y - a.y - dy * fraction) * reference.metresPerUnit;
+    const fraction = Math.max(
+      0,
+      Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)),
+    );
+    const residual =
+      Math.hypot(x - a.x - dx * fraction, y - a.y - dy * fraction) * reference.metresPerUnit;
     if (residual < error) {
       error = residual;
       distance = a.distance + (b.distance - a.distance) * fraction;
@@ -339,8 +343,7 @@ const signal = (value: number, max: number) =>
   Number.isFinite(value) && value >= 0 && value <= max ? value : null;
 
 /** Brake encodes application state (0 / 100), never hydraulic pressure. Unknown values remain unavailable. */
-export const brakeState = (value: number) =>
-  value === 0 ? 0 : value === 100 ? 1 : null;
+export const brakeState = (value: number) => (value === 0 ? 0 : value === 100 ? 1 : null);
 
 export function alignLap(
   rawCar: OpenF1CarData[],
@@ -366,15 +369,20 @@ export function alignLap(
     if (!previous && distance > reference.length * 0.9) {
       distance -= reference.length;
     }
-    if (previous && distance < reference.length * 0.1 && previous.distance > reference.length * 0.9) {
+    if (
+      previous &&
+      distance < reference.length * 0.1 &&
+      previous.distance > reference.length * 0.9
+    ) {
       distance += reference.length;
     }
 
     const dt = previous ? (t - previous.t) / 1000 : 0;
     const exceedsError = projected.error > options.maxProjectionErrorMetres;
     const invalidStep = Boolean(
-      previous
-      && (distance <= previous.distance || (distance - previous.distance) / dt > options.maxSpeedMetresPerSecond),
+      previous &&
+      (distance <= previous.distance ||
+        (distance - previous.distance) / dt > options.maxSpeedMetresPerSecond),
     );
 
     if (exceedsError || invalidStep) {
@@ -402,12 +410,12 @@ export function alignLap(
     const b = positions[cursor + 1];
 
     if (
-      !a
-      || !b
-      || t < a.t
-      || t > b.t
-      || a.segment !== b.segment
-      || b.t - a.t > options.maxLocationGapMs
+      !a ||
+      !b ||
+      t < a.t ||
+      t > b.t ||
+      a.segment !== b.segment ||
+      b.t - a.t > options.maxLocationGapMs
     ) {
       unsynchronized++;
       unsynchronizedCarDates.push(point.date);
@@ -466,7 +474,9 @@ export function resampleLaps(
     throw new Error('Invalid distance grid.');
   }
 
-  const uniqueLaps = new Set(laps.map(({ lap }) => `${lap.sessionKey}:${lap.driverNumber}:${lap.lapNumber}`));
+  const uniqueLaps = new Set(
+    laps.map(({ lap }) => `${lap.sessionKey}:${lap.driverNumber}:${lap.lapNumber}`),
+  );
   if (uniqueLaps.size !== laps.length) {
     throw new Error('Select two different laps.');
   }
@@ -490,13 +500,13 @@ export function resampleLaps(
       const a = samples[cursors[i]];
       const b = samples[cursors[i] + 1];
       const usable = Boolean(
-        a
-        && b
-        && a.distance <= distance
-        && b.distance >= distance
-        && b.distance > a.distance
-        && a.segment === b.segment
-        && (b.elapsed - a.elapsed) * 1000 <= options.maxTelemetryGapMs,
+        a &&
+        b &&
+        a.distance <= distance &&
+        b.distance >= distance &&
+        b.distance > a.distance &&
+        a.segment === b.segment &&
+        (b.elapsed - a.elapsed) * 1000 <= options.maxTelemetryGapMs,
       );
 
       for (const channel of RESAMPLED_CHANNELS) {
@@ -510,7 +520,9 @@ export function resampleLaps(
         } else if (usable && av != null && bv != null) {
           const isDiscrete = channel === 'brake' || channel === 'gear';
           value = isDiscrete
-            ? (distance === b.distance ? bv : av)
+            ? distance === b.distance
+              ? bv
+              : av
             : av + ((bv - av) * (distance - a.distance)) / (b.distance - a.distance);
         }
 
@@ -533,15 +545,14 @@ export type CornerMarker = {
 
 export function validateCorners(corners: CornerMarker[], length: number) {
   for (const corner of corners) {
-    const valid = (
-      corner.source.trim().length > 0
-      && Number.isFinite(corner.uncertaintyMetres)
-      && corner.uncertaintyMetres >= 0
-      && corner.start >= 0
-      && corner.start <= corner.distance
-      && corner.distance <= corner.end
-      && corner.end <= length
-    );
+    const valid =
+      corner.source.trim().length > 0 &&
+      Number.isFinite(corner.uncertaintyMetres) &&
+      corner.uncertaintyMetres >= 0 &&
+      corner.start >= 0 &&
+      corner.start <= corner.distance &&
+      corner.distance <= corner.end &&
+      corner.end <= length;
     if (!valid) {
       throw new Error('Corner markers require sourced distance boundaries.');
     }
@@ -562,10 +573,10 @@ export function timingValidation(
   ]);
 
   const hasAllEndpoints =
-    endpoints.length === 2
-    && endpoints.every((pair) => pair.every((value) => typeof value === 'number'));
+    endpoints.length === 2 &&
+    endpoints.every((pair) => pair.every((value) => typeof value === 'number'));
   const reconstructedDelta = hasAllEndpoints
-    ? (endpoints[1][1]! - endpoints[1][0]!) - (endpoints[0][1]! - endpoints[0][0]!)
+    ? endpoints[1][1]! - endpoints[1][0]! - (endpoints[0][1]! - endpoints[0][0]!)
     : null;
 
   return {
@@ -573,9 +584,9 @@ export function timingValidation(
     reconstructedDelta,
     toleranceSeconds,
     agrees:
-      reconstructedDelta != null
-      && officialDelta != null
-      && Math.abs(reconstructedDelta - officialDelta) <= toleranceSeconds,
+      reconstructedDelta != null &&
+      officialDelta != null &&
+      Math.abs(reconstructedDelta - officialDelta) <= toleranceSeconds,
     reason:
       reconstructedDelta == null
         ? 'No extrapolation to unsampled start/finish; corner time losses are not validated.'

@@ -27,11 +27,7 @@ const PANELS = [
 ] as const;
 
 const escapeAttribute = (value: string) =>
-  value
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function EmbedDialog({
   snapshot,
@@ -77,14 +73,14 @@ export function EmbedDialog({
     const receive = (event: MessageEvent) => {
       const data = event.data;
       if (
-        event.source !== frame.current?.contentWindow
-        || event.origin !== new URL(src).origin
-        || !data
-        || data.type !== 'f1s-telemetry:resize'
-        || Object.keys(data).sort().join(',') !== 'height,type'
-        || !Number.isInteger(data.height)
-        || data.height < 100
-        || data.height > 12000
+        event.source !== frame.current?.contentWindow ||
+        event.origin !== new URL(src).origin ||
+        !data ||
+        data.type !== 'f1s-telemetry:resize' ||
+        Object.keys(data).sort().join(',') !== 'height,type' ||
+        !Number.isInteger(data.height) ||
+        data.height < 100 ||
+        data.height > 12000
       ) {
         return;
       }
@@ -105,7 +101,10 @@ export function EmbedDialog({
     }
   };
 
-  const panelChoices = [['', copy.iframe.wholeTab], ...(snapshot.tab === 'telemetry' ? PANELS : [])];
+  const panelChoices = [
+    ['', copy.iframe.wholeTab],
+    ...(snapshot.tab === 'telemetry' ? PANELS : []),
+  ];
 
   return createPortal(
     <dialog
@@ -119,11 +118,7 @@ export function EmbedDialog({
     >
       <header className="embed-dialog-head">
         <h2 id="embed-dialog-title">{copy.iframe.title}</h2>
-        <button
-          type="button"
-          aria-label={copy.embed.close}
-          onClick={() => dialog.current?.close()}
-        >
+        <button type="button" aria-label={copy.embed.close} onClick={() => dialog.current?.close()}>
           <X size={20} aria-hidden="true" />
         </button>
       </header>

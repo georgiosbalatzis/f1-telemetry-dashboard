@@ -12,7 +12,12 @@ import {
   resampleLaps,
   timingValidation,
 } from '../../lib/lapComparison';
-import { alignedCsv, lapFigureBundle, lapFigureData, selectLapFigure } from '../../embeds/lapFigures';
+import {
+  alignedCsv,
+  lapFigureBundle,
+  lapFigureData,
+  selectLapFigure,
+} from '../../embeds/lapFigures';
 import { figureLegend } from '../../embeds/plotModel';
 import { ResponsiveTelemetryPlot } from '../../embeds/TelemetryPlot';
 import { serializeFigureBundle, type FigureBundle } from '../../embeds/contract';
@@ -47,7 +52,10 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
   const events = useRaceControl(sessionKey);
 
   const eligible = (laps.data ?? []).filter(
-    (lap) => lap.session_key === sessionKey && lap.driver_number === driver && isFlyingLap(lap, events.data ?? []),
+    (lap) =>
+      lap.session_key === sessionKey &&
+      lap.driver_number === driver &&
+      isFlyingLap(lap, events.data ?? []),
   );
   const lapA = eligible.find((lap) => lapIdentity(lap).id === a) ?? null;
   const lapB = eligible.find((lap) => lapIdentity(lap).id === b) ?? null;
@@ -128,8 +136,12 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
             data = {
               ...data,
               distanceAxis: { ...data.distanceAxis!, domain: [corner.start, corner.end] },
-              points: data.points.filter((p) => p.distance! >= corner.start && p.distance! <= corner.end),
-              guides: data.guides.filter((g) => g.progress >= corner.start && g.progress <= corner.end),
+              points: data.points.filter(
+                (p) => p.distance! >= corner.start && p.distance! <= corner.end,
+              ),
+              guides: data.guides.filter(
+                (g) => g.progress >= corner.start && g.progress <= corner.end,
+              ),
             };
           }
           if (trace !== 'both') {
@@ -148,7 +160,9 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
     try {
       const { exportFigureImages, figurePng } = await import('../../embeds/exportFigure');
       const data = plots[kind];
-      const lapSummary = data.drivers.map((d) => `${d.acronym} (${fmtLap(d.lap!.duration)})`).join(' vs ');
+      const lapSummary = data.drivers
+        .map((d) => `${d.acronym} (${fmtLap(d.lap!.duration)})`)
+        .join(' vs ');
       const focusSuffix = focus === 'full' ? '' : ` · ${focus}`;
       const channelLabel = kind === 'speed' ? 'Speed' : 'Throttle / brake state';
       const title = `${sessionTitle} · ${driverMap[driver]?.full_name ?? driver} · ${lapSummary}${focusSuffix} · ${channelLabel}`;
@@ -282,9 +296,9 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
               </label>
             </div>
             <p className="editorial-disclosure-note">
-              Οι θέσεις προβάλλονται στην κλειστή τροχιά του Γύρου A, βαθμονομημένη σε αυτό το μήκος. Η αρχή και η
-              απόσταση είναι προσεγγιστικές. Οι δείκτες στροφών απαιτούν τεκμηριωμένη γεωμετρία· τα διαθέσιμα παράθυρα
-              T1/T3 είναι όρια ανάλυσης.
+              Οι θέσεις προβάλλονται στην κλειστή τροχιά του Γύρου A, βαθμονομημένη σε αυτό το
+              μήκος. Η αρχή και η απόσταση είναι προσεγγιστικές. Οι δείκτες στροφών απαιτούν
+              τεκμηριωμένη γεωμετρία· τα διαθέσιμα παράθυρα T1/T3 είναι όρια ανάλυσης.
             </p>
           </div>
         </details>
@@ -341,7 +355,11 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
           <div className="lap-toolbar">
             <label className="scope-field">
               <span className="field-label">Καμπύλες</span>
-              <select className="dashboard-select" value={trace} onChange={(e) => setTrace(e.target.value)}>
+              <select
+                className="dashboard-select"
+                value={trace}
+                onChange={(e) => setTrace(e.target.value)}
+              >
                 <option value="both">Γύρος A + Γύρος B</option>
                 <option value="a">Μόνο Γύρος A</option>
                 <option value="b">Μόνο Γύρος B</option>
@@ -351,7 +369,11 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
             {focusCorners.length > 0 && (
               <label className="scope-field">
                 <span className="field-label">Παράθυρο απόστασης</span>
-                <select className="dashboard-select" value={focus} onChange={(e) => setFocus(e.target.value)}>
+                <select
+                  className="dashboard-select"
+                  value={focus}
+                  onChange={(e) => setFocus(e.target.value)}
+                >
                   <option value="full">Ολόκληρη πίστα</option>
                   {focusCorners.map((c) => (
                     <option key={c.label} value={c.label}>
@@ -364,7 +386,11 @@ export function SameDriverComparison({ sessionKey, year, circuit, sessionTitle }
 
             <label className="scope-field">
               <span className="field-label">Μορφή δημοσίευσης</span>
-              <select className="dashboard-select" value={format} onChange={(e) => setFormat(e.target.value)}>
+              <select
+                className="dashboard-select"
+                value={format}
+                onChange={(e) => setFormat(e.target.value)}
+              >
                 <option value="json">JSON δημοσίευσης · όλα τα θέματα και μεγέθη</option>
                 <option value="svg">SVG</option>
                 <option value="png">PNG · ανάλυση 3×</option>

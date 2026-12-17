@@ -30,8 +30,14 @@ function getChartDimensions(svg: SVGSVGElement, fallbackWidth: number, fallbackH
   const viewBox = svg.viewBox.baseVal;
 
   return {
-    width: Number.isFinite(widthAttr) && widthAttr > 0 ? widthAttr : (viewBox?.width || fallbackWidth || DEFAULT_EXPORT_WIDTH),
-    height: Number.isFinite(heightAttr) && heightAttr > 0 ? heightAttr : (viewBox?.height || fallbackHeight || DEFAULT_EXPORT_HEIGHT),
+    width:
+      Number.isFinite(widthAttr) && widthAttr > 0
+        ? widthAttr
+        : viewBox?.width || fallbackWidth || DEFAULT_EXPORT_WIDTH,
+    height:
+      Number.isFinite(heightAttr) && heightAttr > 0
+        ? heightAttr
+        : viewBox?.height || fallbackHeight || DEFAULT_EXPORT_HEIGHT,
   };
 }
 
@@ -107,42 +113,64 @@ function appendLegend(
 }
 
 const CSS_VAR = /var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/g;
-// Page rules that style Recharts on screen (index.css, `.recharts-*`). A standalone file can't see them, so they ship inline.
-const CHART_PAGE_CSS = '.recharts-text{font-family:var(--font-body);font-variant-numeric:tabular-nums}'
-  + '.recharts-cartesian-grid line,.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:var(--chart-grid)}';
+// Page rules that style Recharts on screen (src/styles/dashboard.css, `.recharts-*`). A standalone file can't see them, so they ship inline.
+const CHART_PAGE_CSS =
+  '.recharts-text{font-family:var(--font-body);font-variant-numeric:tabular-nums}' +
+  '.recharts-cartesian-grid line,.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:var(--chart-grid)}';
 
 const resolveVars = (value: string, styles = getComputedStyle(document.documentElement)) =>
-  value.replace(CSS_VAR, (_match, name: string, fallback?: string) => styles.getPropertyValue(name).trim() || fallback?.trim() || '');
+  value.replace(
+    CSS_VAR,
+    (_match, name: string, fallback?: string) =>
+      styles.getPropertyValue(name).trim() || fallback?.trim() || '',
+  );
 
 /**
  * Chart attributes use `var(--chart-grid)` and friends, which only exist inside this page: in a downloaded .svg they are
  * undefined, so grid, ticks and lines turn black or vanish. Replaces them with the values they have right now (current theme).
  * @internal exported for unit tests only
  */
-export function resolveCssVariables(root: Element, styleSource: Element = document.documentElement) {
+export function resolveCssVariables(
+  root: Element,
+  styleSource: Element = document.documentElement,
+) {
   const styles = getComputedStyle(styleSource);
   for (const element of [root, ...root.querySelectorAll('*')]) {
     for (const attribute of Array.from(element.attributes)) {
-      if (attribute.value.includes('var(')) element.setAttribute(attribute.name, resolveVars(attribute.value, styles));
+      if (attribute.value.includes('var('))
+        element.setAttribute(attribute.name, resolveVars(attribute.value, styles));
     }
   }
 }
 
 /** @internal exported for unit tests only */
-export function buildExportMarkup(svg: SVGSVGElement, options: Required<Pick<ExportChartOptions, 'legend' | 'textColor' | 'backgroundColor'>> & Pick<ExportChartOptions, 'legendFontSize'>, styleSource: Element = document.documentElement) {
+export function buildExportMarkup(
+  svg: SVGSVGElement,
+  options: Required<Pick<ExportChartOptions, 'legend' | 'textColor' | 'backgroundColor'>> &
+    Pick<ExportChartOptions, 'legendFontSize'>,
+  styleSource: Element = document.documentElement,
+) {
   const serializer = new XMLSerializer();
   const clonedSvg = svg.cloneNode(true) as SVGSVGElement;
   resolveCssVariables(clonedSvg, styleSource);
   const parent = svg.parentElement as HTMLElement | null;
-  const { width, height } = getChartDimensions(svg, parent?.clientWidth || DEFAULT_EXPORT_WIDTH, parent?.clientHeight || DEFAULT_EXPORT_HEIGHT);
+  const { width, height } = getChartDimensions(
+    svg,
+    parent?.clientWidth || DEFAULT_EXPORT_WIDTH,
+    parent?.clientHeight || DEFAULT_EXPORT_HEIGHT,
+  );
   const computed = getComputedStyle(styleSource);
   const legendFontSize = options.legendFontSize ?? 12;
   const legendRowHeight = legendFontSize > 12 ? 28 : LEGEND_ROW_HEIGHT_PX;
   const legendProbe = document.createElementNS(SVG_NS, 'svg');
   legendProbe.setAttribute('width', String(width));
   legendProbe.setAttribute('height', '1');
-  const legendRows = appendLegend(legendProbe, options.legend, 0, width, legendFontSize, legendRowHeight) ?? 0;
-  const legendHeight = legendRows > 0 ? Math.max(LEGEND_TOP_PADDING_PX, legendFontSize + 14) + legendRows * legendRowHeight : 0;
+  const legendRows =
+    appendLegend(legendProbe, options.legend, 0, width, legendFontSize, legendRowHeight) ?? 0;
+  const legendHeight =
+    legendRows > 0
+      ? Math.max(LEGEND_TOP_PADDING_PX, legendFontSize + 14) + legendRows * legendRowHeight
+      : 0;
   const totalHeight = height + legendHeight;
 
   const exportSvg = document.createElementNS(SVG_NS, 'svg');
@@ -207,7 +235,10 @@ export function stackChartSvgs(svgs: SVGSVGElement[]): SVGSVGElement {
 }
 
 export function sanitizeFilename(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
 }
 
 export async function exportChartAsSvg(

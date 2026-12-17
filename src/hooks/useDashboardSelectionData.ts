@@ -1,5 +1,11 @@
 import { useEffect, useMemo } from 'react';
-import type { OpenF1Driver, OpenF1Lap, OpenF1Meeting, OpenF1Session, OpenF1SessionResult } from '../api/openf1';
+import type {
+  OpenF1Driver,
+  OpenF1Lap,
+  OpenF1Meeting,
+  OpenF1Session,
+  OpenF1SessionResult,
+} from '../api/openf1';
 import type { SelectOption } from '../lib/types';
 
 type Params = {
@@ -36,13 +42,19 @@ function getPreferredMeetingList(meetings: OpenF1Meeting[]) {
 }
 
 function getPreferredRaceSession(sessions: OpenF1Session[]) {
-  const sortedSessions = sessions.slice().sort((left, right) => Date.parse(left.date_start) - Date.parse(right.date_start));
+  const sortedSessions = sessions
+    .slice()
+    .sort((left, right) => Date.parse(left.date_start) - Date.parse(right.date_start));
   return (
-    sortedSessions.find((session) => session.session_type.toLowerCase() === 'race' && session.session_name.toLowerCase() === 'race')
-    || sortedSessions.find((session) => session.session_type.toLowerCase() === 'race')
-    || sortedSessions.find((session) => session.session_name.toLowerCase().includes('race'))
-    || sortedSessions[sortedSessions.length - 1]
-    || null
+    sortedSessions.find(
+      (session) =>
+        session.session_type.toLowerCase() === 'race' &&
+        session.session_name.toLowerCase() === 'race',
+    ) ||
+    sortedSessions.find((session) => session.session_type.toLowerCase() === 'race') ||
+    sortedSessions.find((session) => session.session_name.toLowerCase().includes('race')) ||
+    sortedSessions[sortedSessions.length - 1] ||
+    null
   );
 }
 
@@ -74,7 +86,10 @@ export function useDashboardSelectionData({
         seen.add(meeting.circuit_short_name);
         return true;
       })
-      .map((meeting) => ({ v: meeting.circuit_short_name, l: `${meeting.circuit_short_name} — ${meeting.country_name}` }));
+      .map((meeting) => ({
+        v: meeting.circuit_short_name,
+        l: `${meeting.circuit_short_name} — ${meeting.country_name}`,
+      }));
   }, [meetings]);
 
   const sessionOptions = useMemo<SelectOption<number>[]>(() => {
@@ -126,10 +141,13 @@ export function useDashboardSelectionData({
   const preferredLapNum = useMemo(() => {
     const fastestWinnerLap = preferredWinnerLaps
       .filter((lap) => !lap.is_pit_out_lap && lap.lap_duration != null)
-      .sort((left, right) => (left.lap_duration ?? Number.POSITIVE_INFINITY) - (right.lap_duration ?? Number.POSITIVE_INFINITY))[0];
+      .sort(
+        (left, right) =>
+          (left.lap_duration ?? Number.POSITIVE_INFINITY) -
+          (right.lap_duration ?? Number.POSITIVE_INFINITY),
+      )[0];
 
-    return fastestWinnerLap?.lap_number
-      ?? (lapOptions.includes(2) ? 2 : lapOptions[0] ?? null);
+    return fastestWinnerLap?.lap_number ?? (lapOptions.includes(2) ? 2 : (lapOptions[0] ?? null));
   }, [lapOptions, preferredWinnerLaps]);
 
   const telemetryWindows = useMemo(() => {
@@ -180,13 +198,26 @@ export function useDashboardSelectionData({
       return;
     }
 
-    if (driverSelectionAuto && lapSelectionAuto && preferredLapNum != null && lapNum !== preferredLapNum) {
+    if (
+      driverSelectionAuto &&
+      lapSelectionAuto &&
+      preferredLapNum != null &&
+      lapNum !== preferredLapNum
+    ) {
       setLapNum(preferredLapNum);
     }
   }, [driverSelectionAuto, lapNum, lapOptions, lapSelectionAuto, preferredLapNum, setLapNum]);
 
   return useMemo(
-    () => ({ circuitOptions, sessionOptions, driverList, driverMap, allLaps, lapOptions, telemetryWindows }),
+    () => ({
+      circuitOptions,
+      sessionOptions,
+      driverList,
+      driverMap,
+      allLaps,
+      lapOptions,
+      telemetryWindows,
+    }),
     [circuitOptions, sessionOptions, driverList, driverMap, allLaps, lapOptions, telemetryWindows],
   );
 }

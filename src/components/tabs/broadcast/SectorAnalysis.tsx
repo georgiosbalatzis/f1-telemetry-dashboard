@@ -11,8 +11,8 @@ function SectorCell({ time, cls }: { time: number | null | undefined; cls: Secto
     <td
       className="bc-sector-cell"
       style={{
-        color:      time != null ? s.text : 'var(--text-dim)',
-        background: time != null ? s.bg   : 'transparent',
+        color: time != null ? s.text : 'var(--text-dim)',
+        background: time != null ? s.bg : 'transparent',
       }}
     >
       {time?.toFixed(3) ?? '—'}
@@ -77,11 +77,13 @@ export function SectorAnalysis({
               {sectorRows.map((row, rowIndex) => {
                 const summary = summaryByName[row.name];
                 return (
-                  <tr key={row.name} className="bc-sector-row" style={{ ['--row-color' as string]: row.color }}>
+                  <tr
+                    key={row.name}
+                    className="bc-sector-row"
+                    style={{ ['--row-color' as string]: row.color }}
+                  >
                     <td className="bc-sector-driver-cell">
-                      <span className="bc-sector-driver-name">
-                        {row.name}
-                      </span>
+                      <span className="bc-sector-driver-name">{row.name}</span>
                     </td>
                     <SectorCell time={row.s1} cls={s1Classes[rowIndex] ?? 'none'} />
                     <SectorCell time={row.s2} cls={s2Classes[rowIndex] ?? 'none'} />
@@ -103,9 +105,15 @@ export function SectorAnalysis({
           </table>
 
           <div className="bc-sector-legend">
-            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.fastest }}>■ FASTEST</span>
-            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.second }}>■ 2ND FASTEST</span>
-            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.slower }}>■ SLOWER</span>
+            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.fastest }}>
+              ■ FASTEST
+            </span>
+            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.second }}>
+              ■ 2ND FASTEST
+            </span>
+            <span className="bc-sector-legend-item" style={{ color: COLORS.sector.slower }}>
+              ■ SLOWER
+            </span>
           </div>
         </div>
       )}

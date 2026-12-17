@@ -11,4 +11,6 @@ export type DriverContextValue = {
 /** Stroke dash pattern that tells teammates apart (same team colour); `brake` picks the brake-trace variant. */
 export type DriverDash = (driverNumber: number, channel?: 'brake') => string | undefined;
 
-export const DriverContext = createContext<(DriverContextValue & { driverDash: DriverDash }) | null>(null);
+export const DriverContext = createContext<
+  (DriverContextValue & { driverDash: DriverDash }) | null
+>(null);

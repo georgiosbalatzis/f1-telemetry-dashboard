@@ -20,7 +20,10 @@ export function buildGapCards(
   sectorRows: SectorRow[],
   cornerSplits: { reference: number; byDriver: Record<number, CornerSplits> } | null,
 ): GapCardData[] {
-  const timed = summaries.filter((summary): summary is DriverLapSummary & { lapTime: number } => summary.lapTime != null && summary.lapTime > 0);
+  const timed = summaries.filter(
+    (summary): summary is DriverLapSummary & { lapTime: number } =>
+      summary.lapTime != null && summary.lapTime > 0,
+  );
   if (timed.length < 2) return [];
   const reference = timed.reduce((best, item) => (item.lapTime < best.lapTime ? item : best));
   const refRow = sectorRows.find((row) => row.name === reference.name);
@@ -29,7 +32,10 @@ export function buildGapCards(
     .sort((a, b) => a.lapTime - b.lapTime)
     .map((summary) => {
       const row = sectorRows.find((item) => item.name === summary.name);
-      const delta = (key: 's1' | 's2' | 's3') => (row?.[key] != null && refRow?.[key] != null ? (row[key] as number) - (refRow[key] as number) : null);
+      const delta = (key: 's1' | 's2' | 's3') =>
+        row?.[key] != null && refRow?.[key] != null
+          ? (row[key] as number) - (refRow[key] as number)
+          : null;
       return {
         driverNumber: summary.driverNumber,
         target: summary.name,
@@ -39,7 +45,10 @@ export function buildGapCards(
         lapTime: summary.lapTime,
         topSpeed: summary.topSpeed,
         sectors: [delta('s1'), delta('s2'), delta('s3')],
-        splits: cornerSplits?.reference === reference.driverNumber ? cornerSplits.byDriver[summary.driverNumber] ?? null : null,
+        splits:
+          cornerSplits?.reference === reference.driverNumber
+            ? (cornerSplits.byDriver[summary.driverNumber] ?? null)
+            : null,
       };
     });
 }

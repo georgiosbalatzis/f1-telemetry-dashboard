@@ -57,11 +57,13 @@ export function SpeedTrap({
           </thead>
           <tbody>
             {sectorRows.map((row) => (
-              <tr key={row.name} className="bc-sector-row" style={{ ['--row-color' as string]: row.color }}>
+              <tr
+                key={row.name}
+                className="bc-sector-row"
+                style={{ ['--row-color' as string]: row.color }}
+              >
                 <td className="bc-sector-driver-cell">
-                  <span className="bc-sector-driver-name">
-                    {row.name}
-                  </span>
+                  <span className="bc-sector-driver-name">{row.name}</span>
                 </td>
                 <SpeedCell speed={row.i1} isBest={bestI1 != null && row.i1 === bestI1} />
                 <SpeedCell speed={row.i2} isBest={bestI2 != null && row.i2 === bestI2} />

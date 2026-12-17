@@ -4,13 +4,27 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { test } from 'vitest';
-import { LEGACY_BASE, notFoundPage, pageFor, routes, TARGET, writeSite } from './legacy-redirects.mjs';
+import {
+  LEGACY_BASE,
+  notFoundPage,
+  pageFor,
+  routes,
+  TARGET,
+  writeSite,
+} from './legacy-redirects.mjs';
 
 // Runs a compatibility page's own script against a fake location; returns where it navigates.
 function navigate(html, { pathname = LEGACY_BASE, search = '', hash = '' } = {}) {
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   let destination = null;
-  const location = { pathname, search, hash, replace: (url) => { destination = url; } };
+  const location = {
+    pathname,
+    search,
+    hash,
+    replace: (url) => {
+      destination = url;
+    },
+  };
   vm.runInNewContext(script, { location, document: { addEventListener: () => {} } });
   return destination;
 }
@@ -24,7 +38,10 @@ function build(t) {
   };
   write('index.html', '<html><head><link rel="canonical" href="x"></head></html>');
   write('2026/austin/index.html', '<html><head><title>race</title></head></html>');
-  write('embed/el/2026/austin/compounds/index.html', '<html><head><meta name="robots" content="noindex"></head></html>');
+  write(
+    'embed/el/2026/austin/compounds/index.html',
+    '<html><head><meta name="robots" content="noindex"></head></html>',
+  );
   write('404.html', '<html>not found</html>');
   write('og/2026/austin.png', 'png');
   write('data/manifest.json', '{}');
@@ -36,38 +53,59 @@ test('every page of the new build gets a page that keeps path, query and hash', 
   const html = pageFor({ route: '2026/austin/', noindex: false });
   assert.match(html, new RegExp(`<link rel="canonical" href="${TARGET}2026/austin/">`));
   assert.doesNotMatch(html, /noindex/);
-  assert.equal(navigate(html, { search: '?y=2026&d1=1', hash: '#replay' }), `${TARGET}2026/austin/?y=2026&d1=1#replay`);
+  assert.equal(
+    navigate(html, { search: '?y=2026&d1=1', hash: '#replay' }),
+    `${TARGET}2026/austin/?y=2026&d1=1#replay`,
+  );
   assert.equal(navigate(html), `${TARGET}2026/austin/`);
   // Encoded and Unicode query values pass through untouched.
-  assert.equal(navigate(html, { search: '?q=%CE%A4%26x&a=1%26b' }), `${TARGET}2026/austin/?q=%CE%A4%26x&a=1%26b`);
+  assert.equal(
+    navigate(html, { search: '?q=%CE%A4%26x&a=1%26b' }),
+    `${TARGET}2026/austin/?q=%CE%A4%26x&a=1%26b`,
+  );
 });
 
 test('without JavaScript the page refreshes to the same page and shows a working link', () => {
   const html = pageFor({ route: '', noindex: false });
-  assert.match(html, new RegExp(`<noscript><meta http-equiv="refresh" content="0;url=${TARGET}"></noscript>`));
+  assert.match(
+    html,
+    new RegExp(`<noscript><meta http-equiv="refresh" content="0;url=${TARGET}"></noscript>`),
+  );
   assert.match(html, new RegExp(`<a id="destination" href="${TARGET}">`));
   // The JavaScript redirect runs before the (noscript-only) refresh, so the query and hash are not lost.
   assert.ok(html.indexOf('<script>') < html.indexOf('<noscript>'));
 });
 
 test('pages that are noindex on f1-stories.gr stay noindex', () => {
-  assert.match(pageFor({ route: 'embed/el/2026/austin/compounds/', noindex: true }), /<meta name="robots" content="noindex">/);
+  assert.match(
+    pageFor({ route: 'embed/el/2026/austin/compounds/', noindex: true }),
+    /<meta name="robots" content="noindex">/,
+  );
 });
 
 test('other old paths go to the same page when it exists, else to the landing page; never off the tool', () => {
   const html = notFoundPage([{ route: '' }, { route: '2026/austin/' }]);
   const go = (pathname, extra = {}) => navigate(html, { pathname, ...extra });
   assert.equal(go(`${LEGACY_BASE}2026/austin/`), `${TARGET}2026/austin/`);
-  assert.equal(go(`${LEGACY_BASE.toLowerCase()}2026/AUSTIN`, { search: '?a=1', hash: '#x' }), `${TARGET}2026/austin/?a=1#x`);
+  assert.equal(
+    go(`${LEGACY_BASE.toLowerCase()}2026/AUSTIN`, { search: '?a=1', hash: '#x' }),
+    `${TARGET}2026/austin/?a=1#x`,
+  );
   assert.equal(go(`${LEGACY_BASE}2026/unknown/`, { search: '?a=1' }), `${TARGET}?a=1`);
   assert.equal(go('/somewhere-else/'), TARGET);
   assert.equal(go(`${LEGACY_BASE}//evil.example/`), TARGET);
   assert.match(html, /<meta name="robots" content="noindex">/);
-  assert.match(html, new RegExp(`<noscript><meta http-equiv="refresh" content="0;url=${TARGET}"></noscript>`));
+  assert.match(
+    html,
+    new RegExp(`<noscript><meta http-equiv="refresh" content="0;url=${TARGET}"></noscript>`),
+  );
 });
 
 test('a destination outside the tool on f1-stories.gr is refused', () => {
-  const html = pageFor({ route: '', noindex: false }).replace(`"${TARGET}"+location.search`, '"https://evil.example/"+location.search');
+  const html = pageFor({ route: '', noindex: false }).replace(
+    `"${TARGET}"+location.search`,
+    '"https://evil.example/"+location.search',
+  );
   assert.equal(navigate(html), TARGET);
 });
 

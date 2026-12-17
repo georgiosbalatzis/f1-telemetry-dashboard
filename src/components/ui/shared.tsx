@@ -8,20 +8,36 @@ import { TabLeadContext } from '../../lib/tabLeadContext';
 import { cn } from '../../lib/utils';
 
 export function Spinner({ label }: { label?: string }) {
-  return <div className="flex items-center justify-center gap-2 py-10 text-sm text-[color:var(--text-muted)]"><Loader2 size={16} className="animate-spin" />{label || 'Loading…'}</div>;
+  return (
+    <div className="flex items-center justify-center gap-2 py-10 text-sm text-[color:var(--text-muted)]">
+      <Loader2 size={16} className="animate-spin" />
+      {label || 'Loading…'}
+    </div>
+  );
 }
 
 function SkeletonBlock({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-[2px] bg-[color:var(--surface-soft)]', className)} />;
+  return (
+    <div className={cn('animate-pulse rounded-[2px] bg-[color:var(--surface-soft)]', className)} />
+  );
 }
 
-export function ChartSkeleton({ label = 'Loading chart…', className }: { label?: string; className?: string }) {
+export function ChartSkeleton({
+  label = 'Loading chart…',
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
   const bars = [34, 62, 46, 78, 55, 88, 50, 70];
   return (
     <div
       role="status"
       aria-label={label}
-      className={cn('rounded-[2px] border border-[color:var(--line)] bg-[color:var(--surface-soft-2)] p-4', className)}
+      className={cn(
+        'rounded-[2px] border border-[color:var(--line)] bg-[color:var(--surface-soft-2)] p-4',
+        className,
+      )}
     >
       <div className="flex h-full min-h-[120px] items-end gap-2">
         {bars.map((height, index) => (
@@ -37,7 +53,13 @@ export function ChartSkeleton({ label = 'Loading chart…', className }: { label
   );
 }
 
-export function CardGridSkeleton({ count = 4, label = 'Loading cards…' }: { count?: number; label?: string }) {
+export function CardGridSkeleton({
+  count = 4,
+  label = 'Loading cards…',
+}: {
+  count?: number;
+  label?: string;
+}) {
   return (
     <div role="status" aria-label={label} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {Array.from({ length: count }, (_, index) => (
@@ -52,7 +74,13 @@ export function CardGridSkeleton({ count = 4, label = 'Loading cards…' }: { co
   );
 }
 
-export function TableSkeleton({ rows = 5, label = 'Loading rows…' }: { rows?: number; label?: string }) {
+export function TableSkeleton({
+  rows = 5,
+  label = 'Loading rows…',
+}: {
+  rows?: number;
+  label?: string;
+}) {
   return (
     <div role="status" aria-label={label} className="space-y-2">
       <SkeletonBlock className="h-4 w-36" />
@@ -68,7 +96,19 @@ export function TableSkeleton({ rows = 5, label = 'Loading rows…' }: { rows?: 
   );
 }
 
-export function Err({ msg, title = copy.errors.title, details, actionLabel = copy.errors.retry, onAction }: { msg: string; title?: string; details?: ReactNode; actionLabel?: string; onAction?: () => void }) {
+export function Err({
+  msg,
+  title = copy.errors.title,
+  details,
+  actionLabel = copy.errors.retry,
+  onAction,
+}: {
+  msg: string;
+  title?: string;
+  details?: ReactNode;
+  actionLabel?: string;
+  onAction?: () => void;
+}) {
   return (
     <div role="alert" className="error-state">
       <AlertTriangle size={20} aria-hidden="true" />
@@ -76,11 +116,7 @@ export function Err({ msg, title = copy.errors.title, details, actionLabel = cop
       <p>{/429|rate.?limit/i.test(msg) ? copy.errors.rateLimited : copy.errors.unavailable}</p>
       {details && <p>{details}</p>}
       {onAction && (
-        <button
-          type="button"
-          onClick={onAction}
-          className="error-retry"
-        >
+        <button type="button" onClick={onAction} className="error-retry">
           {actionLabel}
         </button>
       )}
@@ -92,14 +128,27 @@ export function NoData({ msg }: { msg: string }) {
   return <div className="py-10 text-center text-sm text-[color:var(--text-muted)]">{msg}</div>;
 }
 
-export function Stat({ label, value, unit, markerColor }: { label: string; value: string | number; unit?: string; markerColor?: string }) {
+export function Stat({
+  label,
+  value,
+  unit,
+  markerColor,
+}: {
+  label: string;
+  value: string | number;
+  unit?: string;
+  markerColor?: string;
+}) {
   return (
     <div className="dashboard-stat">
       <div className="mb-1 flex items-center gap-[6px] text-[10px] font-medium text-[color:var(--text-muted)]">
-        {markerColor && <i className="driver-marker" style={{ background: markerColor }} />}{label}
+        {markerColor && <i className="driver-marker" style={{ background: markerColor }} />}
+        {label}
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="text-2xl font-medium tabular-nums text-[color:var(--text-strong)]">{value}</span>
+        <span className="text-2xl font-medium tabular-nums text-[color:var(--text-strong)]">
+          {value}
+        </span>
         {unit && <span className="text-[10px] text-[color:var(--text-muted)]">{unit}</span>}
       </div>
     </div>
@@ -130,30 +179,47 @@ export function Panel({
       <div className="panel-heading">
         <div>
           {lead && tabLead?.kicker && <span className="lead-kicker">{tabLead.kicker}</span>}
-          <h2>{lead && tabLead?.headline?.title || title}</h2>
-          {(lead && tabLead?.headline?.lede) || sub ? <p className="panel-caption">{(lead && tabLead?.headline?.lede) || sub}</p> : null}
+          <h2>{(lead && tabLead?.headline?.title) || title}</h2>
+          {(lead && tabLead?.headline?.lede) || sub ? (
+            <p className="panel-caption">{(lead && tabLead?.headline?.lede) || sub}</p>
+          ) : null}
         </div>
         {lead && tabLead?.cardBar ? (
           <div className="panel-lead-actions">
             {tabLead.cardBar}
             {headerRight}
           </div>
-        ) : headerRight}
+        ) : (
+          headerRight
+        )}
       </div>
       {children}
     </div>
   );
 }
 
-export function DriverChip({ driver, selected, onClick }: {
+export function DriverChip({
+  driver,
+  selected,
+  onClick,
+}: {
   driver: OpenF1Driver;
   selected: boolean;
   onClick: () => void;
 }) {
   return (
-    <button type="button" className="driver-option" aria-label={`${driver.full_name}, number ${driver.driver_number}`} aria-pressed={selected} onClick={onClick}>
+    <button
+      type="button"
+      className="driver-option"
+      aria-label={`${driver.full_name}, number ${driver.driver_number}`}
+      aria-pressed={selected}
+      onClick={onClick}
+    >
       <span className="driver-marker" style={{ background: teamColor(driver.team_colour) }} />
-      <span><strong>{driver.name_acronym}</strong><small>{driver.last_name}</small></span>
+      <span>
+        <strong>{driver.name_acronym}</strong>
+        <small>{driver.last_name}</small>
+      </span>
       <span className="driver-option-number">{selected ? '✓' : driver.driver_number}</span>
     </button>
   );
@@ -173,14 +239,28 @@ export function ToolbarButton({
   disabled?: boolean;
 }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={label} title={label}
-      aria-pressed={active || undefined} className="utility-button">
-      {icon}<span>{label}</span>
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      aria-pressed={active || undefined}
+      className="utility-button"
+    >
+      {icon}
+      <span>{label}</span>
     </button>
   );
 }
 
-export function EmbedPanelButton({ onClick, label = copy.panel.embed }: { onClick: () => void; label?: string }) {
+export function EmbedPanelButton({
+  onClick,
+  label = copy.panel.embed,
+}: {
+  onClick: () => void;
+  label?: string;
+}) {
   return <ToolbarButton icon={<Code2 size={16} />} label={label} onClick={onClick} />;
 }
 
@@ -200,9 +280,25 @@ function fixedValue(value: number, digits: number) {
   return Number(text) === 0 ? text.replace('-', '') : text;
 }
 
-export function ChartTip({ active, payload, label, unit = '', labelPrefix = '', labelSuffix = '', absolute = false, discrete = false, format }: {
-  active?: boolean; payload?: ChartTipPayload[]; label?: string | number;
-  unit?: string; labelPrefix?: string; labelSuffix?: string; absolute?: boolean; discrete?: boolean;
+export function ChartTip({
+  active,
+  payload,
+  label,
+  unit = '',
+  labelPrefix = '',
+  labelSuffix = '',
+  absolute = false,
+  discrete = false,
+  format,
+}: {
+  active?: boolean;
+  payload?: ChartTipPayload[];
+  label?: string | number;
+  unit?: string;
+  labelPrefix?: string;
+  labelSuffix?: string;
+  absolute?: boolean;
+  discrete?: boolean;
   /** Replaces numeric formatting for coded values, e.g. DRS 0/1 → Closed/Open, matching the axis. */
   format?: (value: number) => string;
 }) {
@@ -210,23 +306,45 @@ export function ChartTip({ active, payload, label, unit = '', labelPrefix = '', 
   const unitText = unit === '%' || unit === '°C' ? unit : unit && ` ${unit}`;
   return (
     <div className="chart-tooltip">
-      <div className="tooltip-label">{labelPrefix}{label}{labelSuffix}</div>
+      <div className="tooltip-label">
+        {labelPrefix}
+        {label}
+        {labelSuffix}
+      </div>
       {payload.map((item, index) => (
         <div key={index} className="tooltip-row">
           <span className="driver-marker" style={{ backgroundColor: item.color }} />
           <span>{item.name}</span>
-          <strong>{typeof item.value !== 'number' ? item.value : format ? format(item.value) : `${fixedValue(absolute ? Math.abs(item.value) : item.value, discrete ? 0 : TIP_PRECISION[unit] ?? 1)}${unitText}`}</strong>
+          <strong>
+            {typeof item.value !== 'number'
+              ? item.value
+              : format
+                ? format(item.value)
+                : `${fixedValue(absolute ? Math.abs(item.value) : item.value, discrete ? 0 : (TIP_PRECISION[unit] ?? 1))}${unitText}`}
+          </strong>
         </div>
       ))}
     </div>
   );
 }
 
-export function PanelSelection({ children, embedMode }: { children: ReactNode; embedMode: boolean }) {
+export function PanelSelection({
+  children,
+  embedMode,
+}: {
+  children: ReactNode;
+  embedMode: boolean;
+}) {
   const requested = embedMode ? window.location.hash.slice(1) : '';
   if (!requested) return children;
-  const panels = Children.toArray(children).filter((child) =>
-    isValidElement<{ panelId?: string }>(child) && (child.props.panelId === requested || child.key === `.$${requested}`),
+  const panels = Children.toArray(children).filter(
+    (child) =>
+      isValidElement<{ panelId?: string }>(child) &&
+      (child.props.panelId === requested || child.key === `.$${requested}`),
   );
-  return panels.length ? panels : <NoData msg="Αυτή η καρτέλα δεν είναι διαθέσιμη για την επιλεγμένη ανάλυση." />;
+  return panels.length ? (
+    panels
+  ) : (
+    <NoData msg="Αυτή η καρτέλα δεν είναι διαθέσιμη για την επιλεγμένη ανάλυση." />
+  );
 }

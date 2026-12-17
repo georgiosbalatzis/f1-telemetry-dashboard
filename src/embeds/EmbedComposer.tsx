@@ -127,7 +127,9 @@ export function EmbedComposer({
       .then(setImages)
       .catch((reason: unknown) => {
         if (!abort.signal.aborted) {
-          setError(copy.embed.exportError(reason instanceof Error ? reason.message : String(reason)));
+          setError(
+            copy.embed.exportError(reason instanceof Error ? reason.message : String(reason)),
+          );
         }
       });
 
@@ -200,13 +202,13 @@ export function EmbedComposer({
   };
 
   const canDownload = Boolean(
-    !exporting
-    && draft
-    && images
-    && title.trim()
-    && description.trim()
-    && caption.trim()
-    && (missingDrivers.length === 0 || acknowledged),
+    !exporting &&
+    draft &&
+    images &&
+    title.trim() &&
+    description.trim() &&
+    caption.trim() &&
+    (missingDrivers.length === 0 || acknowledged),
   );
 
   return createPortal(
@@ -250,8 +252,10 @@ export function EmbedComposer({
               <b>{copy.embed.context}</b>
               <br />
               {draft.scope.year} · {draft.context.grandPrix} · {draft.context.session} ·{' '}
-              {draft.data.drivers.map((driver) => `${driver.fullName} (${driver.acronym})`).join(' / ')} · L
-              {draft.scope.lapNum}
+              {draft.data.drivers
+                .map((driver) => `${driver.fullName} (${driver.acronym})`)
+                .join(' / ')}{' '}
+              · L{draft.scope.lapNum}
             </p>
             <p className="embed-composer-scope">
               <b>{copy.embed.scope}:</b> {draft.scope.circuit} · {draft.scope.sessionKey} · L
@@ -259,7 +263,11 @@ export function EmbedComposer({
             </p>
             <label>
               {copy.embed.titleLabel}
-              <input value={title} maxLength={160} onChange={(event) => setTitle(event.target.value)} />
+              <input
+                value={title}
+                maxLength={160}
+                onChange={(event) => setTitle(event.target.value)}
+              />
             </label>
             <label>
               {copy.embed.description}

@@ -22,7 +22,8 @@ export function TimingTower({
   const { driverMap } = useDriverContext();
   // The table's rows are display:grid, which makes WebKit/VoiceOver drop the table semantics: the roles below state them explicitly.
   return (
-    <Panel lead
+    <Panel
+      lead
       title="Ταξινόμηση Γύρου"
       sub={`Γύρος ${lapNum} — επιλεγμένοι οδηγοί κατά χρόνο γύρου`}
       panelId="broadcast-timing-tower"
@@ -45,18 +46,28 @@ export function TimingTower({
               <th scope="col" role="columnheader" className="bc-tower-col-bar">
                 <span className="sr-only">Χρώμα ομάδας</span>
               </th>
-              <th scope="col" role="columnheader" className="bc-tower-col-pos">Θ</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-driver">Οδηγός</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-time">Χρόνος Γύρου</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-gap">Διαφορά</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-speed">Top Speed</th>
+              <th scope="col" role="columnheader" className="bc-tower-col-pos">
+                Θ
+              </th>
+              <th scope="col" role="columnheader" className="bc-tower-col-driver">
+                Οδηγός
+              </th>
+              <th scope="col" role="columnheader" className="bc-tower-col-time">
+                Χρόνος Γύρου
+              </th>
+              <th scope="col" role="columnheader" className="bc-tower-col-gap">
+                Διαφορά
+              </th>
+              <th scope="col" role="columnheader" className="bc-tower-col-speed">
+                Top Speed
+              </th>
             </tr>
           </thead>
           <tbody role="rowgroup">
             {sorted.map((summary, index) => {
-              const pos      = index + 1;
-              const driver   = driverMap[summary.driverNumber];
-              const color    = summary.color;
+              const pos = index + 1;
+              const driver = driverMap[summary.driverNumber];
+              const color = summary.color;
               const isLeader = pos === 1;
               const gap = isLeader ? null : summary.gapToLeader;
 
@@ -65,10 +76,16 @@ export function TimingTower({
                   <td className="bc-tower-col-bar" role="cell">
                     <div className="bc-tower-bar" style={{ backgroundColor: color }} />
                     <span className="sr-only">
-                      {driver?.team_name ?? driver?.name_acronym ?? `Driver ${summary.driverNumber}`} team colour
+                      {driver?.team_name ??
+                        driver?.name_acronym ??
+                        `Driver ${summary.driverNumber}`}{' '}
+                      team colour
                     </span>
                   </td>
-                  <td role="cell" className={`bc-tower-col-pos bc-tower-pos${isLeader ? ' bc-tower-pos--leader' : ''}`}>
+                  <td
+                    role="cell"
+                    className={`bc-tower-col-pos bc-tower-pos${isLeader ? ' bc-tower-pos--leader' : ''}`}
+                  >
                     {pos}
                   </td>
                   <th scope="row" role="rowheader" className="bc-tower-col-driver">
@@ -90,7 +107,9 @@ export function TimingTower({
                       </div>
                     </div>
                   </th>
-                  <td role="cell" className="bc-tower-col-time bc-tower-laptime">{fmtLap(summary.lapTime)}</td>
+                  <td role="cell" className="bc-tower-col-time bc-tower-laptime">
+                    {fmtLap(summary.lapTime)}
+                  </td>
                   <td role="cell" className="bc-tower-col-gap">
                     {isLeader ? (
                       <span className="bc-badge-leader">LEADER</span>
@@ -107,7 +126,9 @@ export function TimingTower({
                         <span className="bc-tower-speed-unit">km/h</span>
                       </>
                     ) : (
-                      <span className="bc-tower-speed-val" style={{ color: 'var(--text-dim)' }}>—</span>
+                      <span className="bc-tower-speed-val" style={{ color: 'var(--text-dim)' }}>
+                        —
+                      </span>
                     )}
                   </td>
                 </tr>

@@ -3,10 +3,10 @@ import type { SectorClass, IndexedSectorTime, SectorAnalysisData } from './broad
 import type { SectorRow } from '../../../lib/types';
 
 export const SECTOR_STYLE: Record<SectorClass, { text: string; bg: string }> = {
-  purple: { text: COLORS.sector.fastest,  bg: COLORS.sector.fastestBg },
-  green:  { text: COLORS.sector.second,   bg: COLORS.sector.secondBg },
-  yellow: { text: COLORS.sector.slower,   bg: COLORS.sector.slowerBg },
-  none:   { text: 'var(--text-muted)',     bg: 'transparent' },
+  purple: { text: COLORS.sector.fastest, bg: COLORS.sector.fastestBg },
+  green: { text: COLORS.sector.second, bg: COLORS.sector.secondBg },
+  yellow: { text: COLORS.sector.slower, bg: COLORS.sector.slowerBg },
+  none: { text: 'var(--text-muted)', bg: 'transparent' },
 };
 
 function classifySectorEntries(entries: IndexedSectorTime[], rowCount: number): SectorClass[] {
@@ -15,7 +15,7 @@ function classifySectorEntries(entries: IndexedSectorTime[], rowCount: number): 
 
   const sorted = entries.slice().sort((left, right) => left.time - right.time);
   const fastest = sorted[0]?.time ?? null;
-  const second  = sorted[1]?.time ?? null;
+  const second = sorted[1]?.time ?? null;
 
   entries.forEach((entry) => {
     if (fastest != null && entry.time === fastest) {

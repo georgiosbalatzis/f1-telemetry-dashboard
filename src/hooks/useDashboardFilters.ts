@@ -58,7 +58,7 @@ function parseDriverNumbers(value: string | null) {
 }
 
 function parseTab(value: string | null): Tab | null {
-  return value && TAB_ORDER.includes(value as Tab) ? value as Tab : null;
+  return value && TAB_ORDER.includes(value as Tab) ? (value as Tab) : null;
 }
 
 function readInitialSnapshot(): Partial<DashboardFilterSnapshot> {
@@ -169,33 +169,49 @@ export function useDashboardFilters() {
   );
 
   // Stable identity: consumers (effects, memos, memo'd tabs) only see a new object when a value really changed.
-  return useMemo(() => ({
-    year,
-    circuit,
-    sessionKey,
-    driverNums,
-    lapNum,
-    tab,
-    setCircuit,
-    setSessionKey,
-    setDriverNums,
-    setAutoDriverNums,
-    setLapNum,
-    setAutoLapNum,
-    setTab,
-    driverSelectionAuto,
-    lapSelectionAuto,
-    handleYearChange,
-    handleCircuitChange,
-    handleSessionChange,
-    toggleDriver,
-    applySnapshot,
-    snapshot,
-  }), [
-    year, circuit, sessionKey, driverNums, lapNum, tab,
-    setDriverNums, setAutoDriverNums, setLapNum, setAutoLapNum,
-    driverSelectionAuto, lapSelectionAuto,
-    handleYearChange, handleCircuitChange, handleSessionChange, toggleDriver, applySnapshot,
-    snapshot,
-  ]);
+  return useMemo(
+    () => ({
+      year,
+      circuit,
+      sessionKey,
+      driverNums,
+      lapNum,
+      tab,
+      setCircuit,
+      setSessionKey,
+      setDriverNums,
+      setAutoDriverNums,
+      setLapNum,
+      setAutoLapNum,
+      setTab,
+      driverSelectionAuto,
+      lapSelectionAuto,
+      handleYearChange,
+      handleCircuitChange,
+      handleSessionChange,
+      toggleDriver,
+      applySnapshot,
+      snapshot,
+    }),
+    [
+      year,
+      circuit,
+      sessionKey,
+      driverNums,
+      lapNum,
+      tab,
+      setDriverNums,
+      setAutoDriverNums,
+      setLapNum,
+      setAutoLapNum,
+      driverSelectionAuto,
+      lapSelectionAuto,
+      handleYearChange,
+      handleCircuitChange,
+      handleSessionChange,
+      toggleDriver,
+      applySnapshot,
+      snapshot,
+    ],
+  );
 }

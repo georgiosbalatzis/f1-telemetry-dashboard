@@ -2,8 +2,10 @@ import { expect, it } from 'vitest';
 import { buildGapCards } from '../../src/lib/gapCardData';
 import type { DriverLapSummary, SectorRow } from '../../src/lib/types';
 
-const summary = (driverNumber: number, name: string, lapTime: number | null) => ({ driverNumber, name, lapTime, topSpeed: 330, color: '#fff' }) as DriverLapSummary;
-const row = (name: string, s1: number, s2: number, s3: number) => ({ name, color: '#fff', s1, s2, s3 }) as SectorRow;
+const summary = (driverNumber: number, name: string, lapTime: number | null) =>
+  ({ driverNumber, name, lapTime, topSpeed: 330, color: '#fff' }) as DriverLapSummary;
+const row = (name: string, s1: number, s2: number, s3: number) =>
+  ({ name, color: '#fff', s1, s2, s3 }) as SectorRow;
 
 it('builds a card per slower driver with the gap, sector deltas and the reference splits', () => {
   const cards = buildGapCards(
@@ -20,6 +22,9 @@ it('builds a card per slower driver with the gap, sector deltas and the referenc
 
 it('needs two timed laps and ignores splits computed against another reference', () => {
   expect(buildGapCards([summary(1, 'VER', 105), summary(63, 'RUS', null)], [], null)).toEqual([]);
-  const [card] = buildGapCards([summary(63, 'RUS', 104), summary(1, 'VER', 105)], [], { reference: 1, byDriver: { 63: { slow: 1, medium: 0, fast: 0 } } });
+  const [card] = buildGapCards([summary(63, 'RUS', 104), summary(1, 'VER', 105)], [], {
+    reference: 1,
+    byDriver: { 63: { slow: 1, medium: 0, fast: 0 } },
+  });
   expect(card.splits).toBeNull();
 });
