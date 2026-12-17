@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import type { OpenF1Driver, OpenF1Lap, OpenF1Meeting, OpenF1Session, OpenF1SessionResult } from '../api/openf1';
-import type { SelectOption } from '../components/dashboard/types';
+import type { SelectOption } from '../lib/types';
 
 type Params = {
   meetings: OpenF1Meeting[] | null;

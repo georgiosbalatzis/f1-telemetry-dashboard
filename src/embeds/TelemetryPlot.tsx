@@ -20,7 +20,7 @@ import {
   PROGRESS_TICKS,
   evenTicks,
   formatPedalAxis,
-} from '../components/dashboard/chartAxis';
+} from '../lib/chartAxis';
 import type { FigureData, FigureTheme } from './contract';
 import { plotDriverColour, plotId } from './plotModel';
 

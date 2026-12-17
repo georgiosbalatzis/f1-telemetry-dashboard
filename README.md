@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-`npm run ci` runs the token check, ESLint (zero warnings), TypeScript typecheck, Vite build, and Vitest. `npm run build` outputs a standalone build in `dist/` and copies the static Singapore 2026 Q3 report from `analysis/hamilton-singapore-2026/`. `npm run build:f1stories` builds for `/telemetry/` plus the Shadow DOM interactive figure bundle in `dist/interactive/`.
+`npm run ci` runs the token check, ESLint (zero warnings), TypeScript typecheck, Vite build, and Vitest. `npm run build` outputs a standalone build in `dist/` and copies the static Singapore 2026 Q3 report from `content/hamilton-singapore-2026/`. `npm run build:f1stories` builds for `/telemetry/` plus the Shadow DOM interactive figure bundle in `dist/interactive/`.
 
 Browser floor: Safari / iOS 16.4+, Chrome and Edge 111+, Firefox 128+ (Tailwind CSS v4 plus `color-mix()`, `:has()` and `aspect-ratio`).
 

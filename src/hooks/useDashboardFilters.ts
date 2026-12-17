@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import type { Tab } from '../components/dashboard/types';
-import { TAB_ORDER } from '../components/dashboard/tabLabels';
+import type { Tab } from '../lib/types';
+import { TAB_ORDER } from '../lib/tabLabels';
 
 export type DashboardFilterSnapshot = {
   year: number;

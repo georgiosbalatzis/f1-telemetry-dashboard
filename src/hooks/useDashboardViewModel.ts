@@ -16,9 +16,9 @@ import type {
   SpeedPoint,
   Tab,
   WeatherTrendPoint,
-} from '../components/dashboard/types';
+} from '../lib/types';
 import { copy } from '../copy';
-import { computeCornerSplits, type CornerSplits } from '../components/dashboard/cornerSplits';
+import { computeCornerSplits, type CornerSplits } from '../lib/cornerSplits';
 
 type Params = {
   activeTab: Tab;

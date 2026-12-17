@@ -1,4 +1,4 @@
-// Frozen source geometry, not speed-derived corner guesses. Provenance and hashes are in analysis/hamilton-singapore-2026/manifest.json.
+// Frozen source geometry, not speed-derived corner guesses. Provenance and hashes are in content/hamilton-singapore-2026/manifest.json.
 export const SINGAPORE_2026 = {
   "lengthMetres": 4927,
   "lengthSource": "https://www.fia.com/system/files/decision-document/2026_singapore_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf",

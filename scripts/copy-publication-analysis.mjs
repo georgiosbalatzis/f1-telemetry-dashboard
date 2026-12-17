@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const source = new URL('../analysis/hamilton-singapore-2026/', import.meta.url);
+const source = new URL('../content/hamilton-singapore-2026/', import.meta.url);
 const destination = new URL('../dist/analysis/hamilton-singapore-2026/', import.meta.url);
 mkdirSync(destination, { recursive: true });
 cpSync(source, destination, { recursive: true });

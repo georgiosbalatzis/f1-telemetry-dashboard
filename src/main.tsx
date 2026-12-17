@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { DashboardContainer } from './components/DashboardContainer'
-import { ErrorBoundary } from './components/ErrorBoundary'
+import { DashboardContainer } from './components/shell/DashboardContainer'
+import { ErrorBoundary } from './components/shell/ErrorBoundary'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

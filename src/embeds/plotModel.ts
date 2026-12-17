@@ -1,6 +1,6 @@
 import { chartColorForTheme, COLORS } from '../lib/colors';
 import type { ExportChartLegendItem } from '../lib/exportChart';
-import type { ComparisonPoint, SpeedPoint } from '../components/dashboard/types';
+import type { ComparisonPoint, SpeedPoint } from '../lib/types';
 import type { FigureData, FigureDriver, FigureGuide, FigureTheme } from './contract';
 
 export function figurePlotData(
