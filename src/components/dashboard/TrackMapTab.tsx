@@ -132,15 +132,15 @@ export const TrackMapTab = memo(function TrackMapTab({ lapNum, locationByDriver,
 
   if (locationLoading) {
     return (
-      <Panel lead title={`Track Map — Lap ${lapNum}`} sub="Fetching GPS location data">
-        <ChartSkeleton label="Fetching GPS location data..." className="h-[260px] sm:h-[360px]" />
+      <Panel lead title={`Track Map — Γύρος ${lapNum}`} sub="Φόρτωση δεδομένων θέσης GPS">
+        <ChartSkeleton label="Φόρτωση δεδομένων θέσης GPS…" className="h-[260px] sm:h-[360px]" />
       </Panel>
     );
   }
   if (!trackPolyline) {
     return (
-      <Panel lead title={`Track Map — Lap ${lapNum}`}>
-        <NoData msg="No location data for this lap. Location data is available for most sessions from 2023 onwards." />
+      <Panel lead title={`Track Map — Γύρος ${lapNum}`}>
+        <NoData msg="Δεν υπάρχουν δεδομένα θέσης για αυτόν τον γύρο. Είναι διαθέσιμα για τις περισσότερες συνεδρίες από το 2023 και μετά." />
       </Panel>
     );
   }
@@ -148,10 +148,10 @@ export const TrackMapTab = memo(function TrackMapTab({ lapNum, locationByDriver,
   return (
     <PanelSelection embedMode={embedMode}>
       <Panel lead
-        title={`Track Map — Lap ${lapNum}`}
+        title={`Track Map — Γύρος ${lapNum}`}
         sub={activeDrivers.length >= 2
-          ? `GPS paths for ${activeDrivers.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} overlaid on circuit layout`
-          : `Circuit layout from GPS · ${(locationByDriver[driverNums[0]] ?? []).length} samples`}
+          ? `Διαδρομές GPS για ${activeDrivers.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} πάνω στη χάραξη της πίστας`
+          : `Χάραξη πίστας από GPS · ${(locationByDriver[driverNums[0]] ?? []).length} δείγματα`}
         panelId="trackmap-lap-map"
         headerRight={!embedMode && onEmbedPanel ? <EmbedPanelButton onClick={() => onEmbedPanel('trackmap-lap-map')} /> : undefined}
       >

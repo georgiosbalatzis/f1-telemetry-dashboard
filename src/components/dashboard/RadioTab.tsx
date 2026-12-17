@@ -31,7 +31,7 @@ export const RadioTab = memo(function RadioTab({ loading, error, messages, onRet
   );
 
   return (
-    <Panel lead title="Team Radio Recordings" sub={`Click to listen to actual team radio recordings from the session · ${CLOCK_ZONE_NOTE}`}>
+    <Panel lead title="Ηχογραφήσεις Team Radio" sub={`Πάτα για ακρόαση των πραγματικών ηχογραφήσεων team radio της συνεδρίας · ${CLOCK_ZONE_NOTE}`}>
       {loading ? <Spinner /> : error ? <Err msg={error} onAction={onRetry} /> : radioMessages.length > 0 ? (
         <div className="radio-list">
           {radioMessages.map((message, index) => (
@@ -42,7 +42,7 @@ export const RadioTab = memo(function RadioTab({ loading, error, messages, onRet
             </article>
           ))}
         </div>
-      ) : <NoData msg="No team radio recordings for this session/driver selection." />}
+      ) : <NoData msg="Δεν υπάρχουν ηχογραφήσεις team radio για αυτή την επιλογή συνεδρίας και οδηγών." />}
     </Panel>
   );
 });

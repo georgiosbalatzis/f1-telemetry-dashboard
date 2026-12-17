@@ -45,8 +45,8 @@ export function SectorAnalysis({
 }: SectorAnalysisProps) {
   return (
     <Panel
-      title="Sector Analysis"
-      sub="Purple = fastest · Green = 2nd fastest · Yellow = slower"
+      title="Ανάλυση Sector"
+      sub="Μωβ = ταχύτερος · Πράσινο = 2ος ταχύτερος · Κίτρινο = πιο αργός"
       panelId="broadcast-sector-analysis"
       headerRight={
         !embedMode && onEmbedPanel ? (

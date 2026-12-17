@@ -31,8 +31,8 @@ it('leads the weather tab with four big readings, then the trend, with the sampl
     session_key: 11369, meeting_key: 1,
   };
   const { container } = render(<WeatherTab loading={false} error={null} latestWeather={weather} sampleCount={120} weatherTrend={[]} />);
-  expect(container.querySelector('.panel-lead')).toHaveTextContent('Conditions Trend');
+  expect(container.querySelector('.panel-lead')).toHaveTextContent('Εξέλιξη Καιρού');
   expect([...container.querySelectorAll('.weather-stat')].map((node) => node.textContent)).toEqual(['Πίστα36.0°C', 'Αέρας24.0°C', 'Υγρασία50%', 'Άνεμος3.0m/s']);
-  expect(container.querySelector('.weather-metadata')).toHaveTextContent('120 samples');
+  expect(container.querySelector('.weather-metadata')).toHaveTextContent('120 δείγματα');
   expect(screen.queryByText('Conditions Radar')).not.toBeInTheDocument();
 });

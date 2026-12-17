@@ -85,7 +85,7 @@ export function validatePublicationScope(value: unknown): asserts value is Publi
   if (new Set(scope.driverNums).size !== scope.driverNums.length) fail('scope.driverNums: duplicates');
 }
 
-/** Validates semantics and sizes. SVG XML allowlisting is additionally required by the article publisher (E06). */
+/** Validates semantics and sizes. SVG XML allowlisting is handled by the article publisher. */
 export function validateFigureBundle(value: unknown): asserts value is FigureBundle {
   if (value && typeof value === 'object' && 'schemaVersion' in value && value.schemaVersion === 2) { validateDistanceBundle(value); return; }
   const root = object(value, ['schemaVersion', 'panelId', 'capturedAt', 'scope', 'context', 'editorial', 'provenance', 'data', 'images'], 'bundle');

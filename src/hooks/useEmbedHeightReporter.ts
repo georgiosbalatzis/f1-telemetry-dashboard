@@ -39,7 +39,7 @@ export function useEmbedHeightReporter(embedMode: boolean, onTheme?: (theme: 'li
       if (event.origin !== parentOrigin && parentOrigin !== window.location.origin) return;
       parentOrigin = event.origin;
       if (type === 'f1s-telemetry:theme') {
-        // The article owns the theme: its choice lives in f1stories.gr storage, unreadable from this origin.
+        // The host article owns the theme in iframe embeds.
         const theme = data.theme;
         if (theme === 'light' || theme === 'dark') onTheme?.(theme);
         return;

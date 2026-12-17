@@ -4,7 +4,7 @@ import { fmtLap } from './utils';
 
 const signed = (value: number) => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(3)}`;
 
-/** Tech Desk card from f1stories.gr: always dark, in both themes. */
+/** Tech Desk card from f1-stories.gr: always dark, in both themes. */
 export function GapCard({ card, context }: { card: GapCardData; context: string }) {
   const parts = card.splits ? ([['slow', copy.gapCard.slow], ['medium', copy.gapCard.medium], ['fast', copy.gapCard.fast]] as const) : [];
   const widest = card.splits ? Math.max(...parts.map(([key]) => Math.abs((card.splits as NonNullable<typeof card.splits>)[key])), 0.001) : 1;

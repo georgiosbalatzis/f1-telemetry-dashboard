@@ -4,10 +4,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 const env = loadEnv('production', '.', '')
-// Keep the standalone Pages target; aggregation sets APP_BASE=/telemetry/.
+// Standalone builds default to /f1-telemetry-dashboard/; build:f1stories sets APP_BASE=/telemetry/.
 const base = env.APP_BASE || '/f1-telemetry-dashboard/'
-// Canonical/OG URL: the f1-stories.gr build names the primary domain; the standalone build names its own page,
-// which is where it is served until the github.io site hands over to f1-stories.gr/telemetry/.
 const canonical = (env.VITE_F1STORIES_BUILD === 'true' ? 'https://f1-stories.gr' : 'https://georgiosbalatzis.github.io') + base
 
 // https://vite.dev/config/

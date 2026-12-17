@@ -101,29 +101,29 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
     return (
       <PanelSelection embedMode={embedMode}>
         <Panel lead
-          title="Current Gaps"
-          sub="Loading latest interval samples"
+          title="Τρέχουσες Διαφορές"
+          sub="Φόρτωση τελευταίων δειγμάτων intervals"
         >
-          <CardGridSkeleton count={8} label="Loading interval data..." />
+          <CardGridSkeleton count={8} label="Φόρτωση δεδομένων intervals…" />
         </Panel>
         <ChartPanel
-          title="Gap to Leader"
-          sub="Loading gap history"
+          title="Απόσταση από τον Πρωτοπόρο"
+          sub="Φόρτωση ιστορικού διαφορών"
           exportName="gap-to-leader"
           legend={legend}
           panelId="intervals-gap-to-leader"
           embedMode={embedMode}
           onEmbedPanel={onEmbedPanel}
         >
-          <ChartSkeleton label="Loading interval chart..." className="h-[200px] sm:h-[280px]" />
+          <ChartSkeleton label="Φόρτωση γραφήματος διαφορών…" className="h-[200px] sm:h-[280px]" />
         </ChartPanel>
       </PanelSelection>
     );
   }
   if (!intervals || intervals.length === 0) {
     return (
-      <Panel lead title="Intervals & Battles">
-        <NoData msg="No interval data for this session. Interval data is available for race and sprint race sessions." />
+      <Panel lead title="Διαφορές & Μάχες">
+        <NoData msg="Δεν υπάρχουν δεδομένα intervals για αυτή τη συνεδρία. Είναι διαθέσιμα σε αγώνες και sprint." />
       </Panel>
     );
   }
@@ -132,8 +132,8 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
     <PanelSelection embedMode={embedMode}>
       {/* Gap to leader chart */}
       <ChartPanel lead
-        title="Gap to Leader"
-        sub={`${driverNums.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} — gaps capped at ${MAX_GAP_DISPLAY}s`}
+        title="Απόσταση από τον Πρωτοπόρο"
+        sub={`${driverNums.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} — διαφορές με όριο τα ${MAX_GAP_DISPLAY}s`}
         exportName="gap-to-leader"
         legend={legend}
         panelId="intervals-gap-to-leader"
@@ -141,9 +141,9 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
         onEmbedPanel={onEmbedPanel}
       >
         {latestGaps.length > 0 && (
-          <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label="Current gaps, scroll horizontally for all columns">
+          <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label="Τρέχουσες διαφορές, οριζόντια κύλιση για όλες τις στήλες">
             <table className="data-table">
-              <thead><tr><th>Driver</th><th>Gap to leader</th><th>To car ahead</th><th>DRS</th></tr></thead>
+              <thead><tr><th>Οδηγός</th><th>Από τον 1ο</th><th>Από τον μπροστινό</th><th>DRS</th></tr></thead>
               <tbody>{latestGaps.map((entry) => {
                 const gap = entry.gap_to_leader;
                 const interval = entry.interval;
@@ -192,8 +192,8 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
       {/* DRS battle summary */}
       {drsWindows.some((w) => w.drsCount > 0) && (
         <Panel
-          title="DRS Window Time"
-          sub={`Proportion of session where each driver was within ${DRS_DETECTION_WINDOW_S}s of the car ahead`}
+          title="Χρόνος σε Παράθυρο DRS"
+          sub={`Ποσοστό της συνεδρίας όπου κάθε οδηγός βρισκόταν εντός ${DRS_DETECTION_WINDOW_S}s από το προπορευόμενο μονοθέσιο`}
         >
           <div className="lap-comparison">
             {drsWindows.map(({ driverNum, drsCount, pct }) => (
@@ -201,7 +201,7 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
                 key={driverNum}
                 label={driverMap[driverNum]?.name_acronym ?? `#${driverNum}`}
                 value={`${pct}%`}
-                unit={`${drsCount} samples`}
+                unit={`${drsCount} δείγματα`}
                 markerColor={driverColor(driverNum)}
               />
             ))}
@@ -211,8 +211,8 @@ export const IntervalsTab = memo(function IntervalsTab({ intervals, intervalsLoa
 
       {/* Interval to car ahead chart */}
       <ChartPanel
-        title="Gap to Car Ahead"
-        sub="Time to the next car — below the 1s line means DRS is available"
+        title="Απόσταση από το Μπροστινό Μονοθέσιο"
+        sub="Χρόνος από το προπορευόμενο μονοθέσιο — κάτω από τη γραμμή του 1s υπάρχει DRS"
         exportName="interval-to-ahead"
         legend={legend}
         panelId="intervals-gap-to-ahead"

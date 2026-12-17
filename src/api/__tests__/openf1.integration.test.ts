@@ -13,7 +13,7 @@ import { getMeetings } from '../openf1';
 
 const BASE = 'https://api.openf1.org/v1';
 
-// ─── MSW server ──────────────────────────────────────────────────────────────
+// MSW server
 
 const server = setupServer();
 
@@ -21,7 +21,7 @@ beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// Helpers
 
 const fakeMeeting = {
   meeting_key: 1234,
@@ -36,7 +36,7 @@ const fakeMeeting = {
   location: 'Sakhir',
 };
 
-// ─── Tests ───────────────────────────────────────────────────────────────────
+// Tests
 
 describe('getMeetings – happy path', () => {
   it('returns parsed meeting data from the API', async () => {

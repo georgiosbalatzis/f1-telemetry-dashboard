@@ -1,4 +1,4 @@
-// UI strings live here (Greek; F1 terms stay English, as on f1stories.gr). Components migrate in as each rework phase touches them.
+// UI copy in Greek; standard F1 terms stay in English, matching f1-stories.gr.
 export const copy = {
   locale: 'el-GR',
   errors: {

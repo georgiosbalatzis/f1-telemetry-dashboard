@@ -29,8 +29,8 @@ export function DriverCards({
 
   return (
     <Panel
-      title="Driver Detail"
-      sub="Selected lap measurements, ranked by lap time"
+      title="Αναλυτικά ανά Οδηγό"
+      sub="Μετρήσεις επιλεγμένου γύρου, κατά χρόνο γύρου"
       panelId="broadcast-driver-cards"
       headerRight={
         !embedMode && onEmbedPanel ? (

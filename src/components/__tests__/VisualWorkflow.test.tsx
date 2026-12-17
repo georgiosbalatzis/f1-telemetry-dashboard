@@ -96,9 +96,9 @@ it('preserves scope, driver selection, both navigation controls, and URL state',
   expect(params().get('drivers')).toBe('1,44');
   expect(screen.getByRole('button', { name: /Lewis Hamilton/ })).toHaveAttribute('aria-pressed', 'true');
   const views = [
-    ['tires', 'Tyre Strategy'], ['energy', 'DRS Activation'], ['trackmap', 'Track Map — Lap 1'],
-    ['positions', 'Race Positions'], ['intervals', 'Intervals & Battles'],
-    ['radio', 'Team Radio Recordings'], ['incidents', 'Race Control'], ['broadcast', 'Lap Classification'],
+    ['tires', 'Στρατηγική Ελαστικών'], ['energy', 'Ενεργοποίηση DRS'], ['trackmap', 'Track Map — Γύρος 1'],
+    ['positions', 'Θέσεις Αγώνα'], ['intervals', 'Διαφορές & Μάχες'],
+    ['radio', 'Ηχογραφήσεις Team Radio'], ['incidents', 'Race Control'], ['broadcast', 'Ταξινόμηση Γύρου'],
   ];
   for (const [value, heading] of views) {
     fireEvent.click(screen.getByRole('button', { name: TAB_LABELS[value as Tab] }));
@@ -106,7 +106,7 @@ it('preserves scope, driver selection, both navigation controls, and URL state',
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
   }
   fireEvent.click(screen.getByRole('button', { name: TAB_LABELS.weather }));
-  expect(await screen.findByText('No weather data for this session.')).toBeInTheDocument();
+  expect(await screen.findByText('Δεν υπάρχουν δεδομένα καιρού για αυτή τη συνεδρία.')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: TAB_LABELS.telemetry }));
   expect(params().get('tab')).toBe('telemetry');
   expect(screen.getByRole('button', { name: TAB_LABELS.telemetry })).toHaveAttribute('aria-current', 'page');
@@ -191,8 +191,8 @@ it('opens a ready-to-copy chooser and preserves a deliberate whole-tab choice wi
   cleanup();
   window.history.replaceState({}, '', src.pathname + src.search);
   render(<DashboardContainer />);
-  expect(screen.getByRole('heading', { name: 'Speed Trace' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Sector Comparison' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Καμπύλη Ταχύτητας' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Σύγκριση Sector' })).toBeInTheDocument();
 });
 
 it('preselects a supported panel and freezes its scope when the dashboard lap changes', async () => {
@@ -259,7 +259,7 @@ it('selects the iframe code for manual copying when clipboard permission is deni
 it('restores a read-only article embed with an open-analysis link', async () => {
   window.history.replaceState({}, '', '/?year=2024&circuit=Bahrain&session=9472&drivers=44&lap=3&tab=radio&embed=1&theme=light');
   render(<DashboardContainer />);
-  expect(await screen.findByRole('heading', { name: 'Team Radio Recordings' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Ηχογραφήσεις Team Radio' })).toBeInTheDocument();
   expect(screen.queryByRole('navigation', { name: 'Analysis views' })).not.toBeInTheDocument();
   expect(document.querySelector('.embed-mode')).toBeInTheDocument();
   expect(document.documentElement).toHaveAttribute('data-theme', 'light');
@@ -304,7 +304,7 @@ it('replaces a failed telemetry embed with one localized, retryable card and rec
   failures.mode = 'none';
   rerender(<DashboardContainer />);
   await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
-  expect(await screen.findByRole('heading', { name: 'Speed Trace' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Καμπύλη Ταχύτητας' })).toBeInTheDocument();
 });
 
 it('keeps a partial telemetry comparison visible with one error card and driver context', async () => {
@@ -313,15 +313,15 @@ it('keeps a partial telemetry comparison visible with one error card and driver 
   render(<DashboardContainer />);
   expect(screen.getByRole('alert')).toHaveTextContent(copy.errors.partialTitle);
   expect(screen.getByRole('alert')).toHaveTextContent(copy.errors.comparison(1, 2, 'VER'));
-  expect(await screen.findByRole('heading', { name: 'Speed Trace' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Καμπύλη Ταχύτητας' })).toBeInTheDocument();
   expect(screen.getAllByRole('alert')).toHaveLength(1);
 });
 
 it('renders only the requested embed panel and its legend without authoring controls', () => {
   window.history.replaceState({}, '', '/?year=2024&circuit=Bahrain&session=9472&drivers=1&lap=2&tab=telemetry&embed=1#telemetry-speed-trace');
   render(<DashboardContainer />);
-  expect(screen.getByRole('heading', { name: 'Speed Trace' })).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'Sector Comparison' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Καμπύλη Ταχύτητας' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Σύγκριση Sector' })).not.toBeInTheDocument();
   expect(document.querySelectorAll('.dashboard-panel')).toHaveLength(1);
   expect(screen.queryByRole('button', { name: copy.panel.download })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: copy.panel.embed })).not.toBeInTheDocument();
@@ -330,8 +330,8 @@ it('renders only the requested embed panel and its legend without authoring cont
 });
 
 it.each([
-  ['broadcast', 'broadcast-timing-tower', 'Lap Classification'],
-  ['tires', 'strategy-tyre-strategy', 'Tyre Strategy'],
+  ['broadcast', 'broadcast-timing-tower', 'Ταξινόμηση Γύρου'],
+  ['tires', 'strategy-tyre-strategy', 'Στρατηγική Ελαστικών'],
 ])('isolates %s panels in article embeds', async (tab, panel, heading) => {
   window.history.replaceState({}, '', `/?year=2024&circuit=Bahrain&session=9472&drivers=1&lap=2&tab=${tab}&embed=1#${panel}`);
   render(<DashboardContainer />);

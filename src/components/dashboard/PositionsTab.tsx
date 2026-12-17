@@ -55,29 +55,29 @@ export const PositionsTab = memo(function PositionsTab({ positions, positionsLoa
     return (
       <PanelSelection embedMode={embedMode}>
         <Panel lead
-          title="Current Standings"
-          sub="Loading latest recorded positions"
+          title="Τρέχουσα Κατάταξη"
+          sub="Φόρτωση τελευταίων καταγεγραμμένων θέσεων"
         >
-          <CardGridSkeleton count={10} label="Loading race positions..." />
+          <CardGridSkeleton count={10} label="Φόρτωση θέσεων αγώνα…" />
         </Panel>
         <ChartPanel
-          title="Position History"
-          sub="Loading position history"
+          title="Εξέλιξη Θέσεων"
+          sub="Φόρτωση ιστορικού θέσεων"
           exportName="position-history"
           legend={legend}
           panelId="positions-history"
           embedMode={embedMode}
           onEmbedPanel={onEmbedPanel}
         >
-          <ChartSkeleton label="Loading position history..." className="h-[200px] sm:h-[280px]" />
+          <ChartSkeleton label="Φόρτωση ιστορικού θέσεων…" className="h-[200px] sm:h-[280px]" />
         </ChartPanel>
       </PanelSelection>
     );
   }
   if (!positions || positions.length === 0) {
     return (
-      <Panel lead title="Race Positions">
-        <NoData msg="No position data for this session. Race positions are available for race and sprint sessions." />
+      <Panel lead title="Θέσεις Αγώνα">
+        <NoData msg="Δεν υπάρχουν δεδομένα θέσεων για αυτή τη συνεδρία. Είναι διαθέσιμα σε αγώνες και sprint." />
       </Panel>
     );
   }
@@ -86,8 +86,8 @@ export const PositionsTab = memo(function PositionsTab({ positions, positionsLoa
     <PanelSelection embedMode={embedMode}>
       {/* Position history chart */}
       <ChartPanel lead
-        title="Position History"
-        sub={`${driverNums.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} — position over the session`}
+        title="Εξέλιξη Θέσεων"
+        sub={`${driverNums.map((n) => driverMap[n]?.name_acronym).filter(Boolean).join(' vs ')} — θέση κατά τη διάρκεια της συνεδρίας`}
         exportName="position-history"
         legend={legend}
         panelId="positions-history"
@@ -130,13 +130,13 @@ export const PositionsTab = memo(function PositionsTab({ positions, positionsLoa
 
       {/* Current standings */}
       <Panel
-        title="Current Standings"
-        sub={`Latest recorded positions · ${driverCount} drivers`}
+        title="Τρέχουσα Κατάταξη"
+        sub={`Τελευταίες καταγεγραμμένες θέσεις · ${driverCount} οδηγοί`}
       >
         <div className="standings-tables">
           {[positionTable.slice(0, Math.ceil(positionTable.length / 2)), positionTable.slice(Math.ceil(positionTable.length / 2))].filter((rows) => rows.length > 0).map((rows, index) => (
             <table key={index} className="data-table" style={{ minWidth: 0 }}>
-              <thead><tr><th className="left">P</th><th className="left">Driver</th><th className="left">Team</th></tr></thead>
+              <thead><tr><th className="left">Θ</th><th className="left">Οδηγός</th><th className="left">Ομάδα</th></tr></thead>
               <tbody>{rows.map((entry) => {
                 const driver = driverMap[entry.driver_number];
                 return (

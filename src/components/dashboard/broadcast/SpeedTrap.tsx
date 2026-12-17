@@ -37,7 +37,7 @@ export function SpeedTrap({
   return (
     <Panel
       title="Speed Traps"
-      sub="Intermediate speed measurements and main straight trap — purple = fastest"
+      sub="Ενδιάμεσες μετρήσεις ταχύτητας και τελική ευθεία — μωβ = ταχύτερος"
       panelId="broadcast-speed-traps"
       headerRight={
         !embedMode && onEmbedPanel ? (

@@ -32,7 +32,7 @@ beforeAll(async () => {
 });
 const TEAM_COLOURS = ['#27F4D2', '#FF8000', '#3671C6', '#E8002D', '#229971', '#0093CC', '#64C4FF', '#B6BABD', '#6692FF', '#52E252', '#00D2BE'];
 
-it('P2-01: light-mode driver label text meets 4.5:1 on the cream surfaces', () => {
+it('light-mode driver label text meets 4.5:1 on the cream surfaces', () => {
   for (const text of ['--text', '--text-muted']) {
     for (const surface of ['--bg', '--surface']) {
       expect(contrastRatio(lightTokens[text], lightTokens[surface])).toBeGreaterThanOrEqual(4.5);
@@ -40,7 +40,7 @@ it('P2-01: light-mode driver label text meets 4.5:1 on the cream surfaces', () =
   }
 });
 
-it('P2-01: light-mode traces are darkened to 3:1 while staying distinct; dark mode is unchanged', () => {
+it('light-mode traces are darkened to 3:1 while staying distinct; dark mode is unchanged', () => {
   const adjusted = TEAM_COLOURS.map((colour) => chartColorForTheme(colour, 'light'));
   adjusted.forEach((colour) => expect(contrastRatio(colour, lightTokens['--bg'])).toBeGreaterThanOrEqual(3));
   expect(new Set(adjusted).size).toBe(TEAM_COLOURS.length);
@@ -48,7 +48,7 @@ it('P2-01: light-mode traces are darkened to 3:1 while staying distinct; dark mo
   expect(chartColorForTheme('var(--color-driver-fallback)', 'light')).toBe('var(--color-driver-fallback)');
 });
 
-it('P2-01: driver names and values use foreground text, keeping team colour in markers', () => {
+it('driver names and values use foreground text, keeping team colour in markers', () => {
   const { container } = render(<Stat label="ANT" value="42%" markerColor="#27F4D2" />);
   expect(screen.getByText('42%')).not.toHaveAttribute('style');
   expect(container.querySelector('.driver-marker')).toHaveStyle({ background: '#27F4D2' });
@@ -66,7 +66,7 @@ it('P2-01: driver names and values use foreground text, keeping team colour in m
   expect(strategy.container.querySelectorAll('.driver-marker').length).toBeGreaterThan(0);
 });
 
-it('P2-03: mobile ticks are sparse, keep both endpoints, and use per-measurement precision', () => {
+it('mobile ticks are sparse, keep both endpoints, and use per-measurement precision', () => {
   const laps = Array.from({ length: 57 }, (_, i) => `L${i + 1}`);
   expect(evenTicks(laps, 5)).toEqual(['L1', 'L15', 'L29', 'L43', 'L57']);
   expect(evenTicks(['a', 'b'], 5)).toEqual(['a', 'b']);
@@ -74,7 +74,7 @@ it('P2-03: mobile ticks are sparse, keep both endpoints, and use per-measurement
   expect([-100, -50, 0, 50, 100].map(formatPedalAxis)).toEqual(['100%', '50%', '0%', '50%', '100%']);
 });
 
-it('P2-04/P2-05: stint ranges and record labels render without hover, labels above values', () => {
+it('stint ranges and record labels render without hover, labels above values', () => {
   const driverMap = { 12: { driver_number: 12, name_acronym: 'ANT', team_colour: '27F4D2' } as OpenF1Driver };
   const stints = { 12: [
     { driver_number: 12, lap_start: 1, lap_end: 14, compound: 'MEDIUM' },
@@ -94,26 +94,26 @@ it('P2-04/P2-05: stint ranges and record labels render without hover, labels abo
   expect(rows[1]).toHaveTextContent('Pit lane31.8s');
 });
 
-it('P2-06: shared lap summaries size to 2 or 3 drivers and keep 4 columns otherwise', () => {
+it('shared lap summaries size to 2 or 3 drivers and keep 4 columns otherwise', () => {
   expect(css).toMatch(/\.lap-comparison:has\(> :last-child:nth-child\(-n\+2\)\) \{ grid-template-columns: repeat\(2/);
   expect(css).toMatch(/\.lap-comparison:has\(> :last-child:nth-child\(3\)\) \{ grid-template-columns: repeat\(3/);
 });
 
-it('P2-08: the Flag select and desktop buttons drive the same filter', () => {
+it('the Flag select and desktop buttons drive the same filter', () => {
   const messages = [
     { date: '2026-03-01T15:03:12Z', category: 'Flag', flag: 'YELLOW', message: 'Yellow in sector 2' },
     { date: '2026-03-01T15:04:00Z', category: 'Flag', flag: 'GREEN', message: 'Track clear' },
   ] as OpenF1RaceControl[];
   render(<IncidentsTab loading={false} error={null} messages={messages} />);
-  fireEvent.change(screen.getByRole('combobox', { name: 'Flag' }), { target: { value: 'GREEN' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Σημαία' }), { target: { value: 'GREEN' } });
   expect(screen.queryByText('Yellow in sector 2')).toBeNull();
   expect(screen.getByRole('button', { name: 'GREEN' })).toHaveAttribute('aria-pressed', 'true');
   fireEvent.click(screen.getByRole('button', { name: 'ALL' }));
   expect(screen.getByText('Yellow in sector 2')).toBeInTheDocument();
-  expect(screen.getByRole('combobox', { name: 'Flag' })).toHaveValue('ALL');
+  expect(screen.getByRole('combobox', { name: 'Σημαία' })).toHaveValue('ALL');
 });
 
-it('P2-10: Radio and Race Control share a locale-free 24-hour HH:mm:ss', () => {
+it('Radio and Race Control share a locale-free 24-hour HH:mm:ss', () => {
   const date = '2026-03-01T15:03:12';
   expect(fmtClock(date)).toBe('15:03:12');
   expect(fmtClock('2026-03-01T03:04:05')).toBe('03:04:05');
@@ -129,7 +129,7 @@ it('P2-10: Radio and Race Control share a locale-free 24-hour HH:mm:ss', () => {
   expect(css).toMatch(/\.clock-time \{[^}]*tabular-nums[^}]*letter-spacing: normal[^}]*text-transform: none[^}]*white-space: nowrap/);
 });
 
-it('P2-09: the stacked weather traces export together, each keeping its own vertical offset', () => {
+it('the stacked weather traces export together, each keeping its own vertical offset', () => {
   const svgs = [0, 160, 260].map((top) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.getBoundingClientRect = () => ({ top, bottom: top + 80, width: 600 }) as DOMRect;

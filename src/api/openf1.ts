@@ -1,4 +1,4 @@
-// ─── OpenF1 API Client ───────────────────────────────────────────────────────
+// OpenF1 API Client
 // https://openf1.org/docs — Free historical data (2023+), no auth.
 //
 // IMPORTANT: OpenF1 uses filter operators in query param names like:
@@ -14,7 +14,7 @@ const FALLBACK_LAP_WINDOW_MS = 120_000;
 // request starts are spaced this far apart. ~2.9 requests/second.
 const MIN_GAP_MS = 350;
 
-// ─── Types ───────────────────────────────────────────────────────────────────
+// Types
 
 export interface OpenF1Meeting {
   meeting_key: number;
@@ -155,7 +155,7 @@ export interface OpenF1SessionResult {
   meeting_key: number;
 }
 
-// ─── URL builder ─────────────────────────────────────────────────────────────
+// URL builder
 
 type QueryValue = string | number | boolean | null | undefined;
 type RequestOptions = {
@@ -184,7 +184,7 @@ export function buildUrl(endpoint: string, params: Record<string, QueryValue>, d
   return `${BASE}/${endpoint}${parts.length ? '?' + parts.join('&') : ''}`;
 }
 
-// ─── Fetch with retry ────────────────────────────────────────────────────────
+// Fetch with retry
 
 // Pace actual provider starts in FIFO order; cancelled queued requests use no slot.
 let lastDispatch = -Infinity;
@@ -368,7 +368,7 @@ export interface OpenF1Interval {
   meeting_key: number;
 }
 
-// ─── API functions ───────────────────────────────────────────────────────────
+// API functions
 
 export const getMeetings = (year: number, options?: RequestOptions) =>
   fetchJson<OpenF1Meeting>(buildUrl('meetings', { year }), options);

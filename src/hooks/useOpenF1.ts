@@ -12,7 +12,7 @@ import {
   getPositions, getIntervals, getLocationForLap,
 } from '../api/openf1';
 
-// ─── Cache ───────────────────────────────────────────────────────────────────
+// Cache
 
 type CacheEntry = {
   data: unknown;
@@ -85,7 +85,7 @@ function clearExpiredCacheEntries() {
   }
 }
 
-// ─── Generic hook ────────────────────────────────────────────────────────────
+// Generic hook
 
 interface FetchState<T> {
   data: T | null;
@@ -189,7 +189,7 @@ function useFetch<T>(key: string | null, fetcher: (signal: AbortSignal) => Promi
   return useMemo(() => ({ ...state, refetch }), [state, refetch]);
 }
 
-// ─── Typed hooks ─────────────────────────────────────────────────────────────
+// Typed hooks
 
 export function useMeetings(year: number) {
   return useFetch<OpenF1Meeting[]>(

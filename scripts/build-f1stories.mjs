@@ -1,4 +1,4 @@
-// Canonical assembly target; ordinary development and standalone builds remain unchanged.
+// Builds the app and interactive figure runtime for f1-stories.gr/telemetry/.
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 const env = { ...process.env, APP_BASE: process.env.APP_BASE || '/telemetry/', VITE_F1STORIES_BUILD: 'true' };

@@ -26,7 +26,7 @@ import { figurePlotData, omitUnavailableFigureDrivers } from '../embeds/plotMode
 import { cornerMarks } from './dashboard/cornerMarks';
 import type { EmbedPanelId } from '../embeds/contract';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// Types
 
 type ThemeMode = 'dark' | 'light';
 
@@ -38,12 +38,12 @@ type SavedPreset = {
   savedAt: string;
 };
 
-// ─── Storage keys ─────────────────────────────────────────────────────────────
+// Storage keys
 
 const PRESET_STORAGE_KEY = 'f1-telemetry-dashboard:presets';
-const THEME_STORAGE_KEY  = 'f1stories-theme'; // same key as f1stories.gr (theme-init.js); index.html migrates the old app key
+const THEME_STORAGE_KEY  = 'f1stories-theme'; // shared with f1-stories.gr (public/theme-init.js migrates the old app key)
 
-// ─── One-time readers (called as useState initialisers) ───────────────────────
+// One-time readers (called as useState initialisers)
 
 function readInitialSplitMode() {
   if (typeof window === 'undefined') return false;
@@ -80,7 +80,7 @@ function readSavedPresets(): Record<string, SavedPreset> {
   } catch { return {}; }
 }
 
-// ─── URL builders ─────────────────────────────────────────────────────────────
+// URL builders
 
 function buildDashboardUrl(
   snapshot: DashboardFilterSnapshot,
@@ -117,7 +117,7 @@ function buildIframeSnippet(
   ].join('\n');
 }
 
-// ─── Clipboard helpers ────────────────────────────────────────────────────────
+// Clipboard helpers
 
 function getClipboardErrorMessage(error: unknown, label: string) {
   const isDomEx = typeof DOMException !== 'undefined' && error instanceof DOMException;
@@ -144,13 +144,13 @@ function isShareCancel(error: unknown) {
   return typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === 'AbortError';
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
+// Component
 
 export function DashboardContainer() {
   const data = useDashboard();
   const { filters, selectionData } = data;
 
-  // ── Local UI state ─────────────────────────────────────────────────────
+  // Local UI state
   const [splitMode,    setSplitMode]    = useState(readInitialSplitMode);
   const [embedMode]                     = useState(readInitialEmbedMode);
   const [composer, setComposer] = useState<{ panel: string | null; drafts: Partial<Record<EmbedPanelId, FigureDraft>>; emptyMessage: string; legacy: (panel: EmbedPanelId | null) => string } | null>(null);
@@ -163,14 +163,14 @@ export function DashboardContainer() {
   const [feedback,     setFeedback]     = useState<string | null>(null);
   const [savedPresets, setSavedPresets] = useState<Record<string, SavedPreset>>(readSavedPresets);
 
-  // ── Derived layout classes ─────────────────────────────────────────────
+  // Derived layout classes
   const contentLayoutClass = splitMode ? 'analysis-content analysis-split' : 'analysis-content';
 
   const pageShellClass = embedMode
     ? 'page-shell page-shell-embed'
     : 'page-shell';
 
-  // ── Computed display values ────────────────────────────────────────────
+  // Computed display values
   const tabBoundaryResetKey = `${filters.tab}:${filters.sessionKey ?? 'none'}:${filters.lapNum}:${filters.driverNums.join(',')}`;
 
   const sessionLabel = useMemo(
@@ -203,7 +203,7 @@ export function DashboardContainer() {
     [filters.snapshot, splitMode, themeMode, embedPanel],
   );
 
-  // ── Side effects ───────────────────────────────────────────────────────
+  // Side effects
 
   // Sync URL on any filter/layout change. The address bar carries ?theme= only for embeds: elsewhere a
   // reload or bookmark must follow the stored 'f1stories-theme' choice, which ?theme= would override.
@@ -259,7 +259,7 @@ export function DashboardContainer() {
     window.document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
   }, [themeMode]);
 
-  // ── Handlers ───────────────────────────────────────────────────────────
+  // Handlers
 
   const handlePresetNameChange = useCallback((value: string) => {
     setPresetName(value);
@@ -399,7 +399,7 @@ export function DashboardContainer() {
   }, [themeMode]);
   const handleBack        = useCallback(() => { if (window.history.length > 1) { window.history.back(); } else { setFeedback(copy.masthead.noHistory); } }, []);
 
-  // ── Driver colours (shared with all tab components via DriverProvider) ─
+  // Driver colours (shared with all tab components via DriverProvider)
   // Chart traces use theme-adjusted team colours; markers elsewhere keep the raw colour.
   // The adjustment loops over contrast steps, so each driver is computed once per theme.
   const teamDriverColor = data.viewModel.driverColor;
@@ -412,7 +412,7 @@ export function DashboardContainer() {
     };
   }, [teamDriverColor, themeMode]);
 
-  // ── Render ─────────────────────────────────────────────────────────────
+  // Render
 
   return (
     <DriverProvider driverNums={data.filters.driverNums} driverMap={data.selectionData.driverMap} driverColor={driverColor}>

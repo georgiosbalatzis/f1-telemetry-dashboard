@@ -23,8 +23,8 @@ export function TimingTower({
   // The table's rows are display:grid, which makes WebKit/VoiceOver drop the table semantics: the roles below state them explicitly.
   return (
     <Panel lead
-      title="Lap Classification"
-      sub={`Lap ${lapNum} — selected drivers ranked by lap time`}
+      title="Ταξινόμηση Γύρου"
+      sub={`Γύρος ${lapNum} — επιλεγμένοι οδηγοί κατά χρόνο γύρου`}
       panelId="broadcast-timing-tower"
       headerRight={
         !embedMode && onEmbedPanel ? (
@@ -34,21 +34,21 @@ export function TimingTower({
     >
       {sorted.length === 0 ? (
         lapsLoading ? (
-          <TableSkeleton rows={6} label="Loading timing data…" />
+          <TableSkeleton rows={6} label="Φόρτωση χρονομέτρησης…" />
         ) : (
-          <NoData msg="No lap data for the selected drivers." />
+          <NoData msg="Δεν υπάρχουν δεδομένα γύρου για τους επιλεγμένους οδηγούς." />
         )
       ) : (
         <table className="bc-tower" aria-label="Timing tower" role="table">
           <thead role="rowgroup">
             <tr className="bc-tower-header" role="row">
               <th scope="col" role="columnheader" className="bc-tower-col-bar">
-                <span className="sr-only">Team colour</span>
+                <span className="sr-only">Χρώμα ομάδας</span>
               </th>
-              <th scope="col" role="columnheader" className="bc-tower-col-pos">P</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-driver">Driver</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-time">Lap Time</th>
-              <th scope="col" role="columnheader" className="bc-tower-col-gap">Gap</th>
+              <th scope="col" role="columnheader" className="bc-tower-col-pos">Θ</th>
+              <th scope="col" role="columnheader" className="bc-tower-col-driver">Οδηγός</th>
+              <th scope="col" role="columnheader" className="bc-tower-col-time">Χρόνος Γύρου</th>
+              <th scope="col" role="columnheader" className="bc-tower-col-gap">Διαφορά</th>
               <th scope="col" role="columnheader" className="bc-tower-col-speed">Top Speed</th>
             </tr>
           </thead>

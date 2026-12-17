@@ -137,12 +137,12 @@ export const StrategyTab = memo(function StrategyTab({ lapNum, stintsLoading, st
   return (
     <PanelSelection embedMode={embedMode}>
       <Panel lead
-        title="Tyre Strategy"
-        sub={`Stint map through lap ${lapNum}`}
+        title="Στρατηγική Ελαστικών"
+        sub={`Χάρτης stints έως τον γύρο ${lapNum}`}
         panelId="strategy-tyre-strategy"
         headerRight={!embedMode && onEmbedPanel ? <EmbedPanelButton onClick={() => onEmbedPanel('strategy-tyre-strategy')} /> : undefined}
       >
-        {stintsLoading ? <TableSkeleton rows={6} label="Loading stint data…" /> : strategyRows.length > 0 ? (
+        {stintsLoading ? <TableSkeleton rows={6} label="Φόρτωση δεδομένων stint…" /> : strategyRows.length > 0 ? (
           <div className="space-y-3">
             {strategyRows.map((row) => (
               <div key={row.driverNumber} className="grid gap-2 sm:grid-cols-[64px_1fr_56px] sm:items-center sm:gap-4">
@@ -169,38 +169,38 @@ export const StrategyTab = memo(function StrategyTab({ lapNum, stintsLoading, st
               </div>
             ))}
           </div>
-        ) : <NoData msg="No stint data for this session. Stint data is typically available for race and sprint sessions." />}
+        ) : <NoData msg="Δεν υπάρχουν δεδομένα stint για αυτή τη συνεδρία. Συνήθως είναι διαθέσιμα σε αγώνες και sprint." />}
       </Panel>
 
-      <Panel title="Stint Context" sub="Current stint context at the focused lap">
-        {stintsLoading ? <CardGridSkeleton count={4} label="Loading stint context..." /> : tyreLifeCards.length > 0 ? (
+      <Panel title="Τρέχον Stint" sub="Εικόνα του τρέχοντος stint στον επιλεγμένο γύρο">
+        {stintsLoading ? <CardGridSkeleton count={4} label="Φόρτωση δεδομένων stint…" /> : tyreLifeCards.length > 0 ? (
           <div className="strategy-rows">
             {tyreLifeCards.map((card) => (
               <div key={card.driverNumber} className="strategy-row">
                 <strong className="standing-driver"><i className="driver-marker" style={{ background: card.teamColor }} />{card.acronym}</strong>
-                <span style={{ color: card.compoundColor }}><small>Compound</small>{card.compound}</span>
-                <span><small>Stint age · laps</small>{card.stintAge}</span>
-                <span><small>Laps to stint end</small>{card.remaining}</span>
-                <span><small>Recorded stint end</small>L{card.stopEstimate}</span>
+                <span style={{ color: card.compoundColor }}><small>Γόμα</small>{card.compound}</span>
+                <span><small>Ηλικία stint · γύροι</small>{card.stintAge}</span>
+                <span><small>Υπόλοιποι γύροι</small>{card.remaining}</span>
+                <span><small>Τέλος stint</small>L{card.stopEstimate}</span>
               </div>
             ))}
           </div>
-        ) : <NoData msg="No active stint context available for this lap." />}
+        ) : <NoData msg="Δεν υπάρχει ενεργό stint για αυτόν τον γύρο." />}
       </Panel>
 
-      <Panel title="Pit Stops" sub="Ordered by stationary time">
-        {pitsLoading ? <CardGridSkeleton count={4} label="Loading pit stops..." /> : pitStopCards.length > 0 ? (
+      <Panel title="Pit Stops" sub="Ταξινόμηση κατά χρόνο στάσης">
+        {pitsLoading ? <CardGridSkeleton count={4} label="Φόρτωση pit stops…" /> : pitStopCards.length > 0 ? (
           <div className="strategy-rows">
             {pitStopCards.map((card) => (
               <div key={card.key} className="strategy-row">
                 <strong className="standing-driver"><i className="driver-marker" style={{ background: card.teamColor }} />{card.acronym}</strong>
-                <span><small>Lap</small>L{card.lapNumber}</span>
-                <span><small>Stationary</small>{card.stopDuration}s</span>
+                <span><small>Γύρος</small>L{card.lapNumber}</span>
+                <span><small>Στάση</small>{card.stopDuration}s</span>
                 <span><small>Pit lane</small>{card.pitLaneDuration}s</span>
               </div>
             ))}
           </div>
-        ) : <NoData msg="No pit stop data for this session." />}
+        ) : <NoData msg="Δεν υπάρχουν δεδομένα pit stop για αυτή τη συνεδρία." />}
       </Panel>
     </PanelSelection>
   );

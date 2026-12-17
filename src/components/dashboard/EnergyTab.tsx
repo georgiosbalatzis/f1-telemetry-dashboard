@@ -55,10 +55,10 @@ export const EnergyTab = memo(function EnergyTab({
   return (
     <PanelSelection embedMode={embedMode}>
       <ChartPanel lead
-        title="DRS Activation"
+        title="Ενεργοποίηση DRS"
         sub={comparisonMode
-          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — normalized by lap progress`
-          : `${primaryDriverLabel} — Lap ${lapNum} · DRS values ≥ 10 = active`}
+          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — κανονικοποιημένη ανά πρόοδο γύρου`
+          : `${primaryDriverLabel} — Γύρος ${lapNum} · τιμές DRS ≥ 10 = ενεργό`}
         exportName={`drs-activation-lap-${lapNum}`}
         legend={comparisonMode ? energyLegend : speedData.length > 0 ? [{ label: 'DRS', color: 'var(--color-drs)', variant: 'area' }] : []}
         source={copy.chart.sourceCarData}
@@ -67,9 +67,9 @@ export const EnergyTab = memo(function EnergyTab({
         onEmbedPanel={onEmbedPanel}
       >
         {lapSummaries.length > 0 && (
-          <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label={`Lap ${lapNum}: DRS, gear, RPM and brake summary`}>
+          <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label={`Γύρος ${lapNum}: σύνοψη DRS, ταχύτητας, RPM και φρένου`}>
             <table className="data-table">
-              <thead><tr><th>Driver</th><th>Lap</th><th>DRS</th><th>Gear</th><th>RPM</th><th>Brake</th></tr></thead>
+              <thead><tr><th>Οδηγός</th><th>Γύρος</th><th>DRS</th><th>Σχέση</th><th>RPM</th><th>Φρένο</th></tr></thead>
               <tbody>{lapSummaries.map((summary) => (
                 <tr key={summary.driverNumber} className="energy-summary" style={{ ['--row-color' as string]: summary.color }}>
                   <td>{summary.name}</td>
@@ -114,10 +114,10 @@ export const EnergyTab = memo(function EnergyTab({
       </ChartPanel>
 
       <ChartPanel
-        title="Gear Trace"
+        title="Σχέσεις Κιβωτίου"
         sub={comparisonMode
-          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — shift map normalized by lap progress`
-          : `${primaryDriverLabel} — Lap ${lapNum}`}
+          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — αλλαγές σχέσεων ανά πρόοδο γύρου`
+          : `${primaryDriverLabel} — Γύρος ${lapNum}`}
         exportName={`gear-trace-lap-${lapNum}`}
         legend={comparisonMode ? energyLegend : speedData.length > 0 ? [{ label: 'Gear', color: 'var(--chart-gear)' }] : []}
         source={copy.chart.sourceCarData}
@@ -156,10 +156,10 @@ export const EnergyTab = memo(function EnergyTab({
       </ChartPanel>
 
       <ChartPanel
-        title="RPM Trace"
+        title="Στροφές Κινητήρα (RPM)"
         sub={comparisonMode
-          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — engine speed normalized by lap progress`
-          : `${primaryDriverLabel} — Lap ${lapNum}`}
+          ? `${comparisonDriverNums.map((driverNumber) => driverMap[driverNumber]?.name_acronym || `#${driverNumber}`).join(' vs ')} — στροφές κινητήρα ανά πρόοδο γύρου`
+          : `${primaryDriverLabel} — Γύρος ${lapNum}`}
         exportName={`rpm-trace-lap-${lapNum}`}
         legend={comparisonMode ? energyLegend : speedData.length > 0 ? [{ label: 'RPM', color: chartRpm }] : []}
         source={copy.chart.sourceCarData}

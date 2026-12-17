@@ -9,7 +9,7 @@ const svgOf = (markup: string) => {
   return host.firstElementChild as SVGSVGElement;
 };
 
-it('P5-06: exported charts carry real colours instead of page-only CSS variables', () => {
+it('exported charts carry real colours instead of page-only CSS variables', () => {
   document.documentElement.style.setProperty('--chart-grid', '#d4d0c5');
   document.documentElement.style.setProperty('--accent', '#a82e1c');
   const svg = svgOf('<line stroke="var(--chart-grid)"/><path stroke="var(--accent)" fill="var(--missing, #123456)"/><g style="color: var(--accent)"><text fill="#000">x</text></g>');
@@ -23,7 +23,7 @@ it('P5-06: exported charts carry real colours instead of page-only CSS variables
   expect(svg.querySelector('text')?.getAttribute('fill')).toBe('#000'); // plain values untouched
 });
 
-it('P5-06: exported charts carry the page-CSS grid colour and chart font', () => {
+it('exported charts carry the page-CSS grid colour and chart font', () => {
   document.documentElement.style.setProperty('--chart-grid', '#343739');
   document.documentElement.style.setProperty('--font-body', "'IBM Plex Sans', sans-serif");
 

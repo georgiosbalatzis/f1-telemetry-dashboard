@@ -4,7 +4,7 @@
 // Any other stored value (e.g. a sibling app's 'auto') means "follow the OS" and is left in place.
 (function () {
   var KEY = 'f1stories-theme';
-  var LEGACY_KEY = 'f1-telemetry-dashboard:theme'; // pre-rework key: copied once if KEY is absent, then removed
+  var LEGACY_KEY = 'f1-telemetry-dashboard:theme'; // old app key: copied once if KEY is absent, then removed
   var t = new URLSearchParams(location.search).get('theme');
   var stored = null;
   try {

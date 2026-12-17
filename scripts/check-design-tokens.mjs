@@ -1,4 +1,4 @@
-// Offline guard for shared UI primitives only. Telemetry and domain inks are deliberately outside this contract.
+// Checks src/index.css against docs/design-tokens.json. Needs no network and no F1 Stories checkout.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -33,11 +33,11 @@ for (const [theme, tokens] of Object.entries({ light, dark })) {
     assert.equal(resolve(key, tokens), value, `${theme} fixed surface: ${key}`);
   }
 }
-// The existing fixed-dark technical panels use the dark UI edition even on a light page.
+// Fixed-dark technical panels use the dark UI palette even on a light page.
 const technical = { ...light, ...declarations('.gap-card, .track-panel') };
 for (const [local, canonical] of Object.entries({
   '--surface': '--bg-surface', '--line': '--border', '--text': '--text-primary',
   '--text-strong': '--text-primary', '--text-muted': '--text-secondary', '--text-dim': '--text-secondary',
   '--accent': '--accent', '--focus': '--accent',
 })) assert.equal(resolve(local, technical), manifest.themes.dark[canonical], `Fixed-dark panel: ${local}`);
-console.log('Telemetry UI tokens synchronized: canonical light/dark, semantic aliases and fixed editions.');
+console.log('Tokens match docs/design-tokens.json.');

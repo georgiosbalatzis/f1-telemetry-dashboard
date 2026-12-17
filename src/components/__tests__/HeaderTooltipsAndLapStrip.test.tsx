@@ -14,7 +14,7 @@ afterEach(() => {
   setFullscreenEnabled(undefined);
 });
 
-it('P3-01: theme changes are announced off-screen without adding a visible status line', () => {
+it('theme changes are announced off-screen without adding a visible status line', () => {
   const onToggleTheme = vi.fn();
   const noop = () => {};
   render(
@@ -30,7 +30,7 @@ it('P3-01: theme changes are announced off-screen without adding a visible statu
   expect(screen.getByText(copy.masthead.themeOnLight)).toHaveClass('sr-only');
 });
 
-it('P3-02: tooltips show lap progress as %, DRS as a state and whole km/h like their axes', () => {
+it('tooltips show lap progress as %, DRS as a state and whole km/h like their axes', () => {
   const { rerender } = render(<ChartTip active label={39} labelPrefix="Lap progress · " labelSuffix="%" unit="km/h" payload={[{ name: 'VER', value: 287 }]} />);
   expect(screen.getByText('Lap progress · 39%')).toBeInTheDocument();
   expect(screen.getByText('287 km/h')).toBeInTheDocument();
@@ -41,7 +41,7 @@ it('P3-02: tooltips show lap progress as %, DRS as a state and whole km/h like t
   expect(screen.getByText('Open')).toBeInTheDocument();
 });
 
-it('P3-04: chart action glyphs are 16px inside their 44px controls', () => {
+it('chart action glyphs are 16px inside their 44px controls', () => {
   setFullscreenEnabled(true);
   render(<ChartPanel title="Speed" exportName="speed" panelId="speed" onEmbedPanel={() => {}}><div /></ChartPanel>);
   for (const name of [copy.panel.embed, copy.panel.download, copy.panel.fullScreen]) {
@@ -49,14 +49,14 @@ it('P3-04: chart action glyphs are 16px inside their 44px controls', () => {
   }
 });
 
-it('P5-02: the full-screen action is hidden where the browser has no element fullscreen (iPhone Safari)', () => {
+it('the full-screen action is hidden where the browser has no element fullscreen (iPhone Safari)', () => {
   setFullscreenEnabled(false);
   render(<ChartPanel title="Speed" exportName="speed" panelId="speed" onEmbedPanel={() => {}}><div /></ChartPanel>);
   expect(screen.queryByRole('button', { name: copy.panel.fullScreen })).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: copy.panel.download })).toBeInTheDocument();
 });
 
-it('P1-03: the signal band carries loading and partial-data status, with a retry per failed driver', () => {
+it('the signal band carries loading and partial-data status, with a retry per failed driver', () => {
   const retry = vi.fn();
   const drivers = [
     { driverNumber: 1, name: 'VER', status: 'Loaded', retry: null },
@@ -73,7 +73,7 @@ it('P1-03: the signal band carries loading and partial-data status, with a retry
   expect(screen.getByText(copy.band.loading)).toBeInTheDocument();
 });
 
-it('R2-02: the lap strip selects laps by click and arrow key, and labels safety-car and pit laps', async () => {
+it('the lap strip selects laps by click and arrow key, and labels safety-car and pit laps', async () => {
   const { LapStrip } = await import('../dashboard/LapStrip');
   const onSelect = vi.fn();
   const laps = [1, 2, 3, 4].map((lap_number) => ({ lap_number, lap_duration: 100 + lap_number, is_pit_out_lap: lap_number === 4 }));

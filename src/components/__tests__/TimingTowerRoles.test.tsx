@@ -10,7 +10,7 @@ const summary = (driverNumber: number, name: string, lapTime: number, gapToLeade
   driverNumber, name, color: '#888', lapTime, gapToLeader, topSpeed: 330, avgThrottle: null, avgBrake: null, peakRpm: null, peakGear: null, drsOpenPct: null,
 });
 
-it('P5-04: the timing tower keeps table semantics although its rows are display:grid', () => {
+it('the timing tower keeps table semantics although its rows are display:grid', () => {
   render(
     <DriverProvider driverNums={[1, 4]} driverMap={{}} driverColor={() => '#888'}>
       <TimingTower lapNum={5} lapsLoading={false} sorted={[summary(1, 'VER', 81.1), summary(4, 'NOR', 81.3, 0.2)]} />

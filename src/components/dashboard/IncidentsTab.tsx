@@ -49,30 +49,30 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
   }, [activeFilter, messages, query]);
 
   return (
-    <Panel lead title="Race Control" sub={`Official flags, penalties, safety car, and session status messages · ${CLOCK_ZONE_NOTE}`}>
+    <Panel lead title="Race Control" sub={`Επίσημες σημαίες, ποινές, safety car και μηνύματα συνεδρίας · ${CLOCK_ZONE_NOTE}`}>
       {loading ? <Spinner /> : error ? <Err msg={error} onAction={onRetry} /> : messages.length > 0 ? (
         <>
           <div className="mb-4 flex items-center gap-3 lg:justify-between">
             <div className="relative min-w-0 flex-1 lg:max-w-sm">
               <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--text-dim)]" />
-              <label htmlFor="incidents-search" className="sr-only">Search incidents</label>
+              <label htmlFor="incidents-search" className="sr-only">Αναζήτηση συμβάντων</label>
               <input
                 id="incidents-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search race control"
+                placeholder="Αναζήτηση στο Race Control"
                 className="dashboard-input w-full py-2 pl-9 pr-3 text-sm"
               />
             </div>
             <label className="flex shrink-0 items-center gap-2 text-[10px] uppercase tracking-[0.06em] text-[color:var(--text-muted)] lg:hidden">
-              Flag
+              Σημαία
               <span className="w-[7rem]">
                 <select className="dashboard-select" value={activeFilter} onChange={(event) => setActiveFilter(event.target.value)}>
                   {filters.map((filter) => <option key={filter} value={filter}>{filter}</option>)}
                 </select>
               </span>
             </label>
-            <div className="hidden flex-wrap gap-x-4 lg:flex" role="group" aria-label="Flag">
+            <div className="hidden flex-wrap gap-x-4 lg:flex" role="group" aria-label="Σημαία">
               {filters.map((filter) => (
                 <button
                   key={filter}
@@ -109,7 +109,7 @@ export const IncidentsTab = memo(function IncidentsTab({ loading, error, message
             ))}
           </div>
         </>
-      ) : <NoData msg="No race control messages for this session." />}
+      ) : <NoData msg="Δεν υπάρχουν μηνύματα Race Control για αυτή τη συνεδρία." />}
     </Panel>
   );
 });

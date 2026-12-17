@@ -11,8 +11,8 @@ import { AXIS_TICK, AXIS_TICK_SOFT, CHART_MARGIN, evenTicks, useXTickCount } fro
 /** One shared Y-axis width keeps the three stacked plots aligned on the same time axis. */
 const WEATHER_AXIS_WIDTH = 48;
 const AUX_TRACES = [
-  { key: 'humidity', name: 'Humidity', unit: '%', tickUnit: '%', color: COLORS.weather.humidity },
-  { key: 'wind', name: 'Wind', unit: 'm/s', tickUnit: ' m/s', color: COLORS.weather.wind },
+  { key: 'humidity', name: 'Υγρασία', unit: '%', tickUnit: '%', color: COLORS.weather.humidity },
+  { key: 'wind', name: 'Άνεμος', unit: 'm/s', tickUnit: ' m/s', color: COLORS.weather.wind },
 ] as const;
 
 type Props = {
@@ -30,26 +30,26 @@ export const WeatherTab = memo(function WeatherTab({ loading, error, latestWeath
   const chartGrid = 'var(--chart-grid)';
   const timeTicks = evenTicks(weatherTrend.map((point) => point.time), useXTickCount());
   const weatherLegend = [
-    { label: 'Air °C', color: COLORS.weather.air },
-    { label: 'Track °C', color: COLORS.weather.track },
+    { label: 'Αέρας °C', color: COLORS.weather.air },
+    { label: 'Πίστα °C', color: COLORS.weather.track },
   ];
 
   if (loading) {
     return (
       <PanelSelection embedMode={embedMode}>
-        <ChartPanel lead title="Conditions Trend" sub="Loading session weather samples" exportName="conditions-trend" legend={weatherLegend} panelId="weather-trend" embedMode={embedMode} onEmbedPanel={onEmbedPanel}>
-          <div className="mb-6"><CardGridSkeleton count={4} label="Loading weather readings..." /></div>
-          <ChartSkeleton label="Loading weather chart..." className="h-[180px] sm:h-[260px]" />
+        <ChartPanel lead title="Εξέλιξη Καιρού" sub="Φόρτωση δειγμάτων καιρού συνεδρίας" exportName="conditions-trend" legend={weatherLegend} panelId="weather-trend" embedMode={embedMode} onEmbedPanel={onEmbedPanel}>
+          <div className="mb-6"><CardGridSkeleton count={4} label="Φόρτωση μετρήσεων καιρού…" /></div>
+          <ChartSkeleton label="Φόρτωση γραφήματος καιρού…" className="h-[180px] sm:h-[260px]" />
         </ChartPanel>
       </PanelSelection>
     );
   }
   if (error) return <Err msg={error} onAction={onRetry} />;
-  if (!latestWeather) return <NoData msg="No weather data for this session." />;
+  if (!latestWeather) return <NoData msg="Δεν υπάρχουν δεδομένα καιρού για αυτή τη συνεδρία." />;
 
   return (
     <PanelSelection embedMode={embedMode}>
-      <ChartPanel lead title="Conditions Trend" sub="Downsampled timeline across the current session" exportName="conditions-trend" legend={weatherLegend} panelId="weather-trend" embedMode={embedMode} onEmbedPanel={onEmbedPanel}>
+      <ChartPanel lead title="Εξέλιξη Καιρού" sub="Χρονική εξέλιξη συνθηκών στη διάρκεια της συνεδρίας" exportName="conditions-trend" legend={weatherLegend} panelId="weather-trend" embedMode={embedMode} onEmbedPanel={onEmbedPanel}>
         <div className="weather-stats">
           {[
             [copy.weather.track, latestWeather.track_temperature.toFixed(1), '°C'],
@@ -69,8 +69,8 @@ export const WeatherTab = memo(function WeatherTab({ loading, error, latestWeath
                   <XAxis dataKey="time" ticks={timeTicks} interval={0} hide />
                   <YAxis width={WEATHER_AXIS_WIDTH} allowDecimals={false} tick={AXIS_TICK} tickFormatter={(value: number) => `${value}°C`} stroke={chartGrid} />
                   <Tooltip content={<ChartTip unit="°C" />} />
-                  <Line type="monotone" dataKey="air" stroke={COLORS.weather.air} strokeWidth={2} dot={false} isAnimationActive={false} name="Air" />
-                  <Line type="monotone" dataKey="track" stroke={COLORS.weather.track} strokeWidth={2} dot={false} isAnimationActive={false} name="Track" />
+                  <Line type="monotone" dataKey="air" stroke={COLORS.weather.air} strokeWidth={2} dot={false} isAnimationActive={false} name="Αέρας" />
+                  <Line type="monotone" dataKey="track" stroke={COLORS.weather.track} strokeWidth={2} dot={false} isAnimationActive={false} name="Πίστα" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -91,10 +91,10 @@ export const WeatherTab = memo(function WeatherTab({ loading, error, latestWeath
               </div>
             ))}
           </>
-        ) : <NoData msg="More weather samples are needed to draw a session trend." />}
+        ) : <NoData msg="Χρειάζονται περισσότερα δείγματα καιρού για να σχεδιαστεί η τάση της συνεδρίας." />}
       </ChartPanel>
       <p className="weather-metadata">
-        Rainfall {latestWeather.rainfall ? 'yes' : 'no'} · Wind from {latestWeather.wind_direction.toFixed(0)}° · Pressure {latestWeather.pressure.toFixed(0)} mbar · {sampleCount} samples
+        Βροχή: {latestWeather.rainfall ? 'ναι' : 'όχι'} · Άνεμος από {latestWeather.wind_direction.toFixed(0)}° · Πίεση {latestWeather.pressure.toFixed(0)} mbar · {sampleCount} δείγματα
       </p>
     </PanelSelection>
   );

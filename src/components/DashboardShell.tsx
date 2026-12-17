@@ -29,7 +29,7 @@ import { DashboardTabs } from './dashboard/DashboardTabs';
 import { DriverSelector } from './dashboard/DriverSelector';
 import { ChartSkeleton, Err } from './dashboard/shared';
 
-// ─── Lazy-loaded tab chunks ───────────────────────────────────────────────────
+// Lazy-loaded tab chunks
 
 const TelemetryTab = lazy(() => import('./dashboard/TelemetryTab').then((m) => ({ default: m.TelemetryTab })));
 const TrackMapTab  = lazy(() => import('./dashboard/TrackMapTab').then((m)  => ({ default: m.TrackMapTab })));
@@ -50,13 +50,13 @@ function TabLoadingPlaceholder({ label, skeletonClassName = 'h-32' }: { label: s
   );
 }
 
-// ─── Props ────────────────────────────────────────────────────────────────────
+// Props
 
 type DashboardShellProps = {
-  // ── Core data (from useDashboard) ──────────────────────────────────────
+  // Core data (from useDashboard)
   data: DashboardData;
 
-  // ── UI state ───────────────────────────────────────────────────────────
+  // UI state
   splitMode: boolean;
   embedMode: boolean;
   themeMode: 'dark' | 'light';
@@ -64,14 +64,14 @@ type DashboardShellProps = {
   presetNames: string[];
   feedback: string | null;
 
-  // ── Computed display values ────────────────────────────────────────────
+  // Computed display values
   embedTitle: string;
   openDashboardUrl: string;
   contentLayoutClass: string;
   pageShellClass: string;
   tabBoundaryResetKey: string;
 
-  // ── Handlers ───────────────────────────────────────────────────────────
+  // Handlers
   onPresetNameChange: (name: string) => void;
   onSavePreset: () => void;
   onShareTab: (tab: Tab) => Promise<void>;
@@ -83,7 +83,7 @@ type DashboardShellProps = {
   onBack: () => void;
 };
 
-// ─── Component ────────────────────────────────────────────────────────────────
+// Component
 
 export function DashboardShell({
   data,
@@ -424,7 +424,7 @@ export function DashboardShell({
 
 const NO_LAPS: OpenF1Lap[] = [];
 
-// ─── Year options constant (computed once at module load) ─────────────────────
+// Year options constant (computed once at module load)
 const LAP_TABS: Tab[] = ['telemetry', 'energy', 'trackmap', 'broadcast'];
 const YEAR_OPTIONS = Array.from(
   { length: new Date().getFullYear() - 2022 },
